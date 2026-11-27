@@ -996,6 +996,46 @@ already-started stream is not retried; token-counting endpoints are
 passed through unchanged; Gemini CLI's Google-login mode (Code Assist API) is not
 covered yet.
 
+## Evals
+
+`evals/` holds the adapters that run Relay inside other people's benchmark harnesses, where the
+benchmark, and not `relay setup`, owns the machine the agent runs on: the adapter installs Relay
+where the agent lives, points the agent's harness at it, and can carry state across runs.
+`evals/cle_agent.py` and `evals/cle.py` do that for CLE-Lite, and `evals/terminal_bench.py`
+provides a Terminal-Bench runner.
+
+CLE-Lite (Continual Learning Exam Lite) is a stream of 20 role-play office tasks, each with five
+levels whose rubric checks must all pass before the next level is reached, solved by a Codex CLI
+running inside the task's own container; it is continual because the solver's thread and its
+memory directory are carried from one task to the next. Relay runs inside that container too
+(`evals/cle_agent.py`), because the context files `clm` and `prolong` keep have to sit on the
+filesystem the agent's own shell edits, and because the container's only way out is a
+CONNECT-only proxy to a single inference host, which a Relay on the host could not be reached
+through: Relay is installed there from local wheels, listens on `127.0.0.1:8787`, and forwards
+upstream through that same proxy. Each task gets a fresh container. After Relay shuts down, the
+adapter copies the prefix store, its generated secret if applicable, the ACE playbook and the
+strategy directories. It checks the downloaded files against the container's hashes before
+publishing them for the next task.
+`evals/cle.py` writes the one artefact a run needs on this side, a Codex model catalog whose
+context window is large enough that Codex's own compaction at 90% of it is out of reach, so an arm
+measures the Relay strategy and nothing else; the catalog holds the single model slug it was built
+for. The adapter checks it against the solver model at startup. Both modules' docstrings include
+the wheel setup and the CLE-Lite call sites.
+
+```bash
+relay_build=$(mktemp -d)
+python -m pip wheel . -w "$relay_build" --no-deps
+python -m pip download "$relay_build"/relay-*.whl --only-binary=:all: \
+    --python-version 312 --platform manylinux_2_17_x86_64 -d CLE-Lite/relay-wheels
+python evals/cle.py --catalog CLE-Lite --slug gpt-6-luna --codex-binary PATH/TO/codex
+./run_stream.sh 2 stream-lite20.json clm '{"clm_budget":120000}'   # in CLE-Lite; no strategy argument: no Relay
+```
+
+Run here so far: a two-task `clm` stream that cleared no level, a `compaction` arm stopped at 7 of
+20 tasks, and single-task smoke runs. No Relay strategy has yet completed the full 20-task stream;
+the only arms that have are plain ones with no Relay in the path. The remaining strategies go
+through the same switch and have not been run end to end.
+
 ## Extending Relay
 
 - **Harness**: subclass `Harness` in `relay/harnesses/`: `matches` (request headers),
