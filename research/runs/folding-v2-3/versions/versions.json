@@ -1,0 +1,268 @@
+[
+ {
+  "n": 0,
+  "sha": "1f0d1b0cd4421aa8b9393bb2c62228d11f9b79a4",
+  "time": "2026-12-16T09:50:14+00:00",
+  "subject": "start: folding as shipped in Relay",
+  "file": "000-1f0d1b0cd4.py"
+ },
+ {
+  "n": 1,
+  "sha": "ea41226f1f17e5094181087f5da1433bb9ffd485",
+  "time": "2026-12-16T09:54:28+00:00",
+  "subject": "Improve branch folding and exact handoffs based on baseline traces and replay checks",
+  "file": "001-ea41226f1f.py"
+ },
+ {
+  "n": 2,
+  "sha": "49d22dcdcaf21ce271d14419f986b8b318135952",
+  "time": "2026-12-16T09:56:24+00:00",
+  "subject": "Keep large pending specifications intact during fallback compaction",
+  "file": "002-49d22dcdca.py"
+ },
+ {
+  "n": 3,
+  "sha": "051876bcc7a9e9703086500bc03306cc97af37e6",
+  "time": "2026-12-16T10:14:42+00:00",
+  "subject": "Record exact fact survival and repeated analyst outcomes",
+  "file": "003-051876bcc7.py"
+ },
+ {
+  "n": 4,
+  "sha": "a729f2b240cd4f5a692c1904459d964463a49a88",
+  "time": "2026-12-16T10:18:04+00:00",
+  "subject": "Discourage repeated short branches after measuring analyst overhead",
+  "file": "004-a729f2b240.py"
+ },
+ {
+  "n": 5,
+  "sha": "348b648814b61ea3fdbd6cc3bb82ae6d5460418d",
+  "time": "2026-12-16T10:22:02+00:00",
+  "subject": "Acknowledge folded returns after CI trace showed duplicate tool calls",
+  "file": "005-348b648814.py"
+ },
+ {
+  "n": 6,
+  "sha": "2a56281d61911c3e97eba672d5032e011593ba33",
+  "time": "2026-12-16T10:31:04+00:00",
+  "subject": "Record the short-branch cost probe and combined checks",
+  "file": "006-2a56281d61.py"
+ },
+ {
+  "n": 7,
+  "sha": "6cd3418c1571bd776cf9c9654a0c9b3dd9711d36",
+  "time": "2026-12-16T10:58:07+00:00",
+  "subject": "Record acknowledgement scores, costs, and branch return counts",
+  "file": "007-6cd3418c15.py"
+ },
+ {
+  "n": 8,
+  "sha": "4fdb70821923a10a6d22654854d6f4a2be890804",
+  "time": "2026-12-16T11:39:26+00:00",
+  "subject": "Select the combined strategy and record its repeated and visual results",
+  "file": "008-4fdb708219.py"
+ },
+ {
+  "n": 9,
+  "sha": "13e03f336762a88a2f2aadf201c0c07905632439",
+  "time": "2026-12-16T11:47:33+00:00",
+  "subject": "Record the panel status at the research deadline",
+  "file": "009-13e03f3367.py"
+ },
+ {
+  "n": 10,
+  "sha": "47f7d1c85c9e436e8693c6c7aedd207a8aa1616f",
+  "time": "2026-12-16T11:49:51+00:00",
+  "subject": "Offer branches at context pressure based on repository and maintainer traces",
+  "file": "010-47f7d1c85c.py"
+ },
+ {
+  "n": 11,
+  "sha": "ee332bfb83836c8939e6da04dc9f76485def16f6",
+  "time": "2026-12-16T11:50:03+00:00",
+  "subject": "Keep the selected strategy while the pressure-guided panel runs",
+  "file": "011-ee332bfb83.py"
+ },
+ {
+  "n": 12,
+  "sha": "5e25c3eb2fdc2318f4b8364ee1a9b05240242ca0",
+  "time": "2026-12-16T17:41:22+00:00",
+  "subject": "Compact at user-turn boundaries and preserve open branches",
+  "file": "012-5e25c3eb2f.py"
+ },
+ {
+  "n": 13,
+  "sha": "d7d27c8fd33fe1cb40b111b69e370a5d64828afb",
+  "time": "2026-12-16T17:47:16+00:00",
+  "subject": "Carry compact verbatim user tables through folding handoffs",
+  "file": "013-d7d27c8fd3.py"
+ },
+ {
+  "n": 14,
+  "sha": "80f03421c60d6e3639f012c3120891b8a2771909",
+  "time": "2026-12-16T17:49:26+00:00",
+  "subject": "Record early analyst regression and verify branch continuity across codecs",
+  "file": "014-80f03421c6.py"
+ },
+ {
+  "n": 15,
+  "sha": "dea80282965733cb5d6c4587b92ee34fb019f5b7",
+  "time": "2026-12-16T17:55:24+00:00",
+  "subject": "Put standing requirements before branch guidance",
+  "file": "015-dea8028296.py"
+ },
+ {
+  "n": 16,
+  "sha": "5fdf7a0da9a32fc50c71de0c513d0c40f3b9c0e9",
+  "time": "2026-12-16T18:48:58+00:00",
+  "subject": "Record live visual checks and complete the table variant panel",
+  "file": "016-5fdf7a0da9.py"
+ },
+ {
+  "n": 17,
+  "sha": "352ed6f7759ef9fcb3cbcb21a89945e196fb2fff",
+  "time": "2026-12-16T19:49:51+00:00",
+  "subject": "Fit forced recovery to the selected model token estimate",
+  "file": "017-352ed6f775.py"
+ },
+ {
+  "n": 18,
+  "sha": "c262a1a73d04e557e8e6be360264d56bf2bf79cb",
+  "time": "2026-12-16T21:07:11+00:00",
+  "subject": "Record complete paired panels and select the table handoff strategy",
+  "file": "018-c262a1a73d.py"
+ },
+ {
+  "n": 19,
+  "sha": "ba70fffb54873e5e0f833cd3a3cf388fea66c21e",
+  "time": "2026-12-16T21:12:55+00:00",
+  "subject": "Compact completed tool exchanges at early user-turn handoffs",
+  "file": "019-ba70fffb54.py"
+ },
+ {
+  "n": 20,
+  "sha": "699aec37c45d7733f1f20bd973dbc95716260c4b",
+  "time": "2026-12-16T21:13:03+00:00",
+  "subject": "Keep the selected table strategy during the shorter-tail panel",
+  "file": "020-699aec37c4.py"
+ },
+ {
+  "n": 21,
+  "sha": "86edf322af037a3e9f09f4a26f2f4c1e8e2136a4",
+  "time": "2026-12-16T21:15:02+00:00",
+  "subject": "Add a replayable handoff-tail measurement",
+  "file": "021-86edf322af.py"
+ },
+ {
+  "n": 22,
+  "sha": "fbf8804b70756c3e0c44f0410656ad2e88af2156",
+  "time": "2026-12-16T21:18:24+00:00",
+  "subject": "Preserve active tool evidence when a user steers mid-turn",
+  "file": "022-fbf8804b70.py"
+ },
+ {
+  "n": 23,
+  "sha": "12178ba7b0f2c113fc1b533143aa1d6e9f6ce9dd",
+  "time": "2026-12-16T21:18:24+00:00",
+  "subject": "Keep the selected strategy in the working file during evaluation",
+  "file": "023-12178ba7b0.py"
+ },
+ {
+  "n": 24,
+  "sha": "287da679c9b313934d4684716cc57c69bd176305",
+  "time": "2026-12-16T21:26:42+00:00",
+  "subject": "Require inline handoffs and retry file-status replies",
+  "file": "024-287da679c9.py"
+ },
+ {
+  "n": 25,
+  "sha": "2531f4d87e77c34d0e9843ec445f5c9c2e086f36",
+  "time": "2026-12-16T21:26:43+00:00",
+  "subject": "Keep the validated table strategy while inline handoffs are evaluated",
+  "file": "025-2531f4d87e.py"
+ },
+ {
+  "n": 26,
+  "sha": "ce0a911da6e6dd73ac05deb5d4b866774e9a3d91",
+  "time": "2026-12-16T21:27:08+00:00",
+  "subject": "Record the inline-handoff panel and contemporaneous control",
+  "file": "026-ce0a911da6.py"
+ },
+ {
+  "n": 27,
+  "sha": "d57cdb7361a8a852a5ac285a12d2b4110b7405b6",
+  "time": "2026-12-16T22:03:58+00:00",
+  "subject": "Record live tail measurements and the inline-handoff diagnosis",
+  "file": "027-d57cdb7361.py"
+ },
+ {
+  "n": 28,
+  "sha": "4f9372bd467f4441580c1067980a3244e11e4188",
+  "time": "2026-12-16T22:34:15+00:00",
+  "subject": "Record the matched analyst control and inline rules check",
+  "file": "028-4f9372bd46.py"
+ },
+ {
+  "n": 29,
+  "sha": "2bfc5f008bc121ec313996a3e60597d522e5b697",
+  "time": "2026-12-16T22:43:27+00:00",
+  "subject": "Record the completed tail panel and retain the selected tail budget",
+  "file": "029-2bfc5f008b.py"
+ },
+ {
+  "n": 30,
+  "sha": "e07b4df6d20f062b3b06611a716228304b2cd218",
+  "time": "2026-12-16T23:20:33+00:00",
+  "subject": "Record the completed inline-handoff panel and strategy selection",
+  "file": "030-e07b4df6d2.py"
+ },
+ {
+  "n": 31,
+  "sha": "4df66cd1b31dd478b2ea07a9e5c8ce82c81a8032",
+  "time": "2026-12-16T23:22:51+00:00",
+  "subject": "Isolate the retry for file-status summaries",
+  "file": "031-4df66cd1b3.py"
+ },
+ {
+  "n": 32,
+  "sha": "5739cef748e9ea5f7a8116e7011436bc72456db7",
+  "time": "2026-12-16T23:22:52+00:00",
+  "subject": "Keep the selected table strategy while the retry-only diagnostic runs",
+  "file": "032-5739cef748.py"
+ },
+ {
+  "n": 33,
+  "sha": "745c1ccf105cd007a430f72508aab539ffd489c2",
+  "time": "2026-12-16T23:27:25+00:00",
+  "subject": "Check implausibly short replies during large handoffs",
+  "file": "033-745c1ccf10.py"
+ },
+ {
+  "n": 34,
+  "sha": "01b7ab2ad0bcf915dccefb4263e4763218292b13",
+  "time": "2026-12-16T23:27:25+00:00",
+  "subject": "Keep the panel-selected strategy pending further evidence",
+  "file": "034-01b7ab2ad0.py"
+ },
+ {
+  "n": 35,
+  "sha": "4b35b7faeb9f3a1bb778eed5f2c27063b4089341",
+  "time": "2026-12-16T23:30:40+00:00",
+  "subject": "Replay both handoff retry triggers together",
+  "file": "035-4b35b7faeb.py"
+ },
+ {
+  "n": 36,
+  "sha": "36c72e44b4344978222b66f731541b1ce4a2f128",
+  "time": "2026-12-16T23:30:40+00:00",
+  "subject": "Keep the panel-selected strategy while retry guards remain diagnostic",
+  "file": "036-36c72e44b4.py"
+ },
+ {
+  "n": 37,
+  "sha": "38422262fbef28b846a9ef59a14fe19c9f741105",
+  "time": "2026-12-16T23:32:27+00:00",
+  "subject": "Record the completed retry-only analyst comparison and trace checks",
+  "file": "037-38422262fb.py"
+ }
+]

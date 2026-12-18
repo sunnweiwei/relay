@@ -1,0 +1,106 @@
+[
+ {
+  "split": "train",
+  "batch": 2,
+  "pattern": "P4",
+  "task": "experiment-tracker-s931",
+  "messages": 223,
+  "dir": "tasks/train-batch2/experiment-tracker-s931"
+ },
+ {
+  "split": "train",
+  "batch": 2,
+  "pattern": "P4",
+  "task": "experiment-tracker-s932",
+  "messages": 223,
+  "dir": "tasks/train-batch2/experiment-tracker-s932"
+ },
+ {
+  "split": "train",
+  "batch": 2,
+  "pattern": "P4",
+  "task": "experiment-tracker-s933",
+  "messages": 224,
+  "dir": "tasks/train-batch2/experiment-tracker-s933"
+ },
+ {
+  "split": "train",
+  "batch": 2,
+  "pattern": "P2",
+  "task": "repo-session-networkx",
+  "messages": 30,
+  "dir": "tasks/train-batch2/repo-session-networkx"
+ },
+ {
+  "split": "train",
+  "batch": 2,
+  "pattern": "P1",
+  "task": "rustq__3body-lang.fa2a7d5",
+  "messages": 34,
+  "dir": "tasks/train-batch2/rustq__3body-lang.fa2a7d5"
+ },
+ {
+  "split": "train",
+  "batch": 2,
+  "pattern": "P4",
+  "task": "schema-migrations-s911",
+  "messages": 248,
+  "dir": "tasks/train-batch2/schema-migrations-s911"
+ },
+ {
+  "split": "train",
+  "batch": 2,
+  "pattern": "P4",
+  "task": "schema-migrations-s912",
+  "messages": 250,
+  "dir": "tasks/train-batch2/schema-migrations-s912"
+ },
+ {
+  "split": "train",
+  "batch": 2,
+  "pattern": "P4",
+  "task": "schema-migrations-s913",
+  "messages": 229,
+  "dir": "tasks/train-batch2/schema-migrations-s913"
+ },
+ {
+  "split": "train",
+  "batch": 2,
+  "pattern": "P4",
+  "task": "ticket-tracker-s921",
+  "messages": 225,
+  "dir": "tasks/train-batch2/ticket-tracker-s921"
+ },
+ {
+  "split": "train",
+  "batch": 2,
+  "pattern": "P4",
+  "task": "ticket-tracker-s922",
+  "messages": 225,
+  "dir": "tasks/train-batch2/ticket-tracker-s922"
+ },
+ {
+  "split": "train",
+  "batch": 2,
+  "pattern": "P4",
+  "task": "ticket-tracker-s923",
+  "messages": 224,
+  "dir": "tasks/train-batch2/ticket-tracker-s923"
+ },
+ {
+  "split": "train",
+  "batch": 2,
+  "pattern": "P1",
+  "task": "tkuchiki__alp.971c46c",
+  "messages": 34,
+  "dir": "tasks/train-batch2/tkuchiki__alp.971c46c"
+ },
+ {
+  "split": "train",
+  "batch": 2,
+  "pattern": "P1",
+  "task": "vladimirmarkelov__ttdl.f0e6ecb",
+  "messages": 34,
+  "dir": "tasks/train-batch2/vladimirmarkelov__ttdl.f0e6ecb"
+ }
+]

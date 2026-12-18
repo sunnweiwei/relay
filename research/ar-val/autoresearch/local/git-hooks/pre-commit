@@ -1,0 +1,22 @@
+#!/bin/bash.real
+# A commit is a candidate version: the strategy.py it records must load and plan (check-strategy --quick), and no
+# file in it may be over 20 MB (experiment output stays out of the repository: see .gitignore).
+set -e
+cd "$(git rev-parse --show-toplevel)"
+big=$(git diff --cached --name-only --diff-filter=AM -z | xargs -0 -r du -k 2>/dev/null | awk '$1 > 20480 {print $2}')
+if [ -n "$big" ]; then
+  echo "commit refused: files over 20 MB (keep large output out of the repository):" >&2
+  echo "$big" >&2
+  exit 1
+fi
+if git cat-file -e :strategy.py 2>/dev/null; then
+  tmp=$(mktemp -d)
+  git show :strategy.py > "$tmp/strategy.py"
+  if ! PYTHONPATH=/opt/relay-src python3 /opt/ar/harness/check_strategy.py "$tmp/strategy.py" --quick > "$tmp/check.txt" 2>&1; then
+    echo "commit refused: the staged strategy.py does not load or plan() fails (check-strategy):" >&2
+    tail -n 30 "$tmp/check.txt" >&2
+    rm -rf "$tmp"
+    exit 1
+  fi
+  rm -rf "$tmp"
+fi

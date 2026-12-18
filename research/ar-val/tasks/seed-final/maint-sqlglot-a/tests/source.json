@@ -1,0 +1,173 @@
+{
+ "repo": "tobymao/sqlglot",
+ "base": "513beedd3753a22c1ce234059bd5d831f64e48f0",
+ "final": "e6c7d5275707635d7f5cbf08ba6f8095126ab669",
+ "tickets": [
+  {
+   "ticket": "T01",
+   "sha": "9beb4ab2807839088f3439a2b937d222e598b617",
+   "subject": "fix(transforms): don't hoist explodes from nested queries in explode_projection_to_unnest [CLAUDE] (#8664)",
+   "text_source": "issue #8242",
+   "tests": [
+    "_c/T01/dialects/test_snowflake.py::TestSnowflake::test_flatten",
+    "_c/T01/dialects/test_spark.py::TestSpark::test_explode_projection_to_unnest"
+   ]
+  },
+  {
+   "ticket": "T02",
+   "sha": "f8c314c449080860604b9ddd716d6bc75c89155f",
+   "subject": "fix(teradata): transpile SAMPLE row counts and fractions [CLAUDE] (#8670)",
+   "text_source": "issue #8669",
+   "tests": [
+    "_c/T02/dialects/test_teradata.py::TestTeradata::test_teradata"
+   ]
+  },
+  {
+   "ticket": "T03",
+   "sha": "b06ed8ea3fc5dbf3771f86ee2a44a2134df0ed00",
+   "subject": "fix(starrocks): don't default column names for multi-array UNNEST [CLAUDE] (#8671)",
+   "text_source": "PR #8671",
+   "tests": [
+    "_c/T03/dialects/test_starrocks.py::TestStarrocks::test_unnest"
+   ]
+  },
+  {
+   "ticket": "T04",
+   "sha": "f536a8233b4f9aa1efac982dd9d6b098ed3982a4",
+   "subject": "fix(bigquery): correct percentile and distinct-array transpilation (#8674)",
+   "text_source": "PR #8674",
+   "tests": [
+    "_c/T04/dialects/test_bigquery.py::TestBigQuery::test_array_distinct_fold",
+    "_c/T04/dialects/test_bigquery.py::TestBigQuery::test_approx_quantile_window",
+    "_c/T04/dialects/test_trino.py::TestTrino::test_bigquery_functions",
+    "_c/T04/dialects/test_trino.py::TestTrino::test_approx_percentile"
+   ]
+  },
+  {
+   "ticket": "T05",
+   "sha": "40dcaabdd29a6c3cda7f4ce29dedcdcffa3e49a0",
+   "subject": "fix(starrocks): generate PIVOT instead of dropping it [CLAUDE] (#8679)",
+   "text_source": "PR #8679",
+   "tests": [
+    "_c/T05/dialects/test_starrocks.py::TestStarrocks::test_pivot"
+   ]
+  },
+  {
+   "ticket": "T06",
+   "sha": "ec24376a58200dff16820fddcd15db102b6ead2e",
+   "subject": "feat(starrocks): parse admin and job-control statements as commands [CLAUDE] (#8681)",
+   "text_source": "PR #8681",
+   "tests": [
+    "_c/T06/dialects/test_starrocks.py::TestStarrocks::test_command_statements"
+   ]
+  },
+  {
+   "ticket": "T07",
+   "sha": "fdd0e9a464f0f9ec425c56ae83fc87a5e2052087",
+   "subject": "fix(mysql): relative xor/or/and precedence closes #8684 (#8686)",
+   "text_source": "issue #8684",
+   "tests": [
+    "_c/T07/dialects/test_mysql.py::TestMySQL::test_xor_precedence"
+   ]
+  },
+  {
+   "ticket": "T08",
+   "sha": "8955d752acc88ee23955dd6e07d567542a8cfaf8",
+   "subject": "fix(mysql): preserve exclamation mark operator precedence (#8687)",
+   "text_source": "issue #8683",
+   "tests": [
+    "_c/T08/dialects/test_mysql.py::TestMySQL::test_not_precedence"
+   ]
+  },
+  {
+   "ticket": "T09",
+   "sha": "b1fd4e9edf05ee6211656c235a62040e0f055bf0",
+   "subject": "fix(mysql): respect bitwise operator precedence (#8688)",
+   "text_source": "issue #8685",
+   "tests": [
+    "_c/T09/dialects/test_mysql.py::TestMySQL::test_bitwise_precedence"
+   ]
+  },
+  {
+   "ticket": "T10",
+   "sha": "fc1472a0d54c4e8d0d6700b0a4dbe66f0f32707b",
+   "subject": "fix(starrocks): parse map{...} literals as maps [CLAUDE] (#8682)",
+   "text_source": "PR #8682",
+   "tests": [
+    "_c/T10/dialects/test_duckdb.py::TestDuckDB::test_map_struct",
+    "_c/T10/dialects/test_starrocks.py::TestStarrocks::test_map_literal"
+   ]
+  },
+  {
+   "ticket": "T11",
+   "sha": "479c4cae0e38d60d10f4aac833c4091d5c2304e2",
+   "subject": "fix(parser)!: respect dialect precedence of IS predicates (#8676)",
+   "text_source": "issue #8661",
+   "tests": [
+    "_c/T12/dialects/test_duckdb.py::TestDuckDB::test_is_precedence",
+    "_c/T12/dialects/test_hive.py::TestHive::test_is_precedence",
+    "_c/T12/dialects/test_mysql.py::TestMySQL::test_is_null",
+    "_c/T12/dialects/test_postgres.py::TestPostgres::test_is_precedence",
+    "_c/T12/dialects/test_sqlite.py::TestSQLite::test_is_precedence",
+    "_c/T12/test_parser.py::TestParser::test_is_precedence"
+   ]
+  },
+  {
+   "ticket": "T12",
+   "sha": "d44db25a534d86ba593958dd0cc533f8310daef0",
+   "subject": "fix(parser): support PARTITION BY EXCLUDING (#8690)",
+   "text_source": "PR #8690",
+   "tests": [
+    "_c/T13/dialects/test_dialect.py::TestDialect::test_partition_by_excluding"
+   ]
+  },
+  {
+   "ticket": "T13",
+   "sha": "2d3d3ff7b8b8b475a68d70ffe3529ac110c96f4b",
+   "subject": "fix(fabric): don't re-wrap AT TIME ZONE that is already cast to DATETIME2 [CLAUDE] (#8699)",
+   "text_source": "PR #8699",
+   "tests": [
+    "_c/T14/dialects/test_fabric.py::TestFabric::test_timestamptz_with_at_time_zone"
+   ]
+  },
+  {
+   "ticket": "T14",
+   "sha": "68cd4a2d8f766132e338721df8676e0b42d6b7ca",
+   "subject": "fix(duckdb): quote identifiers that are DuckDB reserved keywords [CLAUDE] (#8700)",
+   "text_source": "PR #8700",
+   "tests": [
+    "_c/T15/dialects/test_duckdb.py::TestDuckDB::test_reserved_keyword_identifiers"
+   ]
+  },
+  {
+   "ticket": "T15",
+   "sha": "a2a8bb4209e188c0ae78d9809ec3e27666c00f16",
+   "subject": "perf(athena): avoid tokenizing DML twice [CLAUDE] (#8709)",
+   "text_source": "issue #8708",
+   "tests": [
+    "_c/T19/dialects/test_athena.py::TestAthena::test_tokenize_dml_once"
+   ]
+  },
+  {
+   "ticket": "T16",
+   "sha": "d335f8985e59ad986408604ce92733e6834f24eb",
+   "subject": "fix(generator): parenthesize CONCAT paths in JSON arrow operators [CLAUDE] (#8701)",
+   "text_source": "PR #8701",
+   "tests": [
+    "_c/T20/dialects/test_duckdb.py::TestDuckDB::test_duckdb",
+    "_c/T20/dialects/test_sqlite.py::TestSQLite::test_json_arrow_precedence"
+   ]
+  },
+  {
+   "ticket": "T17",
+   "sha": "e6c7d5275707635d7f5cbf08ba6f8095126ab669",
+   "subject": "fix(parser): parse the column list after an INSERT target alias as the INSERT's [CLAUDE] (#8712)",
+   "text_source": "PR #8712",
+   "tests": [
+    "_c/T21/dialects/test_postgres.py::TestPostgres::test_ddl",
+    "_c/T21/dialects/test_sqlite.py::TestSQLite::test_ddl"
+   ]
+  }
+ ],
+ "regression_tests": 400
+}

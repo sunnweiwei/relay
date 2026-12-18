@@ -1,0 +1,255 @@
+{
+  "branches": {
+    "cli_information": {
+      "ignore_reason": "",
+      "ignored": false,
+      "ignored_tests": [],
+      "tests": [
+        "eval.tests.test_io_and_errors.test_long_help_lists_documented_public_switches",
+        "eval.tests.test_io_and_errors.test_long_version_reports_release",
+        "eval.tests.test_io_and_errors.test_short_help_alias_lists_documented_public_switches",
+        "eval.tests.test_io_and_errors.test_short_version_alias_reports_release"
+      ]
+    },
+    "commonmark_and_encoding": {
+      "ignore_reason": "",
+      "ignored": false,
+      "ignored_tests": [],
+      "tests": [
+        "eval.tests.test_markdown_core.test_angle_link_destination_unescapes_backslash_punctuation",
+        "eval.tests.test_markdown_core.test_block_elements_preserve_source_order",
+        "eval.tests.test_markdown_core.test_code_span_ampersand_is_escaped",
+        "eval.tests.test_markdown_core.test_crlf_line_endings_are_accepted",
+        "eval.tests.test_markdown_core.test_emphasis_and_strong_markup_are_rendered",
+        "eval.tests.test_markdown_core.test_full_reference_link_resolves_destination_and_title",
+        "eval.tests.test_markdown_core.test_invalid_utf8_bytes_are_passed_through",
+        "eval.tests.test_markdown_core.test_leading_utf8_bom_is_ignored",
+        "eval.tests.test_markdown_core.test_link_destination_ampersand_is_escaped",
+        "eval.tests.test_markdown_core.test_malformed_markdown_is_rendered_as_literal_text",
+        "eval.tests.test_markdown_core.test_missing_final_newline_is_accepted",
+        "eval.tests.test_markdown_core.test_nul_bytes_are_rendered_as_replacement_characters",
+        "eval.tests.test_markdown_core.test_supplementary_plane_punctuation_delimits_strong_emphasis",
+        "eval.tests.test_markdown_core.test_unclosed_strong_before_link_preserves_nested_emphasis",
+        "eval.tests.test_markdown_core.test_unicode_text_is_preserved"
+      ]
+    },
+    "declared-ignored-tests": {
+      "ignore_reason": "declared ignored by Step 2",
+      "ignored": true,
+      "ignored_tests": [
+        {
+          "name": "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_commonmark_conformance_variants]",
+          "reasons": [
+            {
+              "id": "ignored_manual"
+            }
+          ]
+        },
+        {
+          "name": "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_coverage_targeted_examples]",
+          "reasons": [
+            {
+              "id": "ignored_manual"
+            }
+          ]
+        },
+        {
+          "name": "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_extension_conformance_variants]",
+          "reasons": [
+            {
+              "id": "ignored_manual"
+            }
+          ]
+        },
+        {
+          "name": "input.existing_tests.test.pathological-tests.test_upstream_pathological_resource_stress",
+          "reasons": [
+            {
+              "id": "ignored_manual"
+            }
+          ]
+        },
+        {
+          "name": "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_library_fuzz_harness]",
+          "reasons": [
+            {
+              "id": "ignored_manual"
+            }
+          ]
+        }
+      ],
+      "tests": [
+        "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_commonmark_conformance_variants]",
+        "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_coverage_targeted_examples]",
+        "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_extension_conformance_variants]",
+        "input.existing_tests.test.pathological-tests.test_upstream_pathological_resource_stress",
+        "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_library_fuzz_harness]"
+      ]
+    },
+    "dialects_and_extensions": {
+      "ignore_reason": "",
+      "ignored": false,
+      "ignored_tests": [],
+      "tests": [
+        "eval.tests.test_dialects_and_extensions.test_collapse_whitespace_extension",
+        "eval.tests.test_dialects_and_extensions.test_explicit_commonmark_keeps_extensions_disabled",
+        "eval.tests.test_dialects_and_extensions.test_extensions_are_disabled_in_default_commonmark",
+        "eval.tests.test_dialects_and_extensions.test_github_dialect_enables_its_extension_bundle",
+        "eval.tests.test_dialects_and_extensions.test_hard_soft_break_extension",
+        "eval.tests.test_dialects_and_extensions.test_issue_104_short_table_row_with_link_is_padded_without_looping",
+        "eval.tests.test_dialects_and_extensions.test_issue_138_header_only_table_omits_tbody",
+        "eval.tests.test_dialects_and_extensions.test_issue_152_permissive_autolink_is_suppressed_inside_markdown_link",
+        "eval.tests.test_dialects_and_extensions.test_issue_212_table_cell_handles_empty_link_with_emphasis",
+        "eval.tests.test_dialects_and_extensions.test_issue_213_table_and_wikilink_extensions_preserve_span_boundaries",
+        "eval.tests.test_dialects_and_extensions.test_issue_222_strikethrough_pairs_with_latest_valid_opener",
+        "eval.tests.test_dialects_and_extensions.test_issue_226_permissive_url_autolinks_preserve_trailing_slash",
+        "eval.tests.test_dialects_and_extensions.test_issue_242_strikethrough_respects_punctuation_word_boundaries",
+        "eval.tests.test_dialects_and_extensions.test_issue_251_permissive_url_autolink_allows_plus_in_path",
+        "eval.tests.test_dialects_and_extensions.test_issue_41_indented_delimiter_opens_nested_table",
+        "eval.tests.test_dialects_and_extensions.test_issue_41_underindented_delimiter_is_list_text",
+        "eval.tests.test_dialects_and_extensions.test_issue_42_short_table_row_is_padded_after_inline_content",
+        "eval.tests.test_dialects_and_extensions.test_issue_53_adjacent_text_after_link",
+        "eval.tests.test_dialects_and_extensions.test_issue_53_punctuation_after_link",
+        "eval.tests.test_dialects_and_extensions.test_issue_69_emphasis_wraps_strike",
+        "eval.tests.test_dialects_and_extensions.test_issue_69_strike_wraps_code",
+        "eval.tests.test_dialects_and_extensions.test_issue_69_strike_wraps_emphasis",
+        "eval.tests.test_dialects_and_extensions.test_issue_76_parenthesized_permissive_url_autolink_stays_inside_emphasis",
+        "eval.tests.test_dialects_and_extensions.test_latex_math_delimiters_inside_words_remain_literal",
+        "eval.tests.test_dialects_and_extensions.test_latex_math_extension_renders_inline_and_display",
+        "eval.tests.test_dialects_and_extensions.test_permissive_atx_header_extension",
+        "eval.tests.test_dialects_and_extensions.test_permissive_autolinks_umbrella_enables_all_three",
+        "eval.tests.test_dialects_and_extensions.test_permissive_email_autolink_extension",
+        "eval.tests.test_dialects_and_extensions.test_permissive_url_autolink_extension",
+        "eval.tests.test_dialects_and_extensions.test_permissive_www_autolink_extension",
+        "eval.tests.test_dialects_and_extensions.test_strikethrough_extension",
+        "eval.tests.test_dialects_and_extensions.test_table_extension_accepts_128_column_boundary",
+        "eval.tests.test_dialects_and_extensions.test_table_extension_preserves_column_alignment",
+        "eval.tests.test_dialects_and_extensions.test_table_extension_rejects_129_column_boundary",
+        "eval.tests.test_dialects_and_extensions.test_task_list_extension_renders_checked_and_unchecked",
+        "eval.tests.test_dialects_and_extensions.test_underline_extension",
+        "eval.tests.test_dialects_and_extensions.test_wiki_link_accepts_documented_100_character_boundary",
+        "eval.tests.test_dialects_and_extensions.test_wiki_link_extension_preserves_target_and_label",
+        "eval.tests.test_dialects_and_extensions.test_wiki_link_rejects_101_character_overflow"
+      ]
+    },
+    "document_modes_and_metadata": {
+      "ignore_reason": "",
+      "ignored": false,
+      "ignored_tests": [],
+      "tests": [
+        "eval.tests.test_document_modes.test_css_option_does_not_force_full_document",
+        "eval.tests.test_document_modes.test_empty_full_html_has_empty_body",
+        "eval.tests.test_document_modes.test_full_html_css_link_is_inserted",
+        "eval.tests.test_document_modes.test_full_html_title_is_inserted",
+        "eval.tests.test_document_modes.test_full_html_wraps_fragment_with_metadata",
+        "eval.tests.test_document_modes.test_full_xhtml_composes_wrapper_and_void_syntax",
+        "eval.tests.test_document_modes.test_full_xhtml_css_link_is_self_closing",
+        "eval.tests.test_document_modes.test_grouped_short_format_flags_are_compatible",
+        "eval.tests.test_document_modes.test_short_full_html_alias_wraps_document",
+        "eval.tests.test_document_modes.test_short_stat_alias_preserves_output_channels",
+        "eval.tests.test_document_modes.test_short_xhtml_alias_self_closes_void_elements",
+        "eval.tests.test_document_modes.test_stat_keeps_html_on_stdout_and_timing_on_stderr",
+        "eval.tests.test_document_modes.test_stat_reports_timing_for_empty_document",
+        "eval.tests.test_document_modes.test_title_option_does_not_force_full_document",
+        "eval.tests.test_document_modes.test_xhtml_fragment_self_closes_void_elements"
+      ]
+    },
+    "entity_and_html_rendering": {
+      "ignore_reason": "",
+      "ignored": false,
+      "ignored_tests": [],
+      "tests": [
+        "eval.tests.test_entity_and_html_rendering.test_entities_are_decoded_by_default",
+        "eval.tests.test_entity_and_html_rendering.test_entities_inside_code_spans_are_not_decoded",
+        "eval.tests.test_entity_and_html_rendering.test_indented_code_is_enabled_by_default",
+        "eval.tests.test_entity_and_html_rendering.test_issue_11_link_title_entity_decodes_once",
+        "eval.tests.test_entity_and_html_rendering.test_issue_149_unclosed_html_block_in_list_does_not_consume_next_item",
+        "eval.tests.test_entity_and_html_rendering.test_issue_207_textarea_html_block_suppresses_markdown_until_closer",
+        "eval.tests.test_entity_and_html_rendering.test_issue_210_nested_image_uses_outer_title_and_flattened_alt",
+        "eval.tests.test_entity_and_html_rendering.test_issue_216_html_declaration_without_whitespace_is_recognized",
+        "eval.tests.test_entity_and_html_rendering.test_issue_2_inline_single_line",
+        "eval.tests.test_entity_and_html_rendering.test_issue_2_inline_tag_line_break",
+        "eval.tests.test_entity_and_html_rendering.test_issue_2_raw_block",
+        "eval.tests.test_entity_and_html_rendering.test_issue_33_entity_heavy_fence_info_is_attribute_escaped",
+        "eval.tests.test_entity_and_html_rendering.test_issue_4_image_alt_text_decodes_entities_without_markup",
+        "eval.tests.test_entity_and_html_rendering.test_no_html_blocks_escapes_block_content_only",
+        "eval.tests.test_entity_and_html_rendering.test_no_html_escapes_blocks_and_spans",
+        "eval.tests.test_entity_and_html_rendering.test_no_html_spans_escapes_inline_tags_only",
+        "eval.tests.test_entity_and_html_rendering.test_no_indented_code_turns_indentation_into_paragraph",
+        "eval.tests.test_entity_and_html_rendering.test_out_of_range_numeric_entities_become_replacement_characters",
+        "eval.tests.test_entity_and_html_rendering.test_raw_html_blocks_and_spans_are_enabled_by_default",
+        "eval.tests.test_entity_and_html_rendering.test_unknown_named_entities_remain_literal_text",
+        "eval.tests.test_entity_and_html_rendering.test_verbatim_entities_preserve_source_spelling"
+      ]
+    },
+    "input_output_and_diagnostics": {
+      "ignore_reason": "",
+      "ignored": false,
+      "ignored_tests": [],
+      "tests": [
+        "eval.tests.test_io_and_errors.test_attached_short_output_alias_writes_file",
+        "eval.tests.test_io_and_errors.test_default_stdin_is_converted_to_stdout",
+        "eval.tests.test_io_and_errors.test_double_dash_allows_hyphen_leading_filename",
+        "eval.tests.test_io_and_errors.test_empty_stdin_produces_empty_fragment",
+        "eval.tests.test_io_and_errors.test_existing_output_file_is_truncated",
+        "eval.tests.test_io_and_errors.test_explicit_dash_selects_stdin",
+        "eval.tests.test_io_and_errors.test_grouped_short_options_reject_unknown_member",
+        "eval.tests.test_io_and_errors.test_known_long_option_prefix_is_not_accepted",
+        "eval.tests.test_io_and_errors.test_long_output_option_writes_file",
+        "eval.tests.test_io_and_errors.test_missing_input_file_has_public_diagnostic",
+        "eval.tests.test_io_and_errors.test_missing_output_parent_is_rejected_without_stdout",
+        "eval.tests.test_io_and_errors.test_missing_output_value_is_rejected",
+        "eval.tests.test_io_and_errors.test_multiple_input_files_are_rejected",
+        "eval.tests.test_io_and_errors.test_no_argument_flag_rejects_attached_value",
+        "eval.tests.test_io_and_errors.test_output_dash_keeps_stdout_destination",
+        "eval.tests.test_io_and_errors.test_positional_file_is_converted",
+        "eval.tests.test_io_and_errors.test_unknown_long_option_diagnostic_strips_value",
+        "eval.tests.test_io_and_errors.test_unknown_long_option_is_rejected"
+      ]
+    },
+    "upstream_commonmark_regressions": {
+      "ignore_reason": "",
+      "ignored": false,
+      "ignored_tests": [],
+      "tests": [
+        "eval.tests.test_upstream_regressions.test_issue_100_max_length_domain_label_autolinks",
+        "eval.tests.test_upstream_regressions.test_issue_100_overlong_domain_label_stays_literal",
+        "eval.tests.test_upstream_regressions.test_issue_107_unequal_asterisk_runs_leave_extra_marker_literal",
+        "eval.tests.test_upstream_regressions.test_issue_10_unclosed_processing_instruction_in_list_renders_safely",
+        "eval.tests.test_upstream_regressions.test_issue_124_fenced_code_preserves_deep_indentation",
+        "eval.tests.test_upstream_regressions.test_issue_131_reference_image_nests_inside_reference_link",
+        "eval.tests.test_upstream_regressions.test_issue_142_distinct_ligature_folds_do_not_match_reference_labels",
+        "eval.tests.test_upstream_regressions.test_issue_14_mixed_asterisk_runs_resolve_nested_emphasis",
+        "eval.tests.test_upstream_regressions.test_issue_15_leading_triple_asterisk_leaves_unmatched_marker_literal",
+        "eval.tests.test_upstream_regressions.test_issue_190_indented_code_after_empty_list_stays_outside_list",
+        "eval.tests.test_upstream_regressions.test_issue_200_indented_code_after_html_comment_remains_code_block",
+        "eval.tests.test_upstream_regressions.test_issue_201_indented_fence_after_paragraph_stays_in_paragraph",
+        "eval.tests.test_upstream_regressions.test_issue_215_setext_underline_accepts_trailing_tab",
+        "eval.tests.test_upstream_regressions.test_issue_217_punctuation_boundaries_resolve_emphasis_runs",
+        "eval.tests.test_upstream_regressions.test_issue_21_inner_double_asterisks_remain_literal_in_emphasis",
+        "eval.tests.test_upstream_regressions.test_issue_223_both_edge_newlines_trim",
+        "eval.tests.test_upstream_regressions.test_issue_223_leading_newline_becomes_space",
+        "eval.tests.test_upstream_regressions.test_issue_223_trailing_newline_becomes_space",
+        "eval.tests.test_upstream_regressions.test_issue_248_atx_tab_after_marker",
+        "eval.tests.test_upstream_regressions.test_issue_248_setext_content_trailing_tab",
+        "eval.tests.test_upstream_regressions.test_issue_250_spaces_after_tab_make_hard_break",
+        "eval.tests.test_upstream_regressions.test_issue_250_spaces_before_tab_do_not_make_hard_break",
+        "eval.tests.test_upstream_regressions.test_issue_271_cross_line_code_span_does_not_leak_closer",
+        "eval.tests.test_upstream_regressions.test_issue_292_trailing_tab_closes_fenced_code",
+        "eval.tests.test_upstream_regressions.test_issue_295_language_prefix_is_not_duplicated",
+        "eval.tests.test_upstream_regressions.test_issue_36_overlapping_underscore_runs_resolve_nested_emphasis",
+        "eval.tests.test_upstream_regressions.test_issue_39_backslash_reference_definition_is_consumed_safely",
+        "eval.tests.test_upstream_regressions.test_issue_40_multiline_link_title_closes_before_adjacent_text",
+        "eval.tests.test_upstream_regressions.test_issue_65_unclosed_backtick_is_literal_text",
+        "eval.tests.test_upstream_regressions.test_issue_74_reference_definition_code_and_empty_list_render_safely",
+        "eval.tests.test_upstream_regressions.test_issue_78_reference_labels_apply_multicodepoint_case_folding",
+        "eval.tests.test_upstream_regressions.test_issue_83_empty_blockquote_interrupts_paragraph",
+        "eval.tests.test_upstream_regressions.test_issue_95_dot_without_leading_digit_is_not_ordered_list",
+        "eval.tests.test_upstream_regressions.test_issue_96_internal_whitespace_normalizes",
+        "eval.tests.test_upstream_regressions.test_issue_96_label_prefixes_do_not_match",
+        "eval.tests.test_upstream_regressions.test_issue_97_crossed_asterisk_runs_resolve_nested_emphasis",
+        "eval.tests.test_upstream_regressions.test_issue_9_multiline_reference_label_resolves_in_blockquote"
+      ]
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+ "queries": [
+  {
+   "key": "Q000",
+   "value": "Q000=1308;"
+  },
+  {
+   "key": "Q001",
+   "value": "Q001=1322;"
+  },
+  {
+   "key": "Q002",
+   "value": "Q002=91.09;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q003",
+   "value": "Q003=Home;"
+  },
+  {
+   "key": "Q004",
+   "value": "Q004=90.99;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q005",
+   "value": "Q005=1930;"
+  },
+  {
+   "key": "Q006",
+   "value": "Q006=1969;"
+  },
+  {
+   "key": "Q007",
+   "value": "Q007=480;"
+  },
+  {
+   "key": "Q008",
+   "value": "Q008=283860.82;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q009",
+   "value": "Q009=269353.09;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q010",
+   "value": "Q010=-5054.19;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q011",
+   "value": "Q011=440;"
+  },
+  {
+   "key": "Q012",
+   "value": "Q012=-2542.60;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q013",
+   "value": "Q013=1361839.79;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q014",
+   "value": "Q014=1266;"
+  },
+  {
+   "key": "Q015",
+   "value": "Q015=253403.60;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q016",
+   "value": "Q016=Home & Garden;"
+  },
+  {
+   "key": "Q017",
+   "value": "Q017=77.05;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q018",
+   "value": "Q018=Home & Garden;"
+  },
+  {
+   "key": "Q019",
+   "value": "Q019=Home & Garden;"
+  },
+  {
+   "key": "Q020",
+   "value": "Q020=81.80;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q021",
+   "value": "Q021=246169.67;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q022",
+   "value": "Q022=-32213.16;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q023",
+   "value": "Q023=Home & Garden;"
+  },
+  {
+   "key": "Q024",
+   "value": "Q024=Home & Garden;"
+  },
+  {
+   "key": "Q025",
+   "value": "Q025=366494.47;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q026",
+   "value": "Q026=1234;"
+  },
+  {
+   "key": "Q027",
+   "value": "Q027=0.00;",
+   "tolerance": 0.011
+  }
+ ]
+}

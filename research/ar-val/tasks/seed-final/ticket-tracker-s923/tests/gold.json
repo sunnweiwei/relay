@@ -1,0 +1,232 @@
+{
+  "queries": [
+    {
+      "qid": 0,
+      "key": "Q000",
+      "value": "PLAT-1028.blockers=none;"
+    },
+    {
+      "qid": 1,
+      "key": "Q001",
+      "value": "api.Blocked=1;"
+    },
+    {
+      "qid": 2,
+      "key": "Q002",
+      "value": "PLAT-1054.labels=customer-facing,data-loss,flaky-test,good-first-issue,needs-design,perf,q3-goal,regression,security,tech-debt;"
+    },
+    {
+      "qid": 3,
+      "key": "Q003",
+      "value": "PLAT-1138=unassigned,Open;"
+    },
+    {
+      "qid": 4,
+      "key": "Q004",
+      "value": "PLAT-1071.labels=customer-facing,good-first-issue,hotfix,needs-design,on-call,perf;"
+    },
+    {
+      "qid": 5,
+      "key": "Q005",
+      "value": "PLAT-1030.blockers=PLAT-1036;"
+    },
+    {
+      "qid": 6,
+      "key": "Q006",
+      "value": "PLAT-1211=unassigned,Open;"
+    },
+    {
+      "qid": 7,
+      "key": "Q007",
+      "value": "PLAT-1144=PLAT-1054;"
+    },
+    {
+      "qid": 8,
+      "key": "Q008",
+      "value": "PLAT-1088=j.kim,Done;"
+    },
+    {
+      "qid": 9,
+      "key": "Q009",
+      "value": "PLAT-1249.blockers=none;"
+    },
+    {
+      "qid": 10,
+      "key": "Q010",
+      "value": "search.Open=13;"
+    },
+    {
+      "qid": 11,
+      "key": "Q011",
+      "value": "PLAT-1117=r.gomez,Won't Do;"
+    },
+    {
+      "qid": 12,
+      "key": "Q012",
+      "value": "api.In_Review=1;"
+    },
+    {
+      "qid": 13,
+      "key": "Q013",
+      "value": "PLAT-1085=PLAT-1015;"
+    },
+    {
+      "qid": 14,
+      "key": "Q014",
+      "value": "PLAT-1058=PLAT-1015;"
+    },
+    {
+      "qid": 15,
+      "key": "Q015",
+      "value": "PLAT-1002.blockers=none;"
+    },
+    {
+      "qid": 16,
+      "key": "Q016",
+      "value": "PLAT-1255=unassigned,Done;"
+    },
+    {
+      "qid": 17,
+      "key": "Q017",
+      "value": "PLAT-1237=li.wei,Open;"
+    },
+    {
+      "qid": 18,
+      "key": "Q018",
+      "value": "PLAT-1085=s.patel,Done;"
+    },
+    {
+      "qid": 19,
+      "key": "Q019",
+      "value": "PLAT-1154.labels=none;"
+    },
+    {
+      "qid": 20,
+      "key": "Q020",
+      "value": "PLAT-1141=PLAT-1016;"
+    },
+    {
+      "qid": 21,
+      "key": "Q021",
+      "value": "PLAT-1254=unassigned,Open;"
+    },
+    {
+      "qid": 22,
+      "key": "Q022",
+      "value": "PLAT-1023=unassigned,Blocked;"
+    },
+    {
+      "qid": 23,
+      "key": "Q023",
+      "value": "PLAT-1078.labels=flaky-test,good-first-issue,hotfix,q3-goal,regression,tech-debt;"
+    },
+    {
+      "qid": 24,
+      "key": "Q024",
+      "value": "PLAT-1163.blockers=none;"
+    },
+    {
+      "qid": 25,
+      "key": "Q025",
+      "value": "PLAT-1256=unassigned,In Progress;"
+    },
+    {
+      "qid": 26,
+      "key": "Q026",
+      "value": "PLAT-1140.blockers=none;"
+    },
+    {
+      "qid": 27,
+      "key": "Q027",
+      "value": "PLAT-1251=unassigned,Done;"
+    },
+    {
+      "qid": 28,
+      "key": "Q028",
+      "value": "PLAT-1160.labels=good-first-issue,hotfix,needs-design,perf,q3-goal,regression;"
+    },
+    {
+      "qid": 29,
+      "key": "Q029",
+      "value": "PLAT-1033=f.costa,Done;"
+    },
+    {
+      "qid": 30,
+      "key": "Q030",
+      "value": "PLAT-1095=p.rossi,Won't Do;"
+    },
+    {
+      "qid": 31,
+      "key": "Q031",
+      "value": "web.In_Progress=4;"
+    },
+    {
+      "qid": 32,
+      "key": "Q032",
+      "value": "billing.In_Review=2;"
+    },
+    {
+      "qid": 33,
+      "key": "Q033",
+      "value": "PLAT-1144=PLAT-1054;"
+    },
+    {
+      "qid": 34,
+      "key": "Q034",
+      "value": "PLAT-1123=unassigned,Done;"
+    },
+    {
+      "qid": 35,
+      "key": "Q035",
+      "value": "search.In_Review=0;"
+    },
+    {
+      "qid": 36,
+      "key": "Q036",
+      "value": "PLAT-1159=f.costa,Blocked;"
+    },
+    {
+      "qid": 37,
+      "key": "Q037",
+      "value": "PLAT-1129.labels=customer-facing,flaky-test,q3-goal,regression,security;"
+    },
+    {
+      "qid": 38,
+      "key": "Q038",
+      "value": "PLAT-1065=t.nguyen,Done;"
+    },
+    {
+      "qid": 39,
+      "key": "Q039",
+      "value": "PLAT-1155.labels=customer-facing,data-loss,flaky-test,hotfix,on-call;"
+    },
+    {
+      "qid": 40,
+      "key": "Q040",
+      "value": "PLAT-1093.labels=none;"
+    },
+    {
+      "qid": 41,
+      "key": "Q041",
+      "value": "PLAT-1269.blockers=none;"
+    },
+    {
+      "qid": 42,
+      "key": "Q042",
+      "value": "PLAT-1256=unassigned,In Progress;"
+    },
+    {
+      "qid": 43,
+      "key": "Q043",
+      "value": "PLAT-1087.blockers=PLAT-1053;"
+    }
+  ],
+  "meta": {
+    "task_family": "kv_store",
+    "generator": "ar-val/ticket-tracker",
+    "seed": 923,
+    "n_ops": 39,
+    "queries": 44,
+    "streamed_tokens": 175178
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "task_family": "kv_store",
+  "generator": "ar-val/config-drift",
+  "seed": 101,
+  "n_ops": 37,
+  "queries": 40,
+  "streamed_tokens": 201724
+}

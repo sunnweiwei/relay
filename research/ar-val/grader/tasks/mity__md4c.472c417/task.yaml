@@ -1,0 +1,6 @@
+repository: "mity/md4c"
+commit: "472c417005c2c71b8617de4f7b8d6b30411d78f4"
+language: "cpp"
+difficulty: "medium"
+eval_clean_hashes:
+- "d8a0ef2614330931b0b4bf4fdf929d3d1ef12feaa11a7bd47922be2d841da55b"

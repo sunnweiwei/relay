@@ -1,0 +1,69 @@
+{
+ "repo": "python-attrs/cattrs",
+ "base": "9e0e6eebde5764883eadbc9598a67835d52d2b66",
+ "final": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+ "tickets": [
+  {
+   "ticket": "T01",
+   "sha": "39a4d6ebe1ab2113d9aeda28b82ed18f90ab5b53",
+   "subject": "Apply attrs' converter to default before omit_if_default check (#696)",
+   "text_source": "PR #696 + written description",
+   "tests": [
+    "test_converter.py::test_omit_default_with_attrs_converter_roundtrip"
+   ]
+  },
+  {
+   "ticket": "T02",
+   "sha": "74adfc28ee278b0c58c6da6e736a14497f64bdd1",
+   "subject": "An initial implementation of unstructuring and structuring enums with complex values (#702)",
+   "text_source": "issue #699 + written description",
+   "tests": [
+    "test_enums.py::test_unstructure_complex_enum",
+    "test_enums.py::test_structure_complex_enum"
+   ]
+  },
+  {
+   "ticket": "T03",
+   "sha": "6941413cb7907882bd3695c7ad654a2d28d60fc4",
+   "subject": "Generate rename metadata for aliases in generated hooks (#710)",
+   "text_source": "PR #710 + written description + written description",
+   "tests": [
+    "test_gen_dict.py::test_alias_implicit_rename"
+   ]
+  },
+  {
+   "ticket": "T04",
+   "sha": "31c19cee405100b084e139e2d955c568dcd1010a",
+   "subject": "Fix `include_subclasses` + configure_tagged_union when diamond inheritance is used (#713)",
+   "text_source": "PR #713 + written description + written description",
+   "tests": [
+    "strategies/test_include_subclasses.py::test_diamond_inheritance"
+   ]
+  },
+  {
+   "ticket": "T05",
+   "sha": "4c20ab73c035884f2f9bb9b0e279bd5861da5b85",
+   "subject": "configure_tagged_unions: fix recursive type aliases (#714)",
+   "text_source": "PR #714 + written description",
+   "tests": [
+    "strategies/test_tagged_unions_695.py::test_recursive_type_alias"
+   ]
+  },
+  {
+   "ticket": "T06",
+   "sha": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+   "subject": "Support overrides in annotated attributes (#717)",
+   "text_source": "PR #717 + written description + written description",
+   "tests": [
+    "test_annotated_overrides.py::test_annotated_override_attrs",
+    "test_annotated_overrides.py::test_annotated_override_dataclasses",
+    "test_annotated_overrides.py::test_annotated_override_typeddict",
+    "test_annotated_overrides.py::test_annotated_override_namedtuple",
+    "test_annotated_overrides.py::test_annotated_override_hooks",
+    "test_annotated_overrides.py::test_annotated_override_omit_if_default",
+    "test_annotated_overrides.py::test_overrides_attribute_populated"
+   ]
+  }
+ ],
+ "regression_tests": 83
+}

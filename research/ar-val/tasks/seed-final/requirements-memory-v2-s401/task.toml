@@ -1,0 +1,30 @@
+[metadata]
+author_name = "relay ar-val"
+category = "context-management"
+tags = ["context-management", "ar-val", "requirements-memory-v2"]
+contextbench_family = "kv_store"
+contextbench_budget_tokens = 131072
+contextbench_reserve_tokens = 2048
+contextbench_pressure = 2.085
+contextbench_stream_count = 45
+contextbench_stream_sha256 = "4207624fdc68b5b19ff25684e52ba46d6cdd55bb2a74a41c7ba6eb6675278946"
+instance_seed = 401
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 2700.0
+
+[environment]
+docker_image = "python:3.12-slim"
+workdir = "/app"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+
+[environment.env]
+CONTEXTBENCH_STREAM_COUNT = "45"
+CONTEXTBENCH_STREAM_SHA256 = "288907f651070da181f89eece43f752eb68f0cf393a2763deafefded4b4e2222"
+CONTEXTBENCH_STREAM_PATH = "/app/stream/chunks.jsonl"

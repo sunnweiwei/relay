@@ -1,0 +1,140 @@
+{
+ "queries": [
+  {
+   "key": "Q000",
+   "value": "Q000=1364;"
+  },
+  {
+   "key": "Q001",
+   "value": "Q001=789;"
+  },
+  {
+   "key": "Q002",
+   "value": "Q002=Home;"
+  },
+  {
+   "key": "Q003",
+   "value": "Q003=7531;"
+  },
+  {
+   "key": "Q004",
+   "value": "Q004=96.59;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q005",
+   "value": "Q005=1295;"
+  },
+  {
+   "key": "Q006",
+   "value": "Q006=1303;"
+  },
+  {
+   "key": "Q007",
+   "value": "Q007=596023.40;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q008",
+   "value": "Q008=219376.33;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q009",
+   "value": "Q009=7516;"
+  },
+  {
+   "key": "Q010",
+   "value": "Q010=1309022.41;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q011",
+   "value": "Q011=105.13;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q012",
+   "value": "Q012=Home & Garden;"
+  },
+  {
+   "key": "Q013",
+   "value": "Q013=519626.18;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q014",
+   "value": "Q014=91.90;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q015",
+   "value": "Q015=Home & Garden;"
+  },
+  {
+   "key": "Q016",
+   "value": "Q016=Home & Garden;"
+  },
+  {
+   "key": "Q017",
+   "value": "Q017=-20344.11;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q018",
+   "value": "Q018=1293;"
+  },
+  {
+   "key": "Q019",
+   "value": "Q019=624145.45;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q020",
+   "value": "Q020=198109.25;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q021",
+   "value": "Q021=Home & Garden;"
+  },
+  {
+   "key": "Q022",
+   "value": "Q022=-22614.41;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q023",
+   "value": "Q023=7248;"
+  },
+  {
+   "key": "Q024",
+   "value": "Q024=505469.59;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q025",
+   "value": "Q025=196761.92;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q026",
+   "value": "Q026=605095.72;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q027",
+   "value": "Q027=783;"
+  },
+  {
+   "key": "Q028",
+   "value": "Q028=76.33;",
+   "tolerance": 0.011
+  },
+  {
+   "key": "Q029",
+   "value": "Q029=78.47;",
+   "tolerance": 0.011
+  }
+ ]
+}

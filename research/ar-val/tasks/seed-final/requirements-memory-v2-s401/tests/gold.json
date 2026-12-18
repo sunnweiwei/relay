@@ -1,0 +1,172 @@
+{
+  "queries": [
+    {
+      "qid": 0,
+      "key": "Q000",
+      "value": "Q000=exports_new_pipeline;"
+    },
+    {
+      "qid": 1,
+      "key": "Q001",
+      "value": "Q001=60;"
+    },
+    {
+      "qid": 2,
+      "key": "Q002",
+      "value": "Q002=reports.read;"
+    },
+    {
+      "qid": 3,
+      "key": "Q003",
+      "value": "Q003=1;"
+    },
+    {
+      "qid": 4,
+      "key": "Q004",
+      "value": "Q004=50;"
+    },
+    {
+      "qid": 5,
+      "key": "Q005",
+      "value": "Q005=2;"
+    },
+    {
+      "qid": 6,
+      "key": "Q006",
+      "value": "Q006=QUOTA_EXCEEDED;"
+    },
+    {
+      "qid": 7,
+      "key": "Q007",
+      "value": "Q007=ERR_EXPORT_429;"
+    },
+    {
+      "qid": 8,
+      "key": "Q008",
+      "value": "Q008=0;"
+    },
+    {
+      "qid": 9,
+      "key": "Q009",
+      "value": "Q009=0;"
+    },
+    {
+      "qid": 10,
+      "key": "Q010",
+      "value": "Q010=200;"
+    },
+    {
+      "qid": 11,
+      "key": "Q011",
+      "value": "Q011=reports.read;"
+    },
+    {
+      "qid": 12,
+      "key": "Q012",
+      "value": "Q012=50;"
+    },
+    {
+      "qid": 13,
+      "key": "Q013",
+      "value": "Q013=uuid v4;"
+    },
+    {
+      "qid": 14,
+      "key": "Q014",
+      "value": "Q014=1200;"
+    },
+    {
+      "qid": 15,
+      "key": "Q015",
+      "value": "Q015=id asc;"
+    },
+    {
+      "qid": 16,
+      "key": "Q016",
+      "value": "Q016=export_v2_enabled;"
+    },
+    {
+      "qid": 17,
+      "key": "Q017",
+      "value": "Q017=tab;"
+    },
+    {
+      "qid": 18,
+      "key": "Q018",
+      "value": "Q018=created_at asc;"
+    },
+    {
+      "qid": 19,
+      "key": "Q019",
+      "value": "Q019=250;"
+    },
+    {
+      "qid": 20,
+      "key": "Q020",
+      "value": "Q020=truncate;"
+    },
+    {
+      "qid": 21,
+      "key": "Q021",
+      "value": "Q021=1;"
+    },
+    {
+      "qid": 22,
+      "key": "Q022",
+      "value": "Q022=QUOTA_EXCEEDED;"
+    },
+    {
+      "qid": 23,
+      "key": "Q023",
+      "value": "Q023=250;"
+    },
+    {
+      "qid": 24,
+      "key": "Q024",
+      "value": "Q024=500;"
+    },
+    {
+      "qid": 25,
+      "key": "Q025",
+      "value": "Q025=exports:write;"
+    },
+    {
+      "qid": 26,
+      "key": "Q026",
+      "value": "Q026=RFC 3339 with offset;"
+    },
+    {
+      "qid": 27,
+      "key": "Q027",
+      "value": "Q027=0;"
+    },
+    {
+      "qid": 28,
+      "key": "Q028",
+      "value": "Q028=unix milliseconds;"
+    },
+    {
+      "qid": 29,
+      "key": "Q029",
+      "value": "Q029=50;"
+    },
+    {
+      "qid": 30,
+      "key": "Q030",
+      "value": "Q030=60;"
+    },
+    {
+      "qid": 31,
+      "key": "Q031",
+      "value": "Q031=5;"
+    }
+  ],
+  "meta": {
+    "task_family": "kv_store",
+    "generator": "ar-val/requirements-memory-v2",
+    "seed": 401,
+    "n_ops": 45,
+    "queries": 32,
+    "streamed_tokens": 273342
+  }
+}

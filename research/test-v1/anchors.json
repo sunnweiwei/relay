@@ -1,0 +1,66 @@
+{
+ "edgebench": {
+  "anchorhead_text_adventure": [
+   0.0,
+   97.0
+  ],
+  "borden_source_inversion": [
+   7.033,
+   109.0
+  ],
+  "cta_risk_budget_optimization": [
+   21.875,
+   53.75
+  ],
+  "ffmpeg_swscale_reimplementation": [
+   0.648081,
+   12.888967
+  ],
+  "jagua_nesting_optimization": [
+   2.38148,
+   45.774436
+  ],
+  "k12_math_recommendation": [
+   19.282,
+   44.468
+  ],
+  "nethack_dungeon_agent": [
+   9.4,
+   1509.7
+  ],
+  "ordinal_notation_well_foundedness": [
+   3.0,
+   85.0
+  ],
+  "warehouse_forklift_routing": [
+   900.7000000000002,
+   60021.200000000004
+  ]
+ },
+ "cl": {
+  "blind_spectrum_monitoring": [
+   0.3357,
+   0.6617
+  ],
+  "codebase_adaptation": [
+   0.0,
+   0.9184
+  ],
+  "cohort_studies": [
+   -0.0764,
+   0.0431
+  ],
+  "database_exploration": [
+   0.2017,
+   0.815
+  ],
+  "exploitable_poker": [
+   0.1708,
+   19.45
+  ],
+  "sales_prediction": [
+   0.612,
+   0.9022
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "queries": [
+  {
+   "key": "Q000",
+   "value": "Q000=2;",
+   "request": 2
+  },
+  {
+   "key": "Q001",
+   "value": "Q001=0;",
+   "request": 5
+  },
+  {
+   "key": "Q002",
+   "value": "Q002=ops@stoneanalytics.com;",
+   "request": 10
+  },
+  {
+   "key": "Q003",
+   "value": "Q003=Bronze;",
+   "request": 12
+  },
+  {
+   "key": "Q004",
+   "value": "Q004=Denver;",
+   "request": 15
+  },
+  {
+   "key": "Q005",
+   "value": "Q005=Richmond;",
+   "request": 17
+  },
+  {
+   "key": "Q006",
+   "value": "Q006=(711) 555-2557;",
+   "request": 18
+  },
+  {
+   "key": "Q007",
+   "value": "Q007=0;",
+   "request": 24
+  },
+  {
+   "key": "Q008",
+   "value": "Q008=Waiting;",
+   "request": 27
+  },
+  {
+   "key": "Q009",
+   "value": "Q009=$1950.16;",
+   "request": 29
+  },
+  {
+   "key": "Q010",
+   "value": "Q010=(761) 555-8819;",
+   "request": 37
+  },
+  {
+   "key": "Q011",
+   "value": "Q011=ops@stoneanalytics.com;",
+   "request": 39
+  }
+ ]
+}

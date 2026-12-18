@@ -1,0 +1,9 @@
+{
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "hours": 4.0,
+ "codex": "0.171.0",
+ "task": "context-strategy",
+ "lab_login": "lab.json",
+ "lab_login2": null
+}

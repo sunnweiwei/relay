@@ -1,0 +1,11 @@
+[metadata]
+author_name = "relay ar-val"
+category = "context-management"
+tags = ["ar-val", "gui-session", "multimodal"]
+seed = 2
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+workdir = "/app"

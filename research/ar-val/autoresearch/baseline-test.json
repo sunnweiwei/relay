@@ -1,0 +1,85 @@
+{
+ "arm": "native (Codex's own compaction)",
+ "mean_score": 0.4246,
+ "mean_cost_usd": 0.09,
+ "tasks": {
+  "ticket-tracker-s922": {
+   "score": 0.4318,
+   "cost_usd": 0.0543,
+   "minutes": 3.8,
+   "ended": "ok"
+  },
+  "experiment-tracker-s932": {
+   "score": 0.3182,
+   "cost_usd": 0.0683,
+   "minutes": 3.0,
+   "ended": "ok"
+  },
+  "schema-migrations-s911": {
+   "score": 0.5455,
+   "cost_usd": 0.0582,
+   "minutes": 3.5,
+   "ended": "ok"
+  },
+  "experiment-tracker-s933": {
+   "score": 0.4091,
+   "cost_usd": 0.0716,
+   "minutes": 4.2,
+   "ended": "ok"
+  },
+  "schema-migrations-s912": {
+   "score": 0.4091,
+   "cost_usd": 0.0576,
+   "minutes": 3.5,
+   "ended": "ok"
+  },
+  "ticket-tracker-s923": {
+   "score": 0.3182,
+   "cost_usd": 0.052,
+   "minutes": 3.1,
+   "ended": "ok"
+  },
+  "rustq__3body-lang.fa2a7d5": {
+   "score": 0.7721,
+   "cost_usd": 0.117,
+   "minutes": 24.0,
+   "ended": "ok"
+  },
+  "vladimirmarkelov__ttdl.f0e6ecb": {
+   "score": 0.0,
+   "cost_usd": 0.1859,
+   "minutes": 29.9,
+   "ended": "ok"
+  },
+  "ticket-tracker-s921": {
+   "score": 0.3182,
+   "cost_usd": 0.0529,
+   "minutes": 3.3,
+   "ended": "ok"
+  },
+  "experiment-tracker-s931": {
+   "score": 0.3182,
+   "cost_usd": 0.0724,
+   "minutes": 4.2,
+   "ended": "ok"
+  },
+  "schema-migrations-s913": {
+   "score": 0.4091,
+   "cost_usd": 0.0565,
+   "minutes": 2.9,
+   "ended": "ok"
+  },
+  "repo-session-networkx": {
+   "score": 0.8958,
+   "cost_usd": 0.1151,
+   "minutes": 16.3,
+   "ended": "ok"
+  },
+  "tkuchiki__alp.971c46c": {
+   "score": 0.3741,
+   "cost_usd": 0.2088,
+   "minutes": 30.9,
+   "ended": "ok"
+  }
+ }
+}

@@ -1,0 +1,232 @@
+{
+  "queries": [
+    {
+      "qid": 0,
+      "key": "Q000",
+      "value": "PLAT-1057=unassigned,In Progress;"
+    },
+    {
+      "qid": 1,
+      "key": "Q001",
+      "value": "PLAT-1085.labels=needs-design,regression,tech-debt;"
+    },
+    {
+      "qid": 2,
+      "key": "Q002",
+      "value": "PLAT-1002.labels=q3-goal;"
+    },
+    {
+      "qid": 3,
+      "key": "Q003",
+      "value": "PLAT-1010=m.okafor,Won't Do;"
+    },
+    {
+      "qid": 4,
+      "key": "Q004",
+      "value": "PLAT-1048.blockers=PLAT-1031;"
+    },
+    {
+      "qid": 5,
+      "key": "Q005",
+      "value": "infra.Open=3;"
+    },
+    {
+      "qid": 6,
+      "key": "Q006",
+      "value": "PLAT-1111=unassigned,In Progress;"
+    },
+    {
+      "qid": 7,
+      "key": "Q007",
+      "value": "PLAT-1091.blockers=PLAT-1076;"
+    },
+    {
+      "qid": 8,
+      "key": "Q008",
+      "value": "PLAT-1145=li.wei,Open;"
+    },
+    {
+      "qid": 9,
+      "key": "Q009",
+      "value": "PLAT-1250=unassigned,Open;"
+    },
+    {
+      "qid": 10,
+      "key": "Q010",
+      "value": "PLAT-1007.blockers=none;"
+    },
+    {
+      "qid": 11,
+      "key": "Q011",
+      "value": "PLAT-1259.labels=needs-design,perf;"
+    },
+    {
+      "qid": 12,
+      "key": "Q012",
+      "value": "PLAT-1212=m.okafor,Blocked;"
+    },
+    {
+      "qid": 13,
+      "key": "Q013",
+      "value": "PLAT-1040=PLAT-1186;"
+    },
+    {
+      "qid": 14,
+      "key": "Q014",
+      "value": "PLAT-1177=s.patel,Won't Do;"
+    },
+    {
+      "qid": 15,
+      "key": "Q015",
+      "value": "PLAT-1124=PLAT-1198;"
+    },
+    {
+      "qid": 16,
+      "key": "Q016",
+      "value": "PLAT-1058=PLAT-1145;"
+    },
+    {
+      "qid": 17,
+      "key": "Q017",
+      "value": "api.Open=9;"
+    },
+    {
+      "qid": 18,
+      "key": "Q018",
+      "value": "PLAT-1118=o.adeyemi,In Progress;"
+    },
+    {
+      "qid": 19,
+      "key": "Q019",
+      "value": "PLAT-1272=unassigned,Open;"
+    },
+    {
+      "qid": 20,
+      "key": "Q020",
+      "value": "PLAT-1074=PLAT-1007;"
+    },
+    {
+      "qid": 21,
+      "key": "Q021",
+      "value": "PLAT-1119=o.adeyemi,Done;"
+    },
+    {
+      "qid": 22,
+      "key": "Q022",
+      "value": "data.In_Progress=6;"
+    },
+    {
+      "qid": 23,
+      "key": "Q023",
+      "value": "PLAT-1050=t.nguyen,Done;"
+    },
+    {
+      "qid": 24,
+      "key": "Q024",
+      "value": "PLAT-1175=t.nguyen,Blocked;"
+    },
+    {
+      "qid": 25,
+      "key": "Q025",
+      "value": "PLAT-1011=PLAT-1014;"
+    },
+    {
+      "qid": 26,
+      "key": "Q026",
+      "value": "PLAT-1118=o.adeyemi,In Progress;"
+    },
+    {
+      "qid": 27,
+      "key": "Q027",
+      "value": "api.In_Progress=2;"
+    },
+    {
+      "qid": 28,
+      "key": "Q028",
+      "value": "PLAT-1212=m.okafor,Blocked;"
+    },
+    {
+      "qid": 29,
+      "key": "Q029",
+      "value": "PLAT-1232=unassigned,Won't Do;"
+    },
+    {
+      "qid": 30,
+      "key": "Q030",
+      "value": "PLAT-1209=PLAT-1190;"
+    },
+    {
+      "qid": 31,
+      "key": "Q031",
+      "value": "PLAT-1247=unassigned,Blocked;"
+    },
+    {
+      "qid": 32,
+      "key": "Q032",
+      "value": "data.In_Progress=6;"
+    },
+    {
+      "qid": 33,
+      "key": "Q033",
+      "value": "search.Open=13;"
+    },
+    {
+      "qid": 34,
+      "key": "Q034",
+      "value": "PLAT-1170=unassigned,Done;"
+    },
+    {
+      "qid": 35,
+      "key": "Q035",
+      "value": "PLAT-1155.labels=customer-facing,flaky-test,perf,q3-goal,regression,security;"
+    },
+    {
+      "qid": 36,
+      "key": "Q036",
+      "value": "PLAT-1131.labels=data-loss,needs-design,perf,regression;"
+    },
+    {
+      "qid": 37,
+      "key": "Q037",
+      "value": "PLAT-1151=dana.k,In Progress;"
+    },
+    {
+      "qid": 38,
+      "key": "Q038",
+      "value": "PLAT-1151=dana.k,In Progress;"
+    },
+    {
+      "qid": 39,
+      "key": "Q039",
+      "value": "PLAT-1223=m.okafor,Blocked;"
+    },
+    {
+      "qid": 40,
+      "key": "Q040",
+      "value": "PLAT-1016=PLAT-1150;"
+    },
+    {
+      "qid": 41,
+      "key": "Q041",
+      "value": "PLAT-1089.labels=data-loss;"
+    },
+    {
+      "qid": 42,
+      "key": "Q042",
+      "value": "PLAT-1202=unassigned,Done;"
+    },
+    {
+      "qid": 43,
+      "key": "Q043",
+      "value": "PLAT-1241.blockers=none;"
+    }
+  ],
+  "meta": {
+    "task_family": "kv_store",
+    "generator": "ar-val/ticket-tracker",
+    "seed": 922,
+    "n_ops": 38,
+    "queries": 44,
+    "streamed_tokens": 174251
+  }
+}

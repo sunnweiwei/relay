@@ -1,0 +1,6 @@
+#!/bin/bash.real
+# Every commit is copied at once to the history kept outside this container (all branches), so no version is lost.
+if [ -d /opt/ar/history.git ]; then
+  git push -q --force /opt/ar/history.git --all 2>/dev/null || echo "(history copy failed; it is retried at the next commit)" >&2
+fi
+exit 0

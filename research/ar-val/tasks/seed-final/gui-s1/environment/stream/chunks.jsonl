@@ -1,0 +1,40 @@
+{"index": 0, "header": "request 1", "body": "**Request 1**: Please reassign Harbor Studio's ticket \"API key stopped working\" to Marco."}
+{"index": 1, "header": "request 2", "body": "**Request 2**: North Outfitters emailed us: their billing contact changed. Please set their email to team@northoutfitters.com."}
+{"index": 2, "header": "request 3", "body": "**Request 3**: Sales approved a tier change for Copper Outfitters: set them to Silver."}
+{"index": 3, "header": "request 4", "body": "**Request 4**: Sales approved a tier change for Silver Dental: set them to Bronze."}
+{"index": 4, "header": "request 5", "body": "**Request 5**: Please reassign Harbor Works's ticket \"Delivery arrived damaged\" to Marco."}
+{"index": 5, "header": "question Q000", "body": "**Request 6**: Q000: How many of North Outfitters's orders are currently Pending?"}
+{"index": 6, "header": "request 7", "body": "**Request 7**: Sales approved a tier change for Maple Farms: set them to Gold."}
+{"index": 7, "header": "request 8", "body": "**Request 8**: Phone call from Oak & Supply: their new main number is (819) 555-6845. Please update the customer record."}
+{"index": 8, "header": "request 9", "body": "**Request 9**: The order Maple Partners placed on 2026-03-01 has left the warehouse: mark it Shipped."}
+{"index": 9, "header": "request 10", "body": "**Request 10**: The customer from request 8 is moving: set their city to Raleigh."}
+{"index": 10, "header": "question Q001", "body": "**Request 11**: Q001: What is River & Analytics's phone on file?"}
+{"index": 11, "header": "question Q002", "body": "**Request 12**: Q002: What was the total of the order you updated in request 9?"}
+{"index": 12, "header": "request 13", "body": "**Request 13**: Sales approved a tier change for Golden & Goods: set them to Silver."}
+{"index": 13, "header": "request 14", "body": "**Request 14**: Please reassign Blue & Labs's ticket \"Refund not received\" to Priya."}
+{"index": 14, "header": "question Q003", "body": "**Request 15**: Q003: What was the total of the order you updated in request 9?"}
+{"index": 15, "header": "request 16", "body": "**Request 16**: The order Bright & Works placed on 2026-04-21 has left the warehouse: mark it Shipped."}
+{"index": 16, "header": "request 17", "body": "**Request 17**: The order Lumen Systems placed on 2026-02-05 has left the warehouse: mark it Shipped."}
+{"index": 17, "header": "request 18", "body": "**Request 18**: Golden Works emailed us: their billing contact changed. Please set their email to team@goldenworks.com."}
+{"index": 18, "header": "request 19", "body": "**Request 19**: Please reassign Maple Bakery's ticket \"Duplicate charge on card\" to Omar."}
+{"index": 19, "header": "request 20", "body": "**Request 20**: The customer from request 3 is moving: set their city to Denver."}
+{"index": 20, "header": "question Q004", "body": "**Request 21**: Q004: For the record: what was the assignee of Harbor Works's ticket T487 before you changed it in request 5?"}
+{"index": 21, "header": "request 22", "body": "**Request 22**: The customer from request 7 emailed again: use finance@maplefarms.com as their email from now on."}
+{"index": 22, "header": "question Q005", "body": "**Request 23**: Q005: How many of Granite Motors's orders are currently Delivered?"}
+{"index": 23, "header": "question Q006", "body": "**Request 24**: Q006: What is Atlas Farms's city on file?"}
+{"index": 24, "header": "question Q007", "body": "**Request 25**: Q007: What is Pioneer & Supply's phone on file?"}
+{"index": 25, "header": "request 26", "body": "**Request 26**: The customer from request 8 emailed again: use finance@oaksupply.com as their email from now on."}
+{"index": 26, "header": "request 27", "body": "**Request 27**: The order Oak Pine placed on 2026-07-12 was cancelled by the customer: mark it Cancelled."}
+{"index": 27, "header": "question Q008", "body": "**Request 28**: Q008: What is Maple Dental's city on file?"}
+{"index": 28, "header": "question Q009", "body": "**Request 29**: Q009: For the record: what was the assignee of Blue & Labs's ticket T459 before you changed it in request 14?"}
+{"index": 29, "header": "request 30", "body": "**Request 30**: Phone call from Atlas Farms: their new main number is (355) 555-5365. Please update the customer record."}
+{"index": 30, "header": "request 31", "body": "**Request 31**: Mistake on our side: please undo the change you made in request 18 (Golden Works), putting back the previous email."}
+{"index": 31, "header": "request 32", "body": "**Request 32**: Please reassign Golden Systems's ticket \"Delivery arrived damaged\" to Priya."}
+{"index": 32, "header": "request 33", "body": "**Request 33**: Granite Textiles emailed us: their billing contact changed. Please set their email to ap@granitetextiles.com."}
+{"index": 33, "header": "request 34", "body": "**Request 34**: Pioneer Systems emailed us: their billing contact changed. Please set their email to ap@pioneersystems.com."}
+{"index": 34, "header": "request 35", "body": "**Request 35**: Iron & Goods emailed us: their billing contact changed. Please set their email to finance@irongoods.com."}
+{"index": 35, "header": "request 36", "body": "**Request 36**: Please reassign Silver & Studio's ticket \"Change account owner\" to Priya."}
+{"index": 36, "header": "request 37", "body": "**Request 37**: Sales approved a tier change for the customer from request 8: set them to Platinum."}
+{"index": 37, "header": "request 38", "body": "**Request 38**: The customer from request 26 is moving: set their city to Boise."}
+{"index": 38, "header": "question Q010", "body": "**Request 39**: Q010: For the record: what was the tier of Copper Outfitters before you changed it in request 3?"}
+{"index": 39, "header": "request 40", "body": "**Request 40**: The order Blue Systems placed on 2026-10-21 has left the warehouse: mark it Shipped."}

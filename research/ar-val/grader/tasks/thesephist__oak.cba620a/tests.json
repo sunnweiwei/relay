@@ -1,0 +1,643 @@
+{
+ "branches": {
+  "build": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [
+    {
+     "name": "eval.tests.test_tool_commands.test_build_web_emits_self_contained_javascript_artifact",
+     "reasons": [
+      {
+       "id": "gold_fail"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    "eval.tests.test_tool_commands.test_build_include_bundles_dynamic_module",
+    "eval.tests.test_tool_commands.test_build_invalid_source_fails_without_artifact",
+    "eval.tests.test_tool_commands.test_build_native_bundle_runs_with_relative_imports",
+    "eval.tests.test_tool_commands.test_build_rejects_nonexistent_entry_without_artifact",
+    "eval.tests.test_tool_commands.test_build_requires_entry_option",
+    "eval.tests.test_tool_commands.test_build_requires_output_option",
+    "eval.tests.test_tool_commands.test_build_short_output_alias_accepts_options_before_entry",
+    "eval.tests.test_tool_commands.test_build_web_emits_self_contained_javascript_artifact"
+   ]
+  },
+  "cat": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_tool_commands.test_cat_default_mode_preserves_source_under_ansi_highlighting",
+    "eval.tests.test_tool_commands.test_cat_html_file_emits_token_classes_and_escapes_markup",
+    "eval.tests.test_tool_commands.test_cat_html_reads_source_from_stdin",
+    "eval.tests.test_tool_commands.test_cat_missing_file_reports_public_diagnostic",
+    "eval.tests.test_tool_commands.test_cat_multiple_files_preserves_argument_order"
+   ]
+  },
+  "coverage_feedback_numeric_io_and_repl": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_repl.test_repl_blank_turn_preserves_last_successful_result",
+    "eval.tests.test_repl.test_repl_history_persists_across_sessions",
+    "eval.tests.test_repl.test_repl_history_records_rejected_source",
+    "eval.tests.test_repl.test_repl_initial_last_result_is_undefined",
+    "eval.tests.test_repl.test_repl_parse_error_does_not_replace_last_successful_result",
+    "eval.tests.test_repl.test_repl_runtime_error_does_not_replace_last_successful_result",
+    "eval.tests.test_runtime_errors.test_descriptor_builtins_reject_noninteger_descriptors[file-close]",
+    "eval.tests.test_runtime_errors.test_descriptor_builtins_reject_noninteger_descriptors[file-read]",
+    "eval.tests.test_runtime_errors.test_descriptor_builtins_reject_noninteger_descriptors[file-write]",
+    "eval.tests.test_runtime_errors.test_exec_rejects_wrong_top_level_argument_shapes",
+    "eval.tests.test_runtime_errors.test_filesystem_path_builtins_reject_nonstring_paths[directory-creation]",
+    "eval.tests.test_runtime_errors.test_filesystem_path_builtins_reject_nonstring_paths[directory-listing]",
+    "eval.tests.test_runtime_errors.test_filesystem_path_builtins_reject_nonstring_paths[filesystem-metadata]",
+    "eval.tests.test_runtime_errors.test_filesystem_path_builtins_reject_nonstring_paths[filesystem-removal]",
+    "eval.tests.test_runtime_errors.test_float_less_or_equal_includes_equal_values",
+    "eval.tests.test_runtime_errors.test_integer_xor_uses_bitwise_numeric_semantics",
+    "eval.tests.test_runtime_errors.test_mixed_numeric_values_reject_unsupported_float_operators[float-left]",
+    "eval.tests.test_runtime_errors.test_mixed_numeric_values_reject_unsupported_float_operators[integer-left]",
+    "eval.tests.test_runtime_errors.test_numeric_values_reject_unsupported_same_type_operators[float-bitwise-xor]",
+    "eval.tests.test_runtime_errors.test_numeric_values_reject_unsupported_same_type_operators[integer-push-arrow]",
+    "eval.tests.test_runtime_errors.test_power_and_logarithm_reject_nonnumeric_operands[logarithm-base]",
+    "eval.tests.test_runtime_errors.test_power_and_logarithm_reject_nonnumeric_operands[logarithm-value]",
+    "eval.tests.test_runtime_errors.test_power_and_logarithm_reject_nonnumeric_operands[power-base]",
+    "eval.tests.test_runtime_errors.test_power_and_logarithm_reject_nonnumeric_operands[power-exponent]",
+    "eval.tests.test_runtime_network.test_listen_reports_a_truncated_request_body_and_still_responds",
+    "eval.tests.test_runtime_public.test_nonseekable_standard_stream_operations_return_error_events[read-from-standard-input]",
+    "eval.tests.test_runtime_public.test_nonseekable_standard_stream_operations_return_error_events[write-to-standard-output]"
+   ]
+  },
+  "coverage_feedback_public_gaps": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [
+    {
+     "name": "eval.tests.test_tool_commands.test_upstream_web_bundle_executes_selected_conformance_runner",
+     "reasons": [
+      {
+       "id": "gold_fail"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    "eval.tests.test_core_cli.test_file_runtime_failure_exits_with_public_diagnostic",
+    "eval.tests.test_core_cli.test_pipe_serializes_composite_results",
+    "eval.tests.test_repl.test_repl_blank_line_reprompts_without_printing_null",
+    "eval.tests.test_repl.test_repl_exposes_the_last_result_through_double_underscore",
+    "eval.tests.test_repl.test_repl_persists_source_in_the_documented_history_file",
+    "eval.tests.test_runtime_errors.test_acos_rejects_out_of_domain_input",
+    "eval.tests.test_runtime_errors.test_async_callback_body_reports_its_runtime_error",
+    "eval.tests.test_runtime_errors.test_async_open_operation_reports_its_runtime_error",
+    "eval.tests.test_runtime_errors.test_calling_a_nonfunction_reports_runtime_error",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[atom-conversion]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[character-conversion]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[child-process]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[codepoint-conversion]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[cosine]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[directory-creation]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[directory-listing]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[file-close]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[file-open]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[file-read]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[file-write]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[filesystem-metadata]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[filesystem-removal]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[float-conversion]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[http-listener]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[http-request]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[int-conversion]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[inverse-cosine]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[inverse-sine]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[inverse-tangent]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[key-reflection]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[length-reflection]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[logarithm]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[power]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[process-exit]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[secure-random-bytes]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[sine]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[standard-output]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[string-conversion]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[tangent]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[timer-wait]",
+    "eval.tests.test_runtime_errors.test_documented_builtins_reject_missing_required_arguments[type-reflection]",
+    "eval.tests.test_runtime_errors.test_exec_rejects_nonstring_child_arguments",
+    "eval.tests.test_runtime_errors.test_exit_rejects_a_noninteger_status",
+    "eval.tests.test_runtime_errors.test_exit_uses_the_requested_process_status",
+    "eval.tests.test_runtime_errors.test_function_call_rejects_spreading_a_nonlist_value",
+    "eval.tests.test_runtime_errors.test_function_rejects_a_literal_parameter",
+    "eval.tests.test_runtime_errors.test_import_propagates_a_module_runtime_error",
+    "eval.tests.test_runtime_errors.test_import_reports_a_missing_module",
+    "eval.tests.test_runtime_errors.test_import_requires_a_module_path",
+    "eval.tests.test_runtime_errors.test_incompatible_binary_operands_report_runtime_error[atom-addition]",
+    "eval.tests.test_runtime_errors.test_incompatible_binary_operands_report_runtime_error[boolean-and-integer]",
+    "eval.tests.test_runtime_errors.test_incompatible_binary_operands_report_runtime_error[float-and-text]",
+    "eval.tests.test_runtime_errors.test_incompatible_binary_operands_report_runtime_error[function-addition]",
+    "eval.tests.test_runtime_errors.test_incompatible_binary_operands_report_runtime_error[integer-and-text]",
+    "eval.tests.test_runtime_errors.test_incompatible_binary_operands_report_runtime_error[list-addition]",
+    "eval.tests.test_runtime_errors.test_incompatible_binary_operands_report_runtime_error[object-addition]",
+    "eval.tests.test_runtime_errors.test_incompatible_binary_operands_report_runtime_error[string-multiplication]",
+    "eval.tests.test_runtime_errors.test_incompatible_binary_operands_report_runtime_error[text-and-integer]",
+    "eval.tests.test_runtime_errors.test_integer_and_float_equality_share_numeric_value_semantics",
+    "eval.tests.test_runtime_errors.test_integer_division_by_zero_reports_runtime_error",
+    "eval.tests.test_runtime_errors.test_integer_modulus_by_zero_reports_runtime_error",
+    "eval.tests.test_runtime_errors.test_len_rejects_an_unsupported_scalar",
+    "eval.tests.test_runtime_errors.test_list_destructuring_rejects_a_literal_binding",
+    "eval.tests.test_runtime_errors.test_list_destructuring_rejects_a_nonlist_source",
+    "eval.tests.test_runtime_errors.test_list_rejects_a_noninteger_index",
+    "eval.tests.test_runtime_errors.test_literal_assignment_target_reports_runtime_error[atom-literal]",
+    "eval.tests.test_runtime_errors.test_literal_assignment_target_reports_runtime_error[boolean-literal]",
+    "eval.tests.test_runtime_errors.test_literal_assignment_target_reports_runtime_error[empty-literal]",
+    "eval.tests.test_runtime_errors.test_literal_assignment_target_reports_runtime_error[float-literal]",
+    "eval.tests.test_runtime_errors.test_literal_assignment_target_reports_runtime_error[integer-literal]",
+    "eval.tests.test_runtime_errors.test_literal_assignment_target_reports_runtime_error[null-literal]",
+    "eval.tests.test_runtime_errors.test_literal_assignment_target_reports_runtime_error[string-literal]",
+    "eval.tests.test_runtime_errors.test_log_rejects_zero_base",
+    "eval.tests.test_runtime_errors.test_log_rejects_zero_value",
+    "eval.tests.test_runtime_errors.test_nested_named_functions_report_semantic_stack_frames",
+    "eval.tests.test_runtime_errors.test_object_destructuring_rejects_a_literal_binding",
+    "eval.tests.test_runtime_errors.test_object_destructuring_rejects_a_nonobject_source",
+    "eval.tests.test_runtime_errors.test_object_literal_rejects_unsupported_key_types[boolean]",
+    "eval.tests.test_runtime_errors.test_object_literal_rejects_unsupported_key_types[empty]",
+    "eval.tests.test_runtime_errors.test_object_literal_rejects_unsupported_key_types[function]",
+    "eval.tests.test_runtime_errors.test_object_literal_rejects_unsupported_key_types[list]",
+    "eval.tests.test_runtime_errors.test_object_literal_rejects_unsupported_key_types[null]",
+    "eval.tests.test_runtime_errors.test_object_literal_rejects_unsupported_key_types[object]",
+    "eval.tests.test_runtime_errors.test_pow_rejects_zero_to_zero",
+    "eval.tests.test_runtime_errors.test_print_rejects_a_nonstring_value",
+    "eval.tests.test_runtime_errors.test_trigonometric_builtins_reject_text_input[cosine]",
+    "eval.tests.test_runtime_errors.test_trigonometric_builtins_reject_text_input[inverse-cosine]",
+    "eval.tests.test_runtime_errors.test_trigonometric_builtins_reject_text_input[inverse-sine]",
+    "eval.tests.test_runtime_errors.test_trigonometric_builtins_reject_text_input[inverse-tangent]",
+    "eval.tests.test_runtime_errors.test_trigonometric_builtins_reject_text_input[sine]",
+    "eval.tests.test_runtime_errors.test_trigonometric_builtins_reject_text_input[tangent]",
+    "eval.tests.test_runtime_errors.test_undefined_identifier_reports_runtime_error",
+    "eval.tests.test_runtime_errors.test_undefined_nonlocal_assignment_reports_runtime_error",
+    "eval.tests.test_runtime_errors.test_unterminated_constructs_report_expected_delimiter[block-expression]",
+    "eval.tests.test_runtime_errors.test_unterminated_constructs_report_expected_delimiter[function-call]",
+    "eval.tests.test_runtime_errors.test_unterminated_constructs_report_expected_delimiter[function-parameters]",
+    "eval.tests.test_runtime_errors.test_unterminated_constructs_report_expected_delimiter[grouped-expression]",
+    "eval.tests.test_runtime_errors.test_unterminated_constructs_report_expected_delimiter[list-literal]",
+    "eval.tests.test_runtime_errors.test_unterminated_constructs_report_expected_delimiter[match-expression]",
+    "eval.tests.test_runtime_errors.test_unterminated_constructs_report_expected_delimiter[object-literal]",
+    "eval.tests.test_runtime_errors.test_wait_rejects_a_nonnumeric_duration",
+    "eval.tests.test_runtime_network.test_listen_rejects_malformed_response_shapes[invalid-status-code]",
+    "eval.tests.test_runtime_network.test_listen_rejects_malformed_response_shapes[missing-response-fields]",
+    "eval.tests.test_runtime_network.test_listen_rejects_malformed_response_shapes[nonstring-header]",
+    "eval.tests.test_runtime_network.test_listen_rejects_malformed_response_shapes[scalar-response]",
+    "eval.tests.test_runtime_network.test_req_defaults_to_get_with_empty_headers_and_body",
+    "eval.tests.test_runtime_network.test_req_rejects_nonstring_header_values",
+    "eval.tests.test_runtime_network.test_req_returns_redirect_without_following_location",
+    "eval.tests.test_runtime_public.test_builtin_function_equality_preserves_identity_and_wildcards",
+    "eval.tests.test_runtime_public.test_builtin_functions_have_public_string_values",
+    "eval.tests.test_runtime_public.test_char_clamps_values_to_byte_range",
+    "eval.tests.test_runtime_public.test_clock_builtins_return_documented_positive_numeric_kinds",
+    "eval.tests.test_runtime_public.test_close_unknown_fd_returns_error_event",
+    "eval.tests.test_runtime_public.test_codepoint_accepts_one_byte_and_rejects_multiple_bytes",
+    "eval.tests.test_runtime_public.test_exec_reports_an_unstartable_child_as_an_error_event",
+    "eval.tests.test_runtime_public.test_float_conversions_preserve_numbers_and_reject_invalid_text",
+    "eval.tests.test_runtime_public.test_keys_reports_sequence_indices_and_scalar_empty_shape",
+    "eval.tests.test_runtime_public.test_open_defaults_to_creating_a_readwrite_file",
+    "eval.tests.test_runtime_public.test_open_rejects_an_unknown_flag_without_creating_file",
+    "eval.tests.test_runtime_public.test_power_and_logarithm_return_exact_identity_values",
+    "eval.tests.test_runtime_public.test_read_unknown_fd_returns_error_event",
+    "eval.tests.test_runtime_public.test_wait_accepts_a_zero_float_duration",
+    "eval.tests.test_runtime_public.test_write_unknown_fd_returns_error_event",
+    "eval.tests.test_tool_commands.test_pack_preserves_valid_source_runtime_failure",
+    "eval.tests.test_tool_commands.test_upstream_native_bundle_executes_selected_conformance_runner",
+    "eval.tests.test_tool_commands.test_upstream_pack_executes_selected_conformance_runner",
+    "eval.tests.test_tool_commands.test_upstream_web_bundle_executes_selected_conformance_runner"
+   ]
+  },
+  "coverage_feedback_reachable_public_errors": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_core_cli.test_file_directory_source_reports_read_error",
+    "eval.tests.test_core_cli.test_file_parse_failure_exits_with_public_diagnostic",
+    "eval.tests.test_core_cli.test_help_marks_unimplemented_topics_under_construction[documentation]",
+    "eval.tests.test_core_cli.test_help_marks_unimplemented_topics_under_construction[test-runner]",
+    "eval.tests.test_core_cli.test_help_repl_documents_last_result_and_history",
+    "eval.tests.test_core_cli.test_pipe_reports_an_input_stream_read_error",
+    "eval.tests.test_core_cli.test_pipe_runtime_failure_stops_later_records",
+    "eval.tests.test_repl.test_repl_reports_runtime_error_then_continues_session",
+    "eval.tests.test_runtime_errors.test_atom_literal_requires_an_identifier",
+    "eval.tests.test_runtime_errors.test_collection_literals_require_entry_separators[list-elements]",
+    "eval.tests.test_runtime_errors.test_collection_literals_require_entry_separators[object-entries]",
+    "eval.tests.test_runtime_errors.test_compound_expression_assignment_targets_report_runtime_error[function-call]",
+    "eval.tests.test_runtime_errors.test_compound_expression_assignment_targets_report_runtime_error[function-expression]",
+    "eval.tests.test_runtime_errors.test_compound_expression_assignment_targets_report_runtime_error[match-expression]",
+    "eval.tests.test_runtime_errors.test_compound_expression_assignment_targets_report_runtime_error[unary-expression]",
+    "eval.tests.test_runtime_errors.test_float_zero_arithmetic_reports_runtime_error[float-division]",
+    "eval.tests.test_runtime_errors.test_float_zero_arithmetic_reports_runtime_error[float-modulus]",
+    "eval.tests.test_runtime_errors.test_import_wraps_a_module_parse_error",
+    "eval.tests.test_runtime_errors.test_indexed_mutation_rejects_invalid_values_and_indices[list-index-range]",
+    "eval.tests.test_runtime_errors.test_indexed_mutation_rejects_invalid_values_and_indices[list-index-type]",
+    "eval.tests.test_runtime_errors.test_indexed_mutation_rejects_invalid_values_and_indices[string-index-range]",
+    "eval.tests.test_runtime_errors.test_indexed_mutation_rejects_invalid_values_and_indices[string-index-type]",
+    "eval.tests.test_runtime_errors.test_indexed_mutation_rejects_invalid_values_and_indices[string-replacement-type]",
+    "eval.tests.test_runtime_errors.test_invalid_unary_operator_reports_runtime_error",
+    "eval.tests.test_runtime_errors.test_nonlocal_destructuring_requires_existing_bindings[list-destructuring]",
+    "eval.tests.test_runtime_errors.test_nonlocal_destructuring_requires_existing_bindings[object-destructuring]",
+    "eval.tests.test_runtime_errors.test_numeric_literal_overflow_reports_parse_error[float-overflow]",
+    "eval.tests.test_runtime_errors.test_numeric_literal_overflow_reports_parse_error[integer-overflow]",
+    "eval.tests.test_runtime_errors.test_pipe_operator_requires_a_function_call",
+    "eval.tests.test_runtime_errors.test_scalar_property_access_reports_runtime_error",
+    "eval.tests.test_runtime_errors.test_scalar_property_assignment_reports_runtime_error",
+    "eval.tests.test_runtime_errors.test_string_rejects_a_noninteger_index",
+    "eval.tests.test_runtime_errors.test_truncated_variadic_marker_reports_parameter_separator",
+    "eval.tests.test_runtime_errors.test_with_requires_a_function_call",
+    "eval.tests.test_runtime_network.test_listen_rejects_duplicate_end_and_preserves_first_response",
+    "eval.tests.test_runtime_network.test_listen_rejects_malformed_host_or_callback[nonfunction-callback]",
+    "eval.tests.test_runtime_network.test_listen_rejects_malformed_host_or_callback[nonstring-host]",
+    "eval.tests.test_runtime_network.test_listen_reports_a_held_port_as_callback_error_event",
+    "eval.tests.test_runtime_network.test_req_preserves_empty_body_from_no_content_response",
+    "eval.tests.test_runtime_network.test_req_rejects_malformed_request_shapes[missing-url]",
+    "eval.tests.test_runtime_network.test_req_rejects_malformed_request_shapes[nonobject-request]",
+    "eval.tests.test_runtime_network.test_req_rejects_malformed_request_shapes[nonstring-url]",
+    "eval.tests.test_runtime_network.test_req_returns_error_event_for_malformed_url",
+    "eval.tests.test_runtime_network.test_req_returns_error_event_for_truncated_response_body",
+    "eval.tests.test_runtime_network.test_req_returns_error_event_when_loopback_connection_is_refused",
+    "eval.tests.test_runtime_public.test_directory_creation_failure_returns_an_error_event",
+    "eval.tests.test_runtime_public.test_directory_listing_failure_returns_an_error_event",
+    "eval.tests.test_runtime_public.test_float_object_key_round_trips_through_property_access",
+    "eval.tests.test_runtime_public.test_indexed_string_replacement_can_extend_the_value",
+    "eval.tests.test_runtime_public.test_input_read_failure_returns_an_error_event",
+    "eval.tests.test_runtime_public.test_numeric_object_key_mutation_round_trips",
+    "eval.tests.test_runtime_public.test_object_destructuring_wildcard_ignores_selected_property",
+    "eval.tests.test_runtime_public.test_open_append_mode_writes_after_existing_content",
+    "eval.tests.test_runtime_public.test_open_failure_returns_an_error_event_without_creating_a_file",
+    "eval.tests.test_runtime_public.test_read_failure_from_a_directory_returns_an_error_event",
+    "eval.tests.test_runtime_public.test_remove_invalid_path_returns_a_typed_error_event",
+    "eval.tests.test_runtime_public.test_secure_random_bytes_preserve_requested_lengths",
+    "eval.tests.test_runtime_public.test_secure_random_bytes_reject_a_noninteger_length",
+    "eval.tests.test_runtime_public.test_stat_nonmissing_failure_returns_an_error_event",
+    "eval.tests.test_runtime_public.test_write_failure_to_a_readonly_file_returns_an_error_event"
+   ]
+  },
+  "declared-ignored-tests": {
+   "ignore_reason": "declared ignored by Step 2",
+   "ignored": true,
+   "ignored_tests": [
+    {
+     "name": "eval.tests.test_shell_compat_branch.test_shell_compat[empty_stdin_noop]",
+     "reasons": [
+      {
+       "id": "dummy_pass"
+      }
+     ]
+    },
+    {
+     "name": "eval.tests.test_shell_compat_branch.test_shell_compat[empty_pipe_input_noop]",
+     "reasons": [
+      {
+       "id": "dummy_pass"
+      }
+     ]
+    },
+    {
+     "name": "eval.tests.test_core_cli.test_pipe_without_readable_stdin_noop",
+     "reasons": [
+      {
+       "id": "dummy_pass"
+      }
+     ]
+    },
+    {
+     "name": "eval.tests.test_shell_compat_branch.test_shell_compat[empty_cat_stdin_noop]",
+     "reasons": [
+      {
+       "id": "dummy_pass"
+      }
+     ]
+    },
+    {
+     "name": "eval.tests.test_shell_compat_branch.test_shell_compat[doc_command_placeholder]",
+     "reasons": [
+      {
+       "id": "ignored_manual"
+      }
+     ]
+    },
+    {
+     "name": "eval.tests.test_shell_compat_branch.test_shell_compat[test_command_placeholder]",
+     "reasons": [
+      {
+       "id": "ignored_manual"
+      }
+     ]
+    },
+    {
+     "name": "eval.tests.test_shell_compat_branch.test_shell_compat[pipe_documented_index_origin]",
+     "reasons": [
+      {
+       "id": "ignored_manual"
+      }
+     ]
+    },
+    {
+     "name": "eval.tests.test_shell_compat_branch.test_shell_compat[pipe_unterminated_final_record]",
+     "reasons": [
+      {
+       "id": "dummy_pass"
+      }
+     ]
+    },
+    {
+     "name": "eval.tests.test_tool_commands.test_fmt_multiple_file_output_order",
+     "reasons": [
+      {
+       "id": "gold_flaky"
+      }
+     ]
+    },
+    {
+     "name": "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_crypto_uuid_rare_collision]",
+     "reasons": [
+      {
+       "id": "gold_flaky"
+      }
+     ]
+    },
+    {
+     "name": "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_datetime_generative_stress]",
+     "reasons": [
+      {
+       "id": "gold_flaky"
+      }
+     ]
+    },
+    {
+     "name": "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_randomness_generative_statistics]",
+     "reasons": [
+      {
+       "id": "dummy_pass"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    "eval.tests.test_shell_compat_branch.test_shell_compat[empty_stdin_noop]",
+    "eval.tests.test_shell_compat_branch.test_shell_compat[empty_pipe_input_noop]",
+    "eval.tests.test_core_cli.test_pipe_without_readable_stdin_noop",
+    "eval.tests.test_shell_compat_branch.test_shell_compat[empty_cat_stdin_noop]",
+    "eval.tests.test_shell_compat_branch.test_shell_compat[doc_command_placeholder]",
+    "eval.tests.test_shell_compat_branch.test_shell_compat[test_command_placeholder]",
+    "eval.tests.test_shell_compat_branch.test_shell_compat[pipe_documented_index_origin]",
+    "eval.tests.test_shell_compat_branch.test_shell_compat[pipe_unterminated_final_record]",
+    "eval.tests.test_tool_commands.test_fmt_multiple_file_output_order",
+    "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_crypto_uuid_rare_collision]",
+    "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_datetime_generative_stress]",
+    "eval.tests.test_shell_compat_branch.test_shell_compat[upstream_randomness_generative_statistics]"
+   ]
+  },
+  "eval_command": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_core_cli.test_eval_exposes_piped_input_as_stdin",
+    "eval.tests.test_core_cli.test_eval_invalid_program_reports_parse_failure",
+    "eval.tests.test_core_cli.test_eval_joins_program_arguments_and_evaluates",
+    "eval.tests.test_core_cli.test_eval_without_program_returns_null_value"
+   ]
+  },
+  "eval_language": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_eval_harvested.test_and_operator",
+    "eval.tests.test_eval_harvested.test_atom_literal",
+    "eval.tests.test_eval_harvested.test_basic_binary_expr",
+    "eval.tests.test_eval_harvested.test_basic_if_expr",
+    "eval.tests.test_eval_harvested.test_basic_with_expr",
+    "eval.tests.test_eval_harvested.test_binary_expr_with_complex_terms",
+    "eval.tests.test_eval_harvested.test_binary_expr_with_parens",
+    "eval.tests.test_eval_harvested.test_binary_expr_within_complex_terms_within_binary_expr",
+    "eval.tests.test_eval_harvested.test_block_creates_scope",
+    "eval.tests.test_eval_harvested.test_chained_local_assignment",
+    "eval.tests.test_eval_harvested.test_chained_nonlocal_assignment",
+    "eval.tests.test_eval_harvested.test_comment_and_newline",
+    "eval.tests.test_eval_harvested.test_comment_in_binary_expr",
+    "eval.tests.test_eval_harvested.test_comment_program[comment-at-eof]",
+    "eval.tests.test_eval_harvested.test_comment_program[newline-terminated-comment]",
+    "eval.tests.test_eval_harvested.test_complex_if_expr_target",
+    "eval.tests.test_eval_harvested.test_complex_pipe",
+    "eval.tests.test_eval_harvested.test_curried_function_def",
+    "eval.tests.test_eval_harvested.test_destrcture_to_reassign_list",
+    "eval.tests.test_eval_harvested.test_destrcture_to_reassign_object",
+    "eval.tests.test_eval_harvested.test_destructure_list",
+    "eval.tests.test_eval_harvested.test_destructure_object",
+    "eval.tests.test_eval_harvested.test_empty_function_body",
+    "eval.tests.test_eval_harvested.test_empty_if_condition",
+    "eval.tests.test_eval_harvested.test_empty_if_expr",
+    "eval.tests.test_eval_harvested.test_empty_literal",
+    "eval.tests.test_eval_harvested.test_eval_empty_program[empty-source]",
+    "eval.tests.test_eval_harvested.test_eval_empty_program[whitespace-only-source]",
+    "eval.tests.test_eval_harvested.test_extra_args",
+    "eval.tests.test_eval_harvested.test_float_divide",
+    "eval.tests.test_eval_harvested.test_float_literal",
+    "eval.tests.test_eval_harvested.test_function_creates_scope",
+    "eval.tests.test_eval_harvested.test_function_def_and_call",
+    "eval.tests.test_eval_harvested.test_function_def_with_empty",
+    "eval.tests.test_eval_harvested.test_hex_string_literal",
+    "eval.tests.test_eval_harvested.test_identifier_after_comment",
+    "eval.tests.test_eval_harvested.test_if_expr_in_function",
+    "eval.tests.test_eval_harvested.test_if_expr_with_assignment_cond",
+    "eval.tests.test_eval_harvested.test_if_expr_with_empty",
+    "eval.tests.test_eval_harvested.test_if_expr_with_multi_target",
+    "eval.tests.test_eval_harvested.test_integer_literal",
+    "eval.tests.test_eval_harvested.test_keyword_like_atom_literal",
+    "eval.tests.test_eval_harvested.test_list_access",
+    "eval.tests.test_eval_harvested.test_list_append_by_assign",
+    "eval.tests.test_eval_harvested.test_list_append_by_push",
+    "eval.tests.test_eval_harvested.test_list_assign",
+    "eval.tests.test_eval_harvested.test_list_literal",
+    "eval.tests.test_eval_harvested.test_list_stringify",
+    "eval.tests.test_eval_harvested.test_local_assignment",
+    "eval.tests.test_eval_harvested.test_long_binary_expr_with_precedence",
+    "eval.tests.test_eval_harvested.test_multi_pipe",
+    "eval.tests.test_eval_harvested.test_nested_if_expr",
+    "eval.tests.test_eval_harvested.test_nonlocal_assignment",
+    "eval.tests.test_eval_harvested.test_null_literal",
+    "eval.tests.test_eval_harvested.test_object_access",
+    "eval.tests.test_eval_harvested.test_object_assign",
+    "eval.tests.test_eval_harvested.test_object_delete",
+    "eval.tests.test_eval_harvested.test_object_literal",
+    "eval.tests.test_eval_harvested.test_object_literal_function_body",
+    "eval.tests.test_eval_harvested.test_object_stringify",
+    "eval.tests.test_eval_harvested.test_or_operator",
+    "eval.tests.test_eval_harvested.test_ordered_binary_expr",
+    "eval.tests.test_eval_harvested.test_pipe_with_expr",
+    "eval.tests.test_eval_harvested.test_push_arrow_precedence",
+    "eval.tests.test_eval_harvested.test_push_to_list",
+    "eval.tests.test_eval_harvested.test_push_to_string",
+    "eval.tests.test_eval_harvested.test_quoted_string_literal",
+    "eval.tests.test_eval_harvested.test_recursive_function",
+    "eval.tests.test_eval_harvested.test_recursive_function_on_list",
+    "eval.tests.test_eval_harvested.test_rest_args",
+    "eval.tests.test_eval_harvested.test_short_circuiting_and",
+    "eval.tests.test_eval_harvested.test_short_circuiting_or",
+    "eval.tests.test_eval_harvested.test_single_pipe",
+    "eval.tests.test_eval_harvested.test_string_access",
+    "eval.tests.test_eval_harvested.test_string_append_by_assign",
+    "eval.tests.test_eval_harvested.test_string_append_by_push",
+    "eval.tests.test_eval_harvested.test_string_assign",
+    "eval.tests.test_eval_harvested.test_string_compare",
+    "eval.tests.test_eval_harvested.test_string_literal",
+    "eval.tests.test_eval_harvested.test_string_literal_overflow[hex-prefix-without-digits]",
+    "eval.tests.test_eval_harvested.test_string_literal_overflow[invalid-second-hex-digit]",
+    "eval.tests.test_eval_harvested.test_string_literal_overflow[one-hex-digit]",
+    "eval.tests.test_eval_harvested.test_string_literal_overflow[trailing-backslash]",
+    "eval.tests.test_eval_harvested.test_string_literal_overflow[trailing-escaped-quote]",
+    "eval.tests.test_eval_harvested.test_unary_bind_to_property",
+    "eval.tests.test_eval_harvested.test_unary_expr",
+    "eval.tests.test_eval_harvested.test_underscore_var_names",
+    "eval.tests.test_eval_harvested.test_with_expr_with_callback",
+    "eval.tests.test_eval_harvested.test_xor_operator"
+   ]
+  },
+  "file_execution": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_core_cli.test_file_accepts_unix_shebang",
+    "eval.tests.test_core_cli.test_file_executes_oak_source",
+    "eval.tests.test_core_cli.test_file_forwards_positional_arguments",
+    "eval.tests.test_core_cli.test_file_resolves_imports_from_entrypoint_directory",
+    "eval.tests.test_core_cli.test_missing_file_reports_public_diagnostic"
+   ]
+  },
+  "fmt": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_tool_commands.test_fmt_already_formatted_source_is_idempotent",
+    "eval.tests.test_tool_commands.test_fmt_changes_selects_only_modified_oak_files",
+    "eval.tests.test_tool_commands.test_fmt_default_prints_canonical_source_without_modifying_input",
+    "eval.tests.test_tool_commands.test_fmt_diff_reports_only_the_canonical_line_changes",
+    "eval.tests.test_tool_commands.test_fmt_fix_overwrites_file_with_canonical_source",
+    "eval.tests.test_tool_commands.test_fmt_missing_file_reports_public_diagnostic"
+   ]
+  },
+  "help_version": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_core_cli.test_help_build_documents_bundle_modes",
+    "eval.tests.test_core_cli.test_help_cat_documents_file_and_stdin_modes",
+    "eval.tests.test_core_cli.test_help_eval_documents_piped_stdin",
+    "eval.tests.test_core_cli.test_help_fmt_documents_output_modes",
+    "eval.tests.test_core_cli.test_help_lists_core_invocation_modes",
+    "eval.tests.test_core_cli.test_help_pack_documents_distribution_options",
+    "eval.tests.test_core_cli.test_help_pipe_documents_line_processing",
+    "eval.tests.test_core_cli.test_help_unknown_topic_reports_no_available_message",
+    "eval.tests.test_core_cli.test_version_prints_public_release"
+   ]
+  },
+  "pack": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_tool_commands.test_pack_creates_executable_standalone_program",
+    "eval.tests.test_tool_commands.test_pack_include_preserves_dynamic_module",
+    "eval.tests.test_tool_commands.test_pack_preserves_program_arguments",
+    "eval.tests.test_tool_commands.test_pack_rejects_nonexistent_entry_without_artifact",
+    "eval.tests.test_tool_commands.test_pack_requires_entry_option",
+    "eval.tests.test_tool_commands.test_pack_requires_output_option",
+    "eval.tests.test_tool_commands.test_pack_short_output_alias_and_explicit_interpreter"
+   ]
+  },
+  "pipe_command": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_core_cli.test_pipe_filters_null_results",
+    "eval.tests.test_core_cli.test_pipe_invalid_program_reports_parse_failure",
+    "eval.tests.test_core_cli.test_pipe_preserves_blank_lines_as_records",
+    "eval.tests.test_core_cli.test_pipe_transforms_each_complete_input_line"
+   ]
+  },
+  "repl": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_repl.test_repl_evaluates_expression_in_a_terminal"
+   ]
+  },
+  "repl_recovery_default": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_repl.test_no_argument_tty_defaults_to_repl",
+    "eval.tests.test_repl.test_repl_reports_error_then_continues_session"
+   ]
+  },
+  "runtime_public_builtins": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_runtime_network.test_listen_serves_and_closes_one_loopback_request",
+    "eval.tests.test_runtime_network.test_req_round_trips_http_fields_over_loopback",
+    "eval.tests.test_runtime_public.test_atom_and_string_conversions_round_trip",
+    "eval.tests.test_runtime_public.test_directory_lifecycle_lists_stats_and_removes_entries",
+    "eval.tests.test_runtime_public.test_exec_captures_child_status_stdout_and_stderr",
+    "eval.tests.test_runtime_public.test_file_descriptors_round_trip_offsets_and_append",
+    "eval.tests.test_runtime_public.test_import_evaluates_a_module_once_per_process",
+    "eval.tests.test_runtime_public.test_import_rejects_a_non_string_module_path",
+    "eval.tests.test_runtime_public.test_input_distinguishes_a_line_from_an_eof_tail",
+    "eval.tests.test_runtime_public.test_int_conversions_handle_numbers_text_and_invalid_text",
+    "eval.tests.test_runtime_public.test_inverse_trig_rejects_out_of_domain_input",
+    "eval.tests.test_runtime_public.test_len_reports_string_list_and_object_sizes",
+    "eval.tests.test_runtime_public.test_power_rejects_negative_fractional_exponents",
+    "eval.tests.test_runtime_public.test_trigonometric_builtins_return_exact_identity_values",
+    "eval.tests.test_runtime_public.test_type_classifies_every_public_value_kind",
+    "eval.tests.test_stdlib_upstream.test_uuid_has_documented_hexadecimal_shape"
+   ]
+  },
+  "stdin_execution": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_core_cli.test_stdin_executes_source_when_no_command_is_given",
+    "eval.tests.test_core_cli.test_stdin_invalid_source_reports_parse_failure"
+   ]
+  },
+  "stdlib_upstream": {
+   "ignore_reason": "",
+   "ignored": false,
+   "ignored_tests": [],
+   "tests": [
+    "eval.tests.test_stdlib_upstream.test_upstream_cli_library_conformance",
+    "eval.tests.test_stdlib_upstream.test_upstream_datetime_library_conformance",
+    "eval.tests.test_stdlib_upstream.test_upstream_debug_library_conformance",
+    "eval.tests.test_stdlib_upstream.test_upstream_format_library_conformance",
+    "eval.tests.test_stdlib_upstream.test_upstream_http_library_conformance",
+    "eval.tests.test_stdlib_upstream.test_upstream_json_library_conformance",
+    "eval.tests.test_stdlib_upstream.test_upstream_markdown_library_conformance",
+    "eval.tests.test_stdlib_upstream.test_upstream_math_library_conformance",
+    "eval.tests.test_stdlib_upstream.test_upstream_path_library_conformance",
+    "eval.tests.test_stdlib_upstream.test_upstream_random_library_invariant_conformance",
+    "eval.tests.test_stdlib_upstream.test_upstream_sort_library_conformance",
+    "eval.tests.test_stdlib_upstream.test_upstream_std_library_conformance",
+    "eval.tests.test_stdlib_upstream.test_upstream_string_library_conformance",
+    "eval.tests.test_stdlib_upstream.test_upstream_syntax_library_conformance"
+   ]
+  }
+ }
+}

@@ -1,0 +1,12 @@
+[metadata]
+feedback = "tickets"
+author_name = "relay ar-val"
+category = "context-management"
+tags = ["ar-val", "maintainer-session", "ci-feedback", "sqlglot"]
+source = "tobymao/sqlglot f3251b8d6..374f0e67d"
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+workdir = "/app"

@@ -1,0 +1,232 @@
+{
+  "queries": [
+    {
+      "qid": 0,
+      "key": "Q000",
+      "value": "PLAT-1087=p.rossi,In Progress;"
+    },
+    {
+      "qid": 1,
+      "key": "Q001",
+      "value": "PLAT-1010.blockers=none;"
+    },
+    {
+      "qid": 2,
+      "key": "Q002",
+      "value": "search.Blocked=2;"
+    },
+    {
+      "qid": 3,
+      "key": "Q003",
+      "value": "PLAT-1115=unassigned,Open;"
+    },
+    {
+      "qid": 4,
+      "key": "Q004",
+      "value": "PLAT-1037=n.ivanova,Open;"
+    },
+    {
+      "qid": 5,
+      "key": "Q005",
+      "value": "PLAT-1020=e.cohen,In Review;"
+    },
+    {
+      "qid": 6,
+      "key": "Q006",
+      "value": "PLAT-1047=unassigned,Won't Do;"
+    },
+    {
+      "qid": 7,
+      "key": "Q007",
+      "value": "web.In_Review=2;"
+    },
+    {
+      "qid": 8,
+      "key": "Q008",
+      "value": "PLAT-1006=PLAT-1016;"
+    },
+    {
+      "qid": 9,
+      "key": "Q009",
+      "value": "PLAT-1062=t.nguyen,Won't Do;"
+    },
+    {
+      "qid": 10,
+      "key": "Q010",
+      "value": "PLAT-1010.blockers=none;"
+    },
+    {
+      "qid": 11,
+      "key": "Q011",
+      "value": "web.In_Review=0;"
+    },
+    {
+      "qid": 12,
+      "key": "Q012",
+      "value": "PLAT-1203.blockers=none;"
+    },
+    {
+      "qid": 13,
+      "key": "Q013",
+      "value": "PLAT-1211=n.ivanova,Open;"
+    },
+    {
+      "qid": 14,
+      "key": "Q014",
+      "value": "PLAT-1009=PLAT-1055;"
+    },
+    {
+      "qid": 15,
+      "key": "Q015",
+      "value": "PLAT-1037=PLAT-1103;"
+    },
+    {
+      "qid": 16,
+      "key": "Q016",
+      "value": "PLAT-1015=a.berg,Done;"
+    },
+    {
+      "qid": 17,
+      "key": "Q017",
+      "value": "PLAT-1039=m.okafor,Open;"
+    },
+    {
+      "qid": 18,
+      "key": "Q018",
+      "value": "PLAT-1032=PLAT-1015;"
+    },
+    {
+      "qid": 19,
+      "key": "Q019",
+      "value": "PLAT-1139.labels=q3-goal;"
+    },
+    {
+      "qid": 20,
+      "key": "Q020",
+      "value": "mobile.In_Review=1;"
+    },
+    {
+      "qid": 21,
+      "key": "Q021",
+      "value": "PLAT-1168=f.costa,Blocked;"
+    },
+    {
+      "qid": 22,
+      "key": "Q022",
+      "value": "infra.Blocked=4;"
+    },
+    {
+      "qid": 23,
+      "key": "Q023",
+      "value": "PLAT-1108=PLAT-1043;"
+    },
+    {
+      "qid": 24,
+      "key": "Q024",
+      "value": "PLAT-1158=h.sato,Open;"
+    },
+    {
+      "qid": 25,
+      "key": "Q025",
+      "value": "PLAT-1126.blockers=PLAT-1135;"
+    },
+    {
+      "qid": 26,
+      "key": "Q026",
+      "value": "infra.Open=14;"
+    },
+    {
+      "qid": 27,
+      "key": "Q027",
+      "value": "PLAT-1252=unassigned,Open;"
+    },
+    {
+      "qid": 28,
+      "key": "Q028",
+      "value": "PLAT-1027=PLAT-1187;"
+    },
+    {
+      "qid": 29,
+      "key": "Q029",
+      "value": "PLAT-1227=dana.k,Blocked;"
+    },
+    {
+      "qid": 30,
+      "key": "Q030",
+      "value": "PLAT-1114=li.wei,Open;"
+    },
+    {
+      "qid": 31,
+      "key": "Q031",
+      "value": "infra.In_Review=0;"
+    },
+    {
+      "qid": 32,
+      "key": "Q032",
+      "value": "PLAT-1041=dana.k,Done;"
+    },
+    {
+      "qid": 33,
+      "key": "Q033",
+      "value": "PLAT-1135.blockers=none;"
+    },
+    {
+      "qid": 34,
+      "key": "Q034",
+      "value": "PLAT-1071=PLAT-1017;"
+    },
+    {
+      "qid": 35,
+      "key": "Q035",
+      "value": "PLAT-1173=PLAT-1166;"
+    },
+    {
+      "qid": 36,
+      "key": "Q036",
+      "value": "billing.Open=8;"
+    },
+    {
+      "qid": 37,
+      "key": "Q037",
+      "value": "billing.Open=8;"
+    },
+    {
+      "qid": 38,
+      "key": "Q038",
+      "value": "search.Blocked=4;"
+    },
+    {
+      "qid": 39,
+      "key": "Q039",
+      "value": "data.Open=11;"
+    },
+    {
+      "qid": 40,
+      "key": "Q040",
+      "value": "PLAT-1055=li.wei,Won't Do;"
+    },
+    {
+      "qid": 41,
+      "key": "Q041",
+      "value": "PLAT-1022=t.nguyen,Done;"
+    },
+    {
+      "qid": 42,
+      "key": "Q042",
+      "value": "PLAT-1044=PLAT-1074;"
+    },
+    {
+      "qid": 43,
+      "key": "Q043",
+      "value": "data.In_Progress=5;"
+    }
+  ],
+  "meta": {
+    "task_family": "kv_store",
+    "generator": "ar-val/ticket-tracker",
+    "seed": 921,
+    "n_ops": 38,
+    "queries": 44,
+    "streamed_tokens": 173303
+  }
+}

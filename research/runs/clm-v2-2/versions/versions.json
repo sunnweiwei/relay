@@ -1,0 +1,226 @@
+[
+ {
+  "n": 0,
+  "sha": "3809f631e7f59234cb82d1686d0531f960d1c060",
+  "time": "2026-12-17T07:19:20+00:00",
+  "subject": "start: clm as shipped in Relay",
+  "file": "000-3809f631e7.py"
+ },
+ {
+  "n": 1,
+  "sha": "8ce59ee1727e6b5832a35ba4cf2f547aa2cefde5",
+  "time": "2026-12-17T07:26:49+00:00",
+  "subject": "Improve CLM edit recovery and preserve active evidence",
+  "file": "001-8ce59ee172.py"
+ },
+ {
+  "n": 2,
+  "sha": "c5fc3854e46fb5b902583ff08326efbeaef7f22c",
+  "time": "2026-12-17T07:31:56+00:00",
+  "subject": "Make CLM bulk edits safe and preserve rejected drafts",
+  "file": "002-c5fc3854e4.py"
+ },
+ {
+  "n": 3,
+  "sha": "258821737635e64a74fde682877a756f33f9efae",
+  "time": "2026-12-17T07:47:15+00:00",
+  "subject": "Guide CLM edits when tool pruning frees too little",
+  "file": "003-2588217376.py"
+ },
+ {
+  "n": 4,
+  "sha": "7c7c526ec240db9771bf42ab7389194a7fd8b63b",
+  "time": "2026-12-17T08:05:05+00:00",
+  "subject": "Keep CLM focused on the task when context has room",
+  "file": "004-7c7c526ec2.py"
+ },
+ {
+  "n": 5,
+  "sha": "3fadbc07fe11b9516ef7071c1192a1b453e88731",
+  "time": "2026-12-17T08:12:58+00:00",
+  "subject": "Keep the latest complete tool exchange after overflow recovery",
+  "file": "005-3fadbc07fe.py"
+ },
+ {
+  "n": 6,
+  "sha": "13c30ccde1c4de0007025357ca55b4bddde5eff9",
+  "time": "2026-12-17T08:24:46+00:00",
+  "subject": "Record context experiments and analyst trajectory comparisons",
+  "file": "006-13c30ccde1.py"
+ },
+ {
+  "n": 7,
+  "sha": "26ad48db3f21661a9431d79af81e0622a16107d6",
+  "time": "2026-12-17T08:36:31+00:00",
+  "subject": "Accept prose handoffs even when a bulk directive remains",
+  "file": "007-26ad48db3f.py"
+ },
+ {
+  "n": 8,
+  "sha": "197cb3f939219bfb32d654082175a2016e5882b3",
+  "time": "2026-12-17T09:13:53+00:00",
+  "subject": "Record screenshot archive use and final focused trials",
+  "file": "008-197cb3f939.py"
+ },
+ {
+  "n": 9,
+  "sha": "ca2e0c41f2de4df7ac4c5551e05874d8f3d5aee4",
+  "time": "2026-12-17T09:46:19+00:00",
+  "subject": "Select the recoverable-archive strategy for the deliverable",
+  "file": "009-ca2e0c41f2.py"
+ },
+ {
+  "n": 10,
+  "sha": "2b87f378589920361f39bb6d0143b9aa5b4f818b",
+  "time": "2026-12-17T10:44:30+00:00",
+  "subject": "Record completed repeated panel and final strategy selection",
+  "file": "010-2b87f37858.py"
+ },
+ {
+  "n": 11,
+  "sha": "563047459b45c6e8da846c75df716bb3b64ebdfd",
+  "time": "2026-12-17T11:05:13+00:00",
+  "subject": "Record bulk-edit costs and pacing follow-up results",
+  "file": "011-563047459b.py"
+ },
+ {
+  "n": 12,
+  "sha": "590fd527a65ae12f1c6c426feb0c9f3e0e81a4d0",
+  "time": "2026-12-17T11:15:44+00:00",
+  "subject": "Record the benchmark cutoff and verified deliverable",
+  "file": "012-590fd527a6.py"
+ },
+ {
+  "n": 13,
+  "sha": "9f911c8ef5bb597d178834c629bfcae0a9af137e",
+  "time": "2026-12-17T11:18:41+00:00",
+  "subject": "Analyze the cache cost of small context edits",
+  "file": "013-9f911c8ef5.py"
+ },
+ {
+  "n": 14,
+  "sha": "ba7df6fe70cd4acfe5700b959f8a7bde35218e0e",
+  "time": "2026-12-17T11:19:14+00:00",
+  "subject": "Trace low-yield edits to early working-note rewrites",
+  "file": "014-ba7df6fe70.py"
+ },
+ {
+  "n": 15,
+  "sha": "bc96ddc9f2bec2e66842bd6b5219d96dee3bdbeb",
+  "time": "2026-12-18T00:38:15+00:00",
+  "subject": "Preserve the prompt prefix for short progress updates",
+  "file": "015-bc96ddc9f2.py"
+ },
+ {
+  "n": 16,
+  "sha": "f10cbfd2c34113672a3216f1afeddedf38f949c0",
+  "time": "2026-12-18T00:43:09+00:00",
+  "subject": "Keep live evidence through overflow and recover interrupted mirror edits",
+  "file": "016-f10cbfd2c3.py"
+ },
+ {
+  "n": 17,
+  "sha": "4dd7785624806f386d18fb76e07d83c4d22d0752",
+  "time": "2026-12-18T00:48:08+00:00",
+  "subject": "Guide the agent to copy exact source spans into handoffs",
+  "file": "017-4dd7785624.py"
+ },
+ {
+  "n": 18,
+  "sha": "66053e0fe27582968065c7515dc13b981a0fcffb",
+  "time": "2026-12-18T00:56:43+00:00",
+  "subject": "Apply pending handoffs across a guarded mirror refresh",
+  "file": "018-66053e0fe2.py"
+ },
+ {
+  "n": 19,
+  "sha": "040cafeccf0dcf1f81c3faefa5f9466c2f0de6c4",
+  "time": "2026-12-18T01:01:01+00:00",
+  "subject": "Record the repeated analyst results and exact list retention",
+  "file": "019-040cafeccf.py"
+ },
+ {
+  "n": 20,
+  "sha": "e2b6f0456a244cab2ef555e516fa542d3fadb8da",
+  "time": "2026-12-18T01:05:15+00:00",
+  "subject": "Copy exact source lines into model-edited handoffs",
+  "file": "020-e2b6f0456a.py"
+ },
+ {
+  "n": 21,
+  "sha": "6fa616951b963742c91f8442f0f8805c87d59486",
+  "time": "2026-12-18T01:10:10+00:00",
+  "subject": "Recover before the working context reaches the hard window",
+  "file": "021-6fa616951b.py"
+ },
+ {
+  "n": 22,
+  "sha": "e14b789b2512a3c7fea54f877f63e1b1c2f0cb04",
+  "time": "2026-12-18T01:25:39+00:00",
+  "subject": "Record focused headroom and Tomlkit CI results",
+  "file": "022-e14b789b25.py"
+ },
+ {
+  "n": 23,
+  "sha": "0b3569e1092a418e5c0cd039e231c7beb2776795",
+  "time": "2026-12-18T01:38:54+00:00",
+  "subject": "Record screenshot evidence retrieval and exact-copy trials",
+  "file": "023-0b3569e109.py"
+ },
+ {
+  "n": 24,
+  "sha": "0aa0994af3acece141cb181bf31c05847fb3222d",
+  "time": "2026-12-18T02:40:02+00:00",
+  "subject": "Record completed SQLGlot repeats and live prefix-cache evidence",
+  "file": "024-0aa0994af3.py"
+ },
+ {
+  "n": 25,
+  "sha": "8e89cc344a5842a028f6482efcb66f2005e732a1",
+  "time": "2026-12-18T02:59:34+00:00",
+  "subject": "Record the complete append and recovery panel comparison",
+  "file": "025-8e89cc344a.py"
+ },
+ {
+  "n": 26,
+  "sha": "4ae2f7640c1fb59212fe142b787b4725832b78a6",
+  "time": "2026-12-18T03:20:19+00:00",
+  "subject": "Keep proportional headroom when a reserve is configured",
+  "file": "026-4ae2f7640c.py"
+ },
+ {
+  "n": 27,
+  "sha": "9b3f773c460fe5a3cd0578b59389967df0216b8e",
+  "time": "2026-12-18T04:19:39+00:00",
+  "subject": "Select the strongest repeated-panel CLM candidate",
+  "file": "027-9b3f773c46.py"
+ },
+ {
+  "n": 28,
+  "sha": "39d64a2c7d00ff3f172987ea5a659b1fa247688d",
+  "time": "2026-12-18T04:29:08+00:00",
+  "subject": "Record the final strategy verification and panel status",
+  "file": "028-39d64a2c7d.py"
+ },
+ {
+  "n": 29,
+  "sha": "f3b4b98edaeee207c504625cdc9847c8624cb9cf",
+  "time": "2026-12-18T04:34:17+00:00",
+  "subject": "Trace exact source losses through active-turn compaction",
+  "file": "029-f3b4b98eda.py"
+ },
+ {
+  "n": 30,
+  "sha": "06ad2b3d8b7a53a9ca55aa2b5cf3ebfd915a2333",
+  "time": "2026-12-18T04:34:44+00:00",
+  "subject": "Record the latest headroom panel interval",
+  "file": "030-06ad2b3d8b.py"
+ },
+ {
+  "n": 31,
+  "sha": "b05a9c20b624776f8aecefaa0e419d95745ef158",
+  "time": "2026-12-18T04:35:30+00:00",
+  "subject": "Replay compact structured excerpts across recorded handoffs",
+  "file": "031-b05a9c20b6.py"
+ }
+]

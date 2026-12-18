@@ -1,0 +1,8 @@
+{
+  "task_family": "kv_store",
+  "generator": "ar-val/requirements-memory-v2",
+  "seed": 401,
+  "n_ops": 45,
+  "queries": 32,
+  "streamed_tokens": 273342
+}

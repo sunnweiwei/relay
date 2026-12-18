@@ -1,0 +1,86 @@
+[
+ {
+  "n": 0,
+  "sha": "1f0d1b0cd4421aa8b9393bb2c62228d11f9b79a4",
+  "time": "2026-12-16T09:50:14+00:00",
+  "subject": "start: folding as shipped in Relay",
+  "file": "000-1f0d1b0cd4.py"
+ },
+ {
+  "n": 1,
+  "sha": "ea41226f1f17e5094181087f5da1433bb9ffd485",
+  "time": "2026-12-16T09:54:28+00:00",
+  "subject": "Improve branch folding and exact handoffs based on baseline traces and replay checks",
+  "file": "001-ea41226f1f.py"
+ },
+ {
+  "n": 2,
+  "sha": "49d22dcdcaf21ce271d14419f986b8b318135952",
+  "time": "2026-12-16T09:56:24+00:00",
+  "subject": "Keep large pending specifications intact during fallback compaction",
+  "file": "002-49d22dcdca.py"
+ },
+ {
+  "n": 3,
+  "sha": "051876bcc7a9e9703086500bc03306cc97af37e6",
+  "time": "2026-12-16T10:14:42+00:00",
+  "subject": "Record exact fact survival and repeated analyst outcomes",
+  "file": "003-051876bcc7.py"
+ },
+ {
+  "n": 4,
+  "sha": "a729f2b240cd4f5a692c1904459d964463a49a88",
+  "time": "2026-12-16T10:18:04+00:00",
+  "subject": "Discourage repeated short branches after measuring analyst overhead",
+  "file": "004-a729f2b240.py"
+ },
+ {
+  "n": 5,
+  "sha": "348b648814b61ea3fdbd6cc3bb82ae6d5460418d",
+  "time": "2026-12-16T10:22:02+00:00",
+  "subject": "Acknowledge folded returns after CI trace showed duplicate tool calls",
+  "file": "005-348b648814.py"
+ },
+ {
+  "n": 6,
+  "sha": "2a56281d61911c3e97eba672d5032e011593ba33",
+  "time": "2026-12-16T10:31:04+00:00",
+  "subject": "Record the short-branch cost probe and combined checks",
+  "file": "006-2a56281d61.py"
+ },
+ {
+  "n": 7,
+  "sha": "6cd3418c1571bd776cf9c9654a0c9b3dd9711d36",
+  "time": "2026-12-16T10:58:07+00:00",
+  "subject": "Record acknowledgement scores, costs, and branch return counts",
+  "file": "007-6cd3418c15.py"
+ },
+ {
+  "n": 8,
+  "sha": "4fdb70821923a10a6d22654854d6f4a2be890804",
+  "time": "2026-12-16T11:39:26+00:00",
+  "subject": "Select the combined strategy and record its repeated and visual results",
+  "file": "008-4fdb708219.py"
+ },
+ {
+  "n": 9,
+  "sha": "13e03f336762a88a2f2aadf201c0c07905632439",
+  "time": "2026-12-16T11:47:33+00:00",
+  "subject": "Record the panel status at the research deadline",
+  "file": "009-13e03f3367.py"
+ },
+ {
+  "n": 10,
+  "sha": "47f7d1c85c9e436e8693c6c7aedd207a8aa1616f",
+  "time": "2026-12-16T11:49:51+00:00",
+  "subject": "Offer branches at context pressure based on repository and maintainer traces",
+  "file": "010-47f7d1c85c.py"
+ },
+ {
+  "n": 11,
+  "sha": "ee332bfb83836c8939e6da04dc9f76485def16f6",
+  "time": "2026-12-16T11:50:03+00:00",
+  "subject": "Keep the selected strategy while the pressure-guided panel runs",
+  "file": "011-ee332bfb83.py"
+ }
+]

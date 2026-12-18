@@ -1,0 +1,30 @@
+[metadata]
+author_name = "relay ar-val"
+category = "context-management"
+tags = ["context-management", "ar-val", "ticket-tracker"]
+contextbench_family = "kv_store"
+contextbench_budget_tokens = 131072
+contextbench_reserve_tokens = 2048
+contextbench_pressure = 1.322
+contextbench_stream_count = 38
+contextbench_stream_sha256 = "987e433f65ec855f069471e211934933b7075178f001d6c9cf66cd728c4aa6a6"
+instance_seed = 921
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 2700.0
+
+[environment]
+docker_image = "python:3.12-slim"
+workdir = "/app"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+
+[environment.env]
+CONTEXTBENCH_STREAM_COUNT = "38"
+CONTEXTBENCH_STREAM_SHA256 = "e3ab64afa800ad32714771896018c588e892ca53ef436f5bbd6e2404fdd95819"
+CONTEXTBENCH_STREAM_PATH = "/app/stream/chunks.jsonl"

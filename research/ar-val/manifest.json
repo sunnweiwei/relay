@@ -1,0 +1,154 @@
+[
+ {
+  "split": "val",
+  "task": "config-drift-s101",
+  "pattern": "P4",
+  "dir": "tasks/stream-val/config-drift-s101",
+  "driver": "evals/context_bench.py (one message per turn), CB_BUDGET=131072",
+  "grading": "kv_store ANSWER blocks (tests/gold.json)"
+ },
+ {
+  "split": "val",
+  "task": "incident-logs-s201",
+  "pattern": "P4",
+  "dir": "tasks/stream-val/incident-logs-s201",
+  "driver": "evals/context_bench.py (one message per turn), CB_BUDGET=131072",
+  "grading": "kv_store ANSWER blocks (tests/gold.json)"
+ },
+ {
+  "split": "val",
+  "task": "repo-session-boltons",
+  "pattern": "P2/P5",
+  "dir": "tasks/stream-val/repo-session-boltons",
+  "driver": "evals/context_bench.py (one message per turn), CB_BUDGET=131072",
+  "grading": "hidden library tests per ticket"
+ },
+ {
+  "split": "val",
+  "task": "requirements-memory-s301",
+  "pattern": "P4",
+  "dir": "tasks/stream-val/requirements-memory-s301",
+  "driver": "evals/context_bench.py (one message per turn), CB_BUDGET=131072",
+  "grading": "kv_store ANSWER blocks (tests/gold.json)"
+ },
+ {
+  "split": "val",
+  "task": "logstats-speedup",
+  "pattern": "P3",
+  "dir": "tasks/harbor-val/logstats-speedup",
+  "driver": "evals/terminal_bench.py (one instruction)",
+  "grading": "speedup on unseen input, identical output"
+ },
+ {
+  "split": "val",
+  "task": "mity__md4c.472c417",
+  "pattern": "P1",
+  "dir": "tasks/harbor-val/mity__md4c.472c417",
+  "driver": "evals/terminal_bench.py (one instruction)",
+  "grading": "ProgramBench evaluator, p1grade.py (ar-grader:0.1)"
+ },
+ {
+  "split": "val",
+  "task": "signal-lab-val",
+  "pattern": "P6",
+  "dir": "tasks/harbor-val/signal-lab-val",
+  "driver": "evals/terminal_bench.py (one instruction)",
+  "grading": "levels cleared"
+ },
+ {
+  "split": "val",
+  "task": "thesephist__oak.cba620a",
+  "pattern": "P1",
+  "dir": "tasks/harbor-val/thesephist__oak.cba620a",
+  "driver": "evals/terminal_bench.py (one instruction)",
+  "grading": "ProgramBench evaluator, p1grade.py (ar-grader:0.1)"
+ },
+ {
+  "split": "train",
+  "task": "config-drift-s111",
+  "pattern": "P4",
+  "dir": "tasks/stream-train/config-drift-s111",
+  "driver": "evals/context_bench.py (one message per turn), CB_BUDGET=131072",
+  "grading": "kv_store ANSWER blocks (tests/gold.json)"
+ },
+ {
+  "split": "train",
+  "task": "config-drift-s112",
+  "pattern": "P4",
+  "dir": "tasks/stream-train/config-drift-s112",
+  "driver": "evals/context_bench.py (one message per turn), CB_BUDGET=131072",
+  "grading": "kv_store ANSWER blocks (tests/gold.json)"
+ },
+ {
+  "split": "train",
+  "task": "incident-logs-s211",
+  "pattern": "P4",
+  "dir": "tasks/stream-train/incident-logs-s211",
+  "driver": "evals/context_bench.py (one message per turn), CB_BUDGET=131072",
+  "grading": "kv_store ANSWER blocks (tests/gold.json)"
+ },
+ {
+  "split": "train",
+  "task": "incident-logs-s212",
+  "pattern": "P4",
+  "dir": "tasks/stream-train/incident-logs-s212",
+  "driver": "evals/context_bench.py (one message per turn), CB_BUDGET=131072",
+  "grading": "kv_store ANSWER blocks (tests/gold.json)"
+ },
+ {
+  "split": "train",
+  "task": "repo-session-more-itertools",
+  "pattern": "P2/P5",
+  "dir": "tasks/stream-train/repo-session-more-itertools",
+  "driver": "evals/context_bench.py (one message per turn), CB_BUDGET=131072",
+  "grading": "hidden library tests per ticket"
+ },
+ {
+  "split": "train",
+  "task": "requirements-memory-s311",
+  "pattern": "P4",
+  "dir": "tasks/stream-train/requirements-memory-s311",
+  "driver": "evals/context_bench.py (one message per turn), CB_BUDGET=131072",
+  "grading": "kv_store ANSWER blocks (tests/gold.json)"
+ },
+ {
+  "split": "train",
+  "task": "requirements-memory-s312",
+  "pattern": "P4",
+  "dir": "tasks/stream-train/requirements-memory-s312",
+  "driver": "evals/context_bench.py (one message per turn), CB_BUDGET=131072",
+  "grading": "kv_store ANSWER blocks (tests/gold.json)"
+ },
+ {
+  "split": "train",
+  "task": "dalance__svlint.98e84ce",
+  "pattern": "P1",
+  "dir": "tasks/harbor-train/dalance__svlint.98e84ce",
+  "driver": "evals/terminal_bench.py (one instruction)",
+  "grading": "ProgramBench evaluator, p1grade.py (ar-grader:0.1)"
+ },
+ {
+  "split": "train",
+  "task": "rhysd__actionlint.914e7df",
+  "pattern": "P1",
+  "dir": "tasks/harbor-train/rhysd__actionlint.914e7df",
+  "driver": "evals/terminal_bench.py (one instruction)",
+  "grading": "ProgramBench evaluator, p1grade.py (ar-grader:0.1)"
+ },
+ {
+  "split": "train",
+  "task": "signal-lab-train",
+  "pattern": "P6",
+  "dir": "tasks/harbor-train/signal-lab-train",
+  "driver": "evals/terminal_bench.py (one instruction)",
+  "grading": "levels cleared"
+ },
+ {
+  "split": "train",
+  "task": "stock-reconcile-speedup",
+  "pattern": "P3",
+  "dir": "tasks/harbor-train/stock-reconcile-speedup",
+  "driver": "evals/terminal_bench.py (one instruction)",
+  "grading": "speedup on unseen input, identical output"
+ }
+]

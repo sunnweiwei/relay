@@ -1,0 +1,101 @@
+{
+ "repo": "python-poetry/tomlkit",
+ "base": "fdfbc8a18c5fd5cfdcaaf11bfd59c4151da1f2ca",
+ "final": "9c126774d3f3481a4da3a433ad44cbe1f8bf1390",
+ "tickets": [
+  {
+   "ticket": "T01",
+   "sha": "f9b4b227f88ade30c1a95721f40eb19e237fa224",
+   "subject": "Move a value replacing a table out of the table region (#506)",
+   "text_source": "issue #504",
+   "tests": [
+    "test_toml_document.py::test_replace_middle_table_with_value"
+   ]
+  },
+  {
+   "ticket": "T02",
+   "sha": "afa41a570bfa26d585f851f2a081e3da80e629c9",
+   "subject": "Render self-dumping wrappers via as_string in dumps() (#508)",
+   "text_source": "issue #482",
+   "tests": [
+    "test_api.py::test_dumps_wrapper_delegating_as_string_preserves_layout"
+   ]
+  },
+  {
+   "ticket": "T03",
+   "sha": "ea9263f9e1dfd5715fabc2951699f0ee144eced9",
+   "subject": "Limit parser nesting depth instead of crashing with RecursionError (#510)",
+   "text_source": "issue #459",
+   "tests": [
+    "test_api.py::test_parse_rejects_deeply_nested_documents",
+    "test_api.py::test_parse_accepts_nesting_at_the_depth_limit"
+   ]
+  },
+  {
+   "ticket": "T04",
+   "sha": "5b2b1ffbc1a62df387d7114b733a606933bea17a",
+   "subject": "Prefix every line of a multiline comment with # (#511)",
+   "text_source": "issue #449",
+   "tests": [
+    "test_api.py::test_comment_multiline_is_valid_toml"
+   ]
+  },
+  {
+   "ticket": "T05",
+   "sha": "281ca004386b83bc12d88d79c15b99c714477dc6",
+   "subject": "Place inline-table separator after the value, not the comment (#514)",
+   "text_source": "issue #512",
+   "tests": [
+    "test_items.py::test_append_key_after_inline_table_trailing_comment"
+   ]
+  },
+  {
+   "ticket": "T06",
+   "sha": "7c978a512b9b99ac02a5abd689c10418448148b6",
+   "subject": "reject a table redefined after its parent table header (#516)",
+   "text_source": "PR #516",
+   "tests": [
+    "test_parser.py::test_parser_rejects_table_redefined_after_parent"
+   ]
+  },
+  {
+   "ticket": "T07",
+   "sha": "ae1b6790d99b21bc0a339a5825e7d5e40e7e6f6a",
+   "subject": "Validate out-of-order tables incrementally while parsing (#509)",
+   "text_source": "issue #479",
+   "tests": [
+    "test_api.py::test_parse_many_dotted_keys_with_shared_prefix",
+    "test_api.py::test_parse_rejects_collisions_across_out_of_order_fragments"
+   ]
+  },
+  {
+   "ticket": "T08",
+   "sha": "483f240ea7d45bd9c82fbd16d8e63270a69770c3",
+   "subject": "Return a single key from key() for a single-element list (#520)",
+   "text_source": "issue #430",
+   "tests": [
+    "test_api.py::test_key_with_single_element_list_is_a_single_key"
+   ]
+  },
+  {
+   "ticket": "T09",
+   "sha": "25ae63abce3181fd376aed7acdc52418d126df04",
+   "subject": "Merge AoT fragments when building an out-of-order table proxy (#507)",
+   "text_source": "issue #505",
+   "tests": [
+    "test_toml_document.py::test_out_of_order_table_merges_aot_fragments",
+    "test_toml_document.py::test_out_of_order_table_merges_three_aot_fragments"
+   ]
+  },
+  {
+   "ticket": "T10",
+   "sha": "9c126774d3f3481a4da3a433ad44cbe1f8bf1390",
+   "subject": "reject array-of-tables header missing its second closing bracket (#519)",
+   "text_source": "PR #519",
+   "tests": [
+    "test_parser.py::test_parser_rejects_aot_header_missing_second_bracket"
+   ]
+  }
+ ],
+ "regression_tests": 161
+}

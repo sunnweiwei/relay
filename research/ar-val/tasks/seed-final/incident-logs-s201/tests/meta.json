@@ -1,0 +1,8 @@
+{
+  "task_family": "kv_store",
+  "generator": "ar-val/incident-logs",
+  "seed": 201,
+  "n_ops": 39,
+  "queries": 24,
+  "streamed_tokens": 198875
+}

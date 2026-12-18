@@ -1,0 +1,232 @@
+{
+  "queries": [
+    {
+      "qid": 0,
+      "key": "Q000",
+      "value": "0170=order_items.external_ref;"
+    },
+    {
+      "qid": 1,
+      "key": "Q001",
+      "value": "invoices.indexes=none;"
+    },
+    {
+      "qid": 2,
+      "key": "Q002",
+      "value": "0055=payment_refunds.rank;"
+    },
+    {
+      "qid": 3,
+      "key": "Q003",
+      "value": "product_reviews.stars=integer,not null,none;"
+    },
+    {
+      "qid": 4,
+      "key": "Q004",
+      "value": "products.archived=boolean,null,none;"
+    },
+    {
+      "qid": 5,
+      "key": "Q005",
+      "value": "0097=shipments.updated_at;"
+    },
+    {
+      "qid": 6,
+      "key": "Q006",
+      "value": "0239=gone;"
+    },
+    {
+      "qid": 7,
+      "key": "Q007",
+      "value": "fulfilment_sites.type_code=varchar(64),null,none;"
+    },
+    {
+      "qid": 8,
+      "key": "Q008",
+      "value": "user_sessions.retry_count=integer,not null,0;"
+    },
+    {
+      "qid": 9,
+      "key": "Q009",
+      "value": "promo_codes.indexes=idx_coupons_max_uses,idx_promo_codes_kind,idx_promo_codes_margin,idx_promo_codes_percent_off,idx_promo_codes_region,idx_promo_codes_source,idx_promo_codes_updated_at,idx_promo_codes_valid_until;"
+    },
+    {
+      "qid": 10,
+      "key": "Q010",
+      "value": "fulfilment_sites.rank=integer,null,none;"
+    },
+    {
+      "qid": 11,
+      "key": "Q011",
+      "value": "products.hint=jsonb,null,'{}';"
+    },
+    {
+      "qid": 12,
+      "key": "Q012",
+      "value": "user_sessions.notes=varchar(255),not null,'';"
+    },
+    {
+      "qid": 13,
+      "key": "Q013",
+      "value": "product_reviews.note=text,null,'';"
+    },
+    {
+      "qid": 14,
+      "key": "Q014",
+      "value": "0554=order_items.note;"
+    },
+    {
+      "qid": 15,
+      "key": "Q015",
+      "value": "0021=products.approved_by;"
+    },
+    {
+      "qid": 16,
+      "key": "Q016",
+      "value": "orders.columns=21;"
+    },
+    {
+      "qid": 17,
+      "key": "Q017",
+      "value": "0356=order_items.region_code;"
+    },
+    {
+      "qid": 18,
+      "key": "Q018",
+      "value": "products.margin=numeric(12,2),null,0;"
+    },
+    {
+      "qid": 19,
+      "key": "Q019",
+      "value": "0445=gone;"
+    },
+    {
+      "qid": 20,
+      "key": "Q020",
+      "value": "invoices.indexes=idx_invoices_locale_code,idx_invoices_metadata,idx_invoices_rank,idx_invoices_sales_channel;"
+    },
+    {
+      "qid": 21,
+      "key": "Q021",
+      "value": "promo_codes.priority=smallint,null,none;"
+    },
+    {
+      "qid": 22,
+      "key": "Q022",
+      "value": "audit_events.external_ref=varchar(64),not null,'';"
+    },
+    {
+      "qid": 23,
+      "key": "Q023",
+      "value": "order_items.tax_cents=integer,not null,0;"
+    },
+    {
+      "qid": 24,
+      "key": "Q024",
+      "value": "payments.expires_on=date,not null,current_date;"
+    },
+    {
+      "qid": 25,
+      "key": "Q025",
+      "value": "addresses.weight_g=integer,null,0;"
+    },
+    {
+      "qid": 26,
+      "key": "Q026",
+      "value": "head=0560;"
+    },
+    {
+      "qid": 27,
+      "key": "Q027",
+      "value": "payment_refunds.checksum=varchar(64),not null,'new';"
+    },
+    {
+      "qid": 28,
+      "key": "Q028",
+      "value": "users.columns=16;"
+    },
+    {
+      "qid": 29,
+      "key": "Q029",
+      "value": "user_sessions.indexes=idx_sessions_token_hash,idx_user_sessions_expires_at,idx_user_sessions_locale_code,idx_user_sessions_metadata,idx_user_sessions_origin,idx_user_sessions_retries,idx_user_sessions_retries_509,idx_user_sessions_row_version,idx_user_sessions_segment,idx_user_sessions_source,idx_user_sessions_user_id;"
+    },
+    {
+      "qid": 30,
+      "key": "Q030",
+      "value": "0245=product_reviews.notes;"
+    },
+    {
+      "qid": 31,
+      "key": "Q031",
+      "value": "0391=products.segment;"
+    },
+    {
+      "qid": 32,
+      "key": "Q032",
+      "value": "products.name=text,not null,'';"
+    },
+    {
+      "qid": 33,
+      "key": "Q033",
+      "value": "order_items.columns=21;"
+    },
+    {
+      "qid": 34,
+      "key": "Q034",
+      "value": "0548=fulfilment_sites.approved_by;"
+    },
+    {
+      "qid": 35,
+      "key": "Q035",
+      "value": "0027=product_reviews.expires_on;"
+    },
+    {
+      "qid": 36,
+      "key": "Q036",
+      "value": "0135=payments.version;"
+    },
+    {
+      "qid": 37,
+      "key": "Q037",
+      "value": "0303=payments.retries;"
+    },
+    {
+      "qid": 38,
+      "key": "Q038",
+      "value": "0299=users.hint;"
+    },
+    {
+      "qid": 39,
+      "key": "Q039",
+      "value": "0529=fulfilment_sites.tenant_id;"
+    },
+    {
+      "qid": 40,
+      "key": "Q040",
+      "value": "0306=promo_codes.kind;"
+    },
+    {
+      "qid": 41,
+      "key": "Q041",
+      "value": "promo_codes.sales_channel=varchar(255),null,'';"
+    },
+    {
+      "qid": 42,
+      "key": "Q042",
+      "value": "0019=addresses.batch_id;"
+    },
+    {
+      "qid": 43,
+      "key": "Q043",
+      "value": "order_items.sales_channel=text,not null,'';"
+    }
+  ],
+  "meta": {
+    "task_family": "kv_store",
+    "generator": "ar-val/schema-migrations",
+    "seed": 913,
+    "n_ops": 40,
+    "queries": 44,
+    "streamed_tokens": 201959
+  }
+}

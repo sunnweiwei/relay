@@ -1,0 +1,8 @@
+{
+  "task_family": "kv_store",
+  "generator": "ar-val/schema-migrations",
+  "seed": 912,
+  "n_ops": 42,
+  "queries": 44,
+  "streamed_tokens": 200953
+}

@@ -1,0 +1,6 @@
+repository: "dalance/svlint"
+commit: "98e84ce9776593f8d8aae45ae80001ba3e9789ff"
+language: "rs"
+difficulty: "medium"
+eval_clean_hashes:
+- "27d1552698039cbf014e898b24c7dac3e6047d4571a956a0552061ed2d41dd18"

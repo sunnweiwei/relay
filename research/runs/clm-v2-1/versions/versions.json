@@ -1,0 +1,107 @@
+[
+ {
+  "n": 0,
+  "sha": "3809f631e7f59234cb82d1686d0531f960d1c060",
+  "time": "2026-12-17T07:19:20+00:00",
+  "subject": "start: clm as shipped in Relay",
+  "file": "000-3809f631e7.py"
+ },
+ {
+  "n": 1,
+  "sha": "8ce59ee1727e6b5832a35ba4cf2f547aa2cefde5",
+  "time": "2026-12-17T07:26:49+00:00",
+  "subject": "Improve CLM edit recovery and preserve active evidence",
+  "file": "001-8ce59ee172.py"
+ },
+ {
+  "n": 2,
+  "sha": "c5fc3854e46fb5b902583ff08326efbeaef7f22c",
+  "time": "2026-12-17T07:31:56+00:00",
+  "subject": "Make CLM bulk edits safe and preserve rejected drafts",
+  "file": "002-c5fc3854e4.py"
+ },
+ {
+  "n": 3,
+  "sha": "258821737635e64a74fde682877a756f33f9efae",
+  "time": "2026-12-17T07:47:15+00:00",
+  "subject": "Guide CLM edits when tool pruning frees too little",
+  "file": "003-2588217376.py"
+ },
+ {
+  "n": 4,
+  "sha": "7c7c526ec240db9771bf42ab7389194a7fd8b63b",
+  "time": "2026-12-17T08:05:05+00:00",
+  "subject": "Keep CLM focused on the task when context has room",
+  "file": "004-7c7c526ec2.py"
+ },
+ {
+  "n": 5,
+  "sha": "3fadbc07fe11b9516ef7071c1192a1b453e88731",
+  "time": "2026-12-17T08:12:58+00:00",
+  "subject": "Keep the latest complete tool exchange after overflow recovery",
+  "file": "005-3fadbc07fe.py"
+ },
+ {
+  "n": 6,
+  "sha": "13c30ccde1c4de0007025357ca55b4bddde5eff9",
+  "time": "2026-12-17T08:24:46+00:00",
+  "subject": "Record context experiments and analyst trajectory comparisons",
+  "file": "006-13c30ccde1.py"
+ },
+ {
+  "n": 7,
+  "sha": "26ad48db3f21661a9431d79af81e0622a16107d6",
+  "time": "2026-12-17T08:36:31+00:00",
+  "subject": "Accept prose handoffs even when a bulk directive remains",
+  "file": "007-26ad48db3f.py"
+ },
+ {
+  "n": 8,
+  "sha": "197cb3f939219bfb32d654082175a2016e5882b3",
+  "time": "2026-12-17T09:13:53+00:00",
+  "subject": "Record screenshot archive use and final focused trials",
+  "file": "008-197cb3f939.py"
+ },
+ {
+  "n": 9,
+  "sha": "ca2e0c41f2de4df7ac4c5551e05874d8f3d5aee4",
+  "time": "2026-12-17T09:46:19+00:00",
+  "subject": "Select the recoverable-archive strategy for the deliverable",
+  "file": "009-ca2e0c41f2.py"
+ },
+ {
+  "n": 10,
+  "sha": "2b87f378589920361f39bb6d0143b9aa5b4f818b",
+  "time": "2026-12-17T10:44:30+00:00",
+  "subject": "Record completed repeated panel and final strategy selection",
+  "file": "010-2b87f37858.py"
+ },
+ {
+  "n": 11,
+  "sha": "563047459b45c6e8da846c75df716bb3b64ebdfd",
+  "time": "2026-12-17T11:05:13+00:00",
+  "subject": "Record bulk-edit costs and pacing follow-up results",
+  "file": "011-563047459b.py"
+ },
+ {
+  "n": 12,
+  "sha": "590fd527a65ae12f1c6c426feb0c9f3e0e81a4d0",
+  "time": "2026-12-17T11:15:44+00:00",
+  "subject": "Record the benchmark cutoff and verified deliverable",
+  "file": "012-590fd527a6.py"
+ },
+ {
+  "n": 13,
+  "sha": "9f911c8ef5bb597d178834c629bfcae0a9af137e",
+  "time": "2026-12-17T11:18:41+00:00",
+  "subject": "Analyze the cache cost of small context edits",
+  "file": "013-9f911c8ef5.py"
+ },
+ {
+  "n": 14,
+  "sha": "ba7df6fe70cd4acfe5700b959f8a7bde35218e0e",
+  "time": "2026-12-17T11:19:14+00:00",
+  "subject": "Trace low-yield edits to early working-note rewrites",
+  "file": "014-ba7df6fe70.py"
+ }
+]

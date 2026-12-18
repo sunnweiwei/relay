@@ -1,0 +1,161 @@
+{
+ "T01": [
+  "tests_hidden/test_d_separation.py::test__reachable",
+  "tests_hidden/test_lowest_common_ancestors.py::test_all_pairs_lca_self_ancestors"
+ ],
+ "T02": [
+  "tests_hidden/test_d_separation.py::test_markov_condition",
+  "tests_hidden/test_dag.py::test_ancestors_descendants_undirected"
+ ],
+ "T03": [
+  "tests_hidden/test_dag.py::test_topological_generations_cycle",
+  "tests_hidden/test_dag.py::test_topological_generations_empty",
+  "tests_hidden/test_dag.py::test_topological_generations"
+ ],
+ "T04": [
+  "tests_hidden/test_dag.py::test_is_aperiodic_disconnected2",
+  "tests_hidden/test_dag.py::test_is_aperiodic_disconnected",
+  "tests_hidden/test_dag.py::test_is_aperiodic_rary_tree",
+  "tests_hidden/test_dag.py::test_is_aperiodic_bipartite",
+  "tests_hidden/test_dag.py::test_is_aperiodic_empty_graph",
+  "tests_hidden/test_dag.py::test_is_aperiodic_undirected_raises",
+  "tests_hidden/test_dag.py::test_is_aperiodic_selfloop",
+  "tests_hidden/test_dag.py::test_is_aperiodic_cycle4",
+  "tests_hidden/test_dag.py::test_is_aperiodic_cycle3",
+  "tests_hidden/test_dag.py::test_is_aperiodic_cycle2",
+  "tests_hidden/test_dag.py::test_is_aperiodic_cycle"
+ ],
+ "T05": [
+  "tests_hidden/test_dag.py::TestDAG"
+ ],
+ "T06": [
+  "tests_hidden/test_lowest_common_ancestors.py::TestDAGLCA",
+  "tests_hidden/test_lowest_common_ancestors.py::TestTreeLCA"
+ ],
+ "T07": [
+  "tests_hidden/test_cuts.py::TestConductance",
+  "tests_hidden/test_cuts.py::TestVolume"
+ ],
+ "T08": [
+  "tests_hidden/test_cluster.py::TestDirectedAverageClustering",
+  "tests_hidden/test_cluster.py::TestAverageClustering",
+  "tests_hidden/test_cluster.py::TestClustering",
+  "tests_hidden/test_cluster.py::TestWeightedClustering",
+  "tests_hidden/test_cluster.py::TestDirectedWeightedClustering",
+  "tests_hidden/test_cluster.py::TestDirectedClustering",
+  "tests_hidden/test_smallworld.py::test_random_reference"
+ ],
+ "T09": [
+  "tests_hidden/test_richclub.py::test_rich_club_leq_3_nodes_normalized",
+  "tests_hidden/test_richclub.py::test_rich_club_leq_3_nodes_unnormalized",
+  "tests_hidden/test_richclub.py::test_rich_club_selfloop",
+  "tests_hidden/test_richclub.py::test_rich_club_exception2",
+  "tests_hidden/test_richclub.py::test_richclub_exception",
+  "tests_hidden/test_richclub.py::test_richclub4",
+  "tests_hidden/test_richclub.py::test_richclub3",
+  "tests_hidden/test_richclub.py::test_richclub2",
+  "tests_hidden/test_richclub.py::test_richclub_normalized",
+  "tests_hidden/test_richclub.py::test_richclub_seed",
+  "tests_hidden/test_richclub.py::test_richclub"
+ ],
+ "T10": [
+  "tests_hidden/test_graphical.py::test_numpy_degree_sequence",
+  "tests_hidden/test_graphical.py::test_small_graph_false",
+  "tests_hidden/test_graphical.py::test_small_graph_true",
+  "tests_hidden/test_graphical.py::TestAtlas",
+  "tests_hidden/test_graphical.py::test_negative_input",
+  "tests_hidden/test_graphical.py::test_non_integer_input",
+  "tests_hidden/test_graphical.py::test_string_input",
+  "tests_hidden/test_graphical.py::test_valid_degree_sequence2",
+  "tests_hidden/test_graphical.py::test_valid_degree_sequence1"
+ ],
+ "T12": [
+  "tests_hidden/test_tournament.py::test_graph_is_tournament_zero_node",
+  "tests_hidden/test_tournament.py::test_graph_is_tournament_one_node",
+  "tests_hidden/test_tournament.py::test_graph_is_tournament_seed",
+  "tests_hidden/test_tournament.py::test_graph_is_tournament",
+  "tests_hidden/test_tournament.py::test_bidirectional_edges",
+  "tests_hidden/test_tournament.py::test_missing_edges",
+  "tests_hidden/test_tournament.py::test_self_loops",
+  "tests_hidden/test_tournament.py::test_is_tournament"
+ ],
+ "T13": [
+  "tests_hidden/test_simple_paths.py::test_hamiltonian_path",
+  "tests_hidden/test_tournament.py::test_hamiltonian_cycle",
+  "tests_hidden/test_tournament.py::test_path_is_hamiltonian",
+  "tests_hidden/test_tournament.py::test_hamiltonian_empty_graph"
+ ],
+ "T14": [
+  "tests_hidden/test_tournament.py::test_score_sequence_triangle",
+  "tests_hidden/test_tournament.py::test_score_sequence_edge"
+ ],
+ "T15": [
+  "tests_hidden/test_tournament.py::test_unreachable_pair",
+  "tests_hidden/test_tournament.py::test_same_node_is_reachable",
+  "tests_hidden/test_tournament.py::test_reachable_pair"
+ ],
+ "T16": [
+  "tests_hidden/test_hierarchy.py::test_hierarchy_empty_graph",
+  "tests_hidden/test_hierarchy.py::test_hierarchy_weight",
+  "tests_hidden/test_hierarchy.py::test_hierarchy_1",
+  "tests_hidden/test_hierarchy.py::test_hierarchy_tree",
+  "tests_hidden/test_hierarchy.py::test_hierarchy_cycle",
+  "tests_hidden/test_hierarchy.py::test_hierarchy_undirected"
+ ],
+ "T17": [
+  "tests_hidden/test_wiener.py::test_wiener_index_of_path_graph",
+  "tests_hidden/test_wiener.py::test_wiener_index_of_complete_graph",
+  "tests_hidden/test_wiener.py::test_wiener_index_of_directed_graph",
+  "tests_hidden/test_wiener.py::test_wiener_index_of_disconnected_graph"
+ ],
+ "T18": [
+  "tests_hidden/test_regular.py::test_is_regular_empty_graph_raises",
+  "tests_hidden/test_regular.py::TestIsRegular"
+ ],
+ "T19": [
+  "tests_hidden/test_wiener.py::test_schultz_and_gutman_index_of_odd_cycle_graph",
+  "tests_hidden/test_wiener.py::test_schultz_and_gutman_index_of_complete_graph",
+  "tests_hidden/test_wiener.py::test_schultz_and_gutman_index_of_complete_bipartite_graph_2",
+  "tests_hidden/test_wiener.py::test_schultz_and_gutman_index_of_complete_bipartite_graph_1",
+  "tests_hidden/test_wiener.py::test_schultz_and_gutman_index_of_disconnected_graph"
+ ],
+ "T20": [
+  "tests_hidden/test_covering.py::TestIsEdgeCover",
+  "tests_hidden/test_covering.py::TestMinEdgeCover"
+ ],
+ "T22": [
+  "tests_hidden/test_broadcasting.py::test_binomial_tree_broadcast",
+  "tests_hidden/test_broadcasting.py::test_star_broadcast",
+  "tests_hidden/test_broadcasting.py::test_empty_graph_broadcast",
+  "tests_hidden/test_broadcasting.py::test_path_broadcast",
+  "tests_hidden/test_broadcasting.py::test_example_tree_broadcast"
+ ],
+ "T23": [
+  "tests_hidden/test_triads.py::test_triadic_census_on_random_graph",
+  "tests_hidden/test_triads.py::test_triadic_census_selfloops",
+  "tests_hidden/test_triads.py::test_triads_by_type"
+ ],
+ "T24": [
+  "tests_hidden/test_dominating.py::test_raise_dominating_set",
+  "tests_hidden/test_dominating.py::test_complete"
+ ],
+ "T25": [
+  "tests_hidden/test_dominating.py::test_wikipedia_is_dominating_set",
+  "tests_hidden/test_dominating.py::test_is_dominating_set",
+  "tests_hidden/test_dominating.py::test_dominating_set"
+ ],
+ "T26": [
+  "tests_hidden/test_euler.py::TestIsEulerian"
+ ],
+ "T27": [
+  "tests_hidden/test_matching.py::TestMaximalMatching",
+  "tests_hidden/test_matching.py::TestIsMaximalMatching"
+ ],
+ "T28": [
+  "tests_hidden/test_bridges.py::TestHasBridges",
+  "tests_hidden/test_bridges.py::TestBridges"
+ ],
+ "T29": [
+  "tests_hidden/test_euler.py::TestEulerize"
+ ]
+}

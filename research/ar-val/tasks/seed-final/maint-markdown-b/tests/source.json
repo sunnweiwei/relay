@@ -1,0 +1,59 @@
+{
+ "repo": "Python-Markdown/markdown",
+ "base": "40eca048f57456d855a491e7f94ba215594f3f57",
+ "final": "5609061bd3359e882b745de184ebfe5ef1c08011",
+ "tickets": [
+  {
+   "ticket": "T01",
+   "sha": "6f69248cc23651727b168b62bf0f12fd0bf2b8a0",
+   "subject": "Fix dropped text in emphasis handling",
+   "text_source": "commit + written description + written description",
+   "tests": [
+    "test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+    "test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_ambiguous_closer_skips_rejected_opener",
+    "test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_ambiguous_closer_skips_rejected_opener_asterisk",
+    "test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_attribute_list_like_content",
+    "test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_remainder_classified_by_original_context",
+    "test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_remainder_classified_by_original_context_three",
+    "test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_ambiguous_closer_pairs_with_partially_consumed_opener",
+    "test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_ambiguous_closer_rejected_by_original_run_length",
+    "test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_stray_token_before_cached_region",
+    "test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_unused_tokens_in_returned_element_tail",
+    "test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_rule_of_3_skipped_opener_removed"
+   ]
+  },
+  {
+   "ticket": "T02",
+   "sha": "7d0d95ab1aab67c2a944b63debabff10e2dcdade",
+   "subject": "Stop list nesting short of the recursion limit",
+   "text_source": "commit + written description",
+   "tests": [
+    "test_syntax/blocks/test_list_nesting.py::TestListNestingLimit::test_nesting_stops_short_of_the_recursion_limit",
+    "test_syntax/blocks/test_list_nesting.py::TestListNestingLimit::test_deeply_nested_list_does_not_raise",
+    "test_syntax/blocks/test_list_nesting.py::TestListNestingLimit::test_deeply_nested_ordered_list_does_not_raise",
+    "test_syntax/blocks/test_list_nesting.py::TestListNestingLimit::test_deeply_indented_list_does_not_raise"
+   ]
+  },
+  {
+   "ticket": "T03",
+   "sha": "dc26ab5c5926bcce53bddf715c590511c8a55dce",
+   "subject": "Fix toc crash on a heading with a valueless id attribute",
+   "text_source": "commit + written description",
+   "tests": [
+    "test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+    "test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttributeWithTOCMarker"
+   ]
+  },
+  {
+   "ticket": "T04",
+   "sha": "2c96e36ba4750cf18583d62e2fcecff49e077419",
+   "subject": "Fix toc crash on a heading with a valueless data-toc-label",
+   "text_source": "commit + written description",
+   "tests": [
+    "test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttribute",
+    "test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttributeWithTOCMarker"
+   ]
+  }
+ ],
+ "regression_tests": 400
+}

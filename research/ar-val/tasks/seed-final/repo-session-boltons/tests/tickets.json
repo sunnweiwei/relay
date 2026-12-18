@@ -1,0 +1,103 @@
+{
+ "T01": [
+  "tests_hidden/test_strutils.py::test_parse_int_list"
+ ],
+ "T02": [
+  "tests_hidden/test_strutils.py::test_format_int_list"
+ ],
+ "T03": [
+  "tests_hidden/test_iterutils.py::test_chunk_ranges"
+ ],
+ "T04": [
+  "tests_hidden/test_iterutils.py::test_windowed_filled"
+ ],
+ "T05": [
+  "tests_hidden/test_iterutils.py::test_backoff_repeat"
+ ],
+ "T06": [
+  "tests_hidden/test_dictutils.py::test_subdict_keep_type",
+  "tests_hidden/test_dictutils.py::test_subdict"
+ ],
+ "T07": [
+  "tests_hidden/test_mathutils.py::test_floor_oor_lower",
+  "tests_hidden/test_mathutils.py::test_floor_oor_upper",
+  "tests_hidden/test_mathutils.py::test_floor_sorted",
+  "tests_hidden/test_mathutils.py::test_floor_basic"
+ ],
+ "T08": [
+  "tests_hidden/test_mathutils.py::test_ceil_oor_upper",
+  "tests_hidden/test_mathutils.py::test_ceil_oor_lower",
+  "tests_hidden/test_mathutils.py::test_ceil_sorted",
+  "tests_hidden/test_mathutils.py::test_ceil_basic"
+ ],
+ "T09": [
+  "tests_hidden/test_strutils.py::test_strip_ansi"
+ ],
+ "T10": [
+  "tests_hidden/test_strutils.py::test_asciify"
+ ],
+ "T12": [
+  "tests_hidden/test_strutils.py::test_roundzip"
+ ],
+ "T13": [
+  "tests_hidden/test_tbutils.py::test_exception_info"
+ ],
+ "T14": [
+  "tests_hidden/test_iterutils.py::TestGetPath"
+ ],
+ "T15": [
+  "tests_hidden/test_iterutils.py::test_research_custom_enter",
+  "tests_hidden/test_iterutils.py::test_research"
+ ],
+ "T16": [
+  "tests_hidden/test_timeutils.py::test_daterange_with_same_start_stop",
+  "tests_hidden/test_timeutils.py::test_daterange_infinite",
+  "tests_hidden/test_timeutils.py::test_daterange_years_step",
+  "tests_hidden/test_timeutils.py::test_daterange_years"
+ ],
+ "T17": [
+  "tests_hidden/test_strutils.py::test_is_uuid"
+ ],
+ "T18": [
+  "tests_hidden/test_funcutils.py::test_format_invocation"
+ ],
+ "T19": [
+  "tests_hidden/test_debugutils_trace.py::test_trace_oldstyle",
+  "tests_hidden/test_debugutils_trace.py::test_trace_which",
+  "tests_hidden/test_debugutils_trace.py::test_trace_exc",
+  "tests_hidden/test_debugutils_trace.py::test_trace_bytes",
+  "tests_hidden/test_debugutils_trace.py::test_trace_dict"
+ ],
+ "T20": [
+  "tests_hidden/test_debugutils_trace.py::test_trace_namedtuple",
+  "tests_hidden/test_iterutils.py::TestRemap"
+ ],
+ "T22": [
+  "tests_hidden/test_formatutils.py::test_split_fstr"
+ ],
+ "T23": [
+  "tests_hidden/test_formatutils.py::test_tokenize_format_str"
+ ],
+ "T24": [
+  "tests_hidden/test_formatutils.py::test_pos_infer"
+ ],
+ "T25": [
+  "tests_hidden/test_formatutils.py::test_get_fstr_args"
+ ],
+ "T26": [
+  "tests_hidden/test_urlutils.py::test_find_all_links",
+  "tests_hidden/test_urlutils.py::test_find_all_links_basic"
+ ],
+ "T27": [
+  "tests_hidden/test_iterutils.py::test_chunked_bytes"
+ ],
+ "T28": [
+  "tests_hidden/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+  "tests_hidden/test_fileutils.py::test_rotate_file_full_rotation",
+  "tests_hidden/test_fileutils.py::test_rotate_file_one_rotation",
+  "tests_hidden/test_fileutils.py::test_rotate_file_no_rotation"
+ ],
+ "T29": [
+  "tests_hidden/test_fileutils.py::test_iter_find_files"
+ ]
+}

@@ -1,0 +1,4 @@
+#!/bin/sh
+# start WORK STATE: the app as a background service (root)
+cp "$(dirname "$0")/db.json" "$2/db.json"
+exec python3 "$(dirname "$0")/app.py" serve --work "$1" --state "$2"

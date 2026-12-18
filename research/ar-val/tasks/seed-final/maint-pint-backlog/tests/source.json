@@ -1,0 +1,468 @@
+{
+ "repo": "hgrecco/pint",
+ "base": "7703045afe58bf87858a48aa444367da861d6383",
+ "final": "8c9448cb95a230f196d9c1e7e90fb61a84acb74e",
+ "tickets": [
+  {
+   "ticket": "T01",
+   "sha": "fd1f30d7ccd83c62f51da85385616b50cb719124",
+   "subject": "Guard linalg solve against offset units (#2339)",
+   "text_source": "issue #2211",
+   "tests": [
+    "test_numpy.py::TestNumpyMathematicalFunctions::test_solve_offset"
+   ]
+  },
+  {
+   "ticket": "T02",
+   "sha": "0881313d2775c25f776f64a3ba3ee7281d5f3072",
+   "subject": "Accept strings in preferred unit lists (#2337)",
+   "text_source": "issue #2185",
+   "tests": [
+    "test_quantity.py::TestQuantity::test_to_preferred_accepts_unitlike_strings"
+   ]
+  },
+  {
+   "ticket": "T03",
+   "sha": "92f1394442e70bb09eec5da884096b31a26c208d",
+   "subject": "Gate #2340's integer-array wraps test behind requires_numpy (#2362)",
+   "text_source": "issue #2109",
+   "tests": [
+    "test_unit.py::TestRegistry::test_wrap_referencing_integer_array"
+   ]
+  },
+  {
+   "ticket": "T04",
+   "sha": "fb42f7a06b726399284ca0b0029444256d5c58b0",
+   "subject": "fix: respect ^ flag in format_unit for negative powers (fixes #2313) (#2324)",
+   "text_source": "issue #2313",
+   "tests": [
+    "test_formatting.py::test_format_unit_caret_negative_power"
+   ]
+  },
+  {
+   "ticket": "T05",
+   "sha": "2dcab3a35d340f832d25376de62ca8aaf840f591",
+   "subject": "Fix parse_units cache never hit for symbol/prefixed spellings (#2320) (#2323)",
+   "text_source": "issue #2320",
+   "tests": []
+  },
+  {
+   "ticket": "T06",
+   "sha": "518c0d92898e907dce0211d9b5440c6fcca7bfc0",
+   "subject": "Raise DefinitionSyntaxError instead of AssertionError for an operator-only expression (#2124) (#2322)",
+   "text_source": "issue #2124",
+   "tests": [
+    "test_pint_eval.py::test_build_eval_tree_missing_operand_raises_definition_syntax_error"
+   ]
+  },
+  {
+   "ticket": "T07",
+   "sha": "5aff6a4aa9bb134acbabbcdac74ad3d7f40bb3fe",
+   "subject": "Fix `wraps` raising AssertionError for dimensionless arguments (#2325)",
+   "text_source": "issue #2255",
+   "tests": []
+  },
+  {
+   "ticket": "T08",
+   "sha": "986b1207912356a9d33b3491da2668b5b05f5bd8",
+   "subject": "Use unicode DOT OPERATOR instead of MIDDLE DOT in pretty printing (#2273)",
+   "text_source": "issue #2272",
+   "tests": [
+    "test_quantity.py::TestQuantity::test_ipython",
+    "test_unit.py::TestUnit::test_ipython"
+   ]
+  },
+  {
+   "ticket": "T09",
+   "sha": "df54ab881aa83f53a58bbbfde2c770b8de4eab53",
+   "subject": "Fixes #2274: Numpy-specific to_compact() (#2275)",
+   "text_source": "issue #2274",
+   "tests": [
+    "test_numpy.py::TestToCompact::test_to_compact",
+    "test_numpy.py::TestToCompact::test_to_compact_maximum",
+    "test_numpy.py::TestToCompact::test_to_compact_new_unit",
+    "test_numpy.py::TestToCompact::test_to_compact_nan"
+   ]
+  },
+  {
+   "ticket": "T10",
+   "sha": "a922a7fedde421ae74956e4cafd7fc86dc386dbe",
+   "subject": "Fix DimensionalityError from numpy-scalar-initiated == on incompatible dims (#2363)",
+   "text_source": "issue #2182",
+   "tests": [
+    "test_umath.py::TestComparisonUfuncs::test_not_equal",
+    "test_umath.py::TestComparisonUfuncs::test_equal"
+   ]
+  },
+  {
+   "ticket": "T11",
+   "sha": "fe541966d5484a721f7b66d3ab96a6a8aebc60a1",
+   "subject": "support timedelta in Q_.init (#1978)",
+   "text_source": "issue #608",
+   "tests": [
+    "test_quantity.py::TestTimedelta::test_init_quantity",
+    "test_quantity.py::TestTimedelta::test_init_quantity_np"
+   ]
+  },
+  {
+   "ticket": "T12",
+   "sha": "e0b30be99cda52c7a89b6abb89ee854d749bcba4",
+   "subject": "Fix `unit in registry` membership test for Unit objects (#2327)",
+   "text_source": "issue #2156",
+   "tests": []
+  },
+  {
+   "ticket": "T13",
+   "sha": "6bd1db4ff76871d1e9496be1220ca4a5b3df90b8",
+   "subject": "Prefer Greek mu (U+03BC) over micro sign (U+00B5) for micro- prefix (#2365)",
+   "text_source": "issue #2177",
+   "tests": []
+  },
+  {
+   "ticket": "T14",
+   "sha": "20aba416bb5b243cf00734c584bc860ea9b8a1f3",
+   "subject": "Document how to control unit ordering in formatted output (#2364)",
+   "text_source": "issue #2086",
+   "tests": []
+  },
+  {
+   "ticket": "T15",
+   "sha": "ed5f619b7546f1db061a36b966fa050fbc954288",
+   "subject": "Remove ambiguous Nm alias from number_meter (#2369)",
+   "text_source": "issue #1966",
+   "tests": []
+  },
+  {
+   "ticket": "T16",
+   "sha": "ff7897743530a13ccc8d3040cdbd34dd9ef8ba25",
+   "subject": "Support * and / between Quantity and datetime.timedelta (#2367)",
+   "text_source": "issue #2348",
+   "tests": [
+    "test_quantity.py::TestTimedelta::test_mul_div",
+    "test_quantity.py::TestTimedelta::test_mul_div_np",
+    "test_quantity.py::TestTimedelta::test_add_sub_timedelta",
+    "test_quantity.py::TestTimedelta::test_add_sub_timedelta_np"
+   ]
+  },
+  {
+   "ticket": "T17",
+   "sha": "97dec12f70dec2a9285b76301e1ebf3b0d25aa8a",
+   "subject": "Allow string parsing of offset units (#2300)",
+   "text_source": "issue #386",
+   "tests": [
+    "test_issues.py::TestIssues::test_issue_386"
+   ]
+  },
+  {
+   "ticket": "T18",
+   "sha": "f240cd33c1903ca8a682bcb95193e925c11a6df4",
+   "subject": "Fix is_compatible_with edge cases with dimensionless types and strings (#2370)",
+   "text_source": "issue #1190",
+   "tests": [
+    "test_quantity.py::TestQuantity::test_is_compatible_with_string_with_magnitude",
+    "test_quantity.py::TestQuantity::test_registry_is_compatible_with",
+    "test_quantity.py::TestQuantity::test_registry_is_compatible_with_np",
+    "test_unit.py::TestUnit::test_is_compatible_with_string_with_magnitude"
+   ]
+  },
+  {
+   "ticket": "T19",
+   "sha": "9e5fd76588d1f2c1a95d282fa16b0450f33cd831",
+   "subject": "Improve typing for Quantity constructor and arithmetic with `timedelta` (#2373)",
+   "text_source": "PR #2373",
+   "tests": []
+  },
+  {
+   "ticket": "T20",
+   "sha": "f42e5e0ba521fc4d9883c4f5dba81321f2c3b821",
+   "subject": "Fix @alias crashing on prefixed units with a bare KeyError (#2329)",
+   "text_source": "issue #1076",
+   "tests": [
+    "test_unit.py::TestConvertWithOffset::test_alias",
+    "test_unit.py::TestConvertWithOffset::test_alias_prefixed_unit"
+   ]
+  },
+  {
+   "ticket": "T21",
+   "sha": "bcce0b51e9a73d0723aac3dd24b557ad4bbc9d71",
+   "subject": "Raise DefinitionSyntaxError instead of RecursionError for deeply nested expressions (#2376)",
+   "text_source": "PR #2376 + written description",
+   "tests": [
+    "test_pint_eval.py::test_build_eval_tree_deeply_nested_raises_definition_syntax_error"
+   ]
+  },
+  {
+   "ticket": "T22",
+   "sha": "d07ca637daf28cf4c50766e2178d5f18227b8bde",
+   "subject": "Fix DimensionalityError from floating-point noise in fractional exponents (#2381)",
+   "text_source": "PR #2381 + written description",
+   "tests": [
+    "test_issues.py::test_issue681",
+    "test_issues.py::test_issue681_auto_reduce_dimensions",
+    "test_issues.py::test_issue1487"
+   ]
+  },
+  {
+   "ticket": "T23",
+   "sha": "0cb09dc96f65a6f7370ac5a2110d86a21a172d30",
+   "subject": "Format negative magnitudes with the pretty exponent (#2371)",
+   "text_source": "PR #2371 + written description",
+   "tests": [
+    "test_issues.py::test_negative_magnitude_pretty_exponent"
+   ]
+  },
+  {
+   "ticket": "T24",
+   "sha": "bbc6b4c6002acedb7e24275083978468847127a2",
+   "subject": "Add / unit modifier to pretty-print fractional exponents as a fraction (#2382)",
+   "text_source": "issue #60",
+   "tests": [
+    "test_formatting.py::test_format_unit_fraction_exponent",
+    "test_formatting.py::test_format_unit_fraction_exponent_absorbs_noise"
+   ]
+  },
+  {
+   "ticket": "T25",
+   "sha": "cf61c851b86d29f8ff851dff1c0eb1f1aa2f3067",
+   "subject": "Fix UnitRegistry(system=\"imperial\") returning US units (#2408)",
+   "text_source": "issue #2048",
+   "tests": [
+    "test_systems.py::TestSystem::test_issue2048_imperial_system_units"
+   ]
+  },
+  {
+   "ticket": "T26",
+   "sha": "7b173b7a7cba9b2af41818f37382759c8cf477c7",
+   "subject": "Give `UnitRegistry`'s magnitude parameter a default (#2407)",
+   "text_source": "issue #2245",
+   "tests": []
+  },
+  {
+   "ticket": "T27",
+   "sha": "71dfe5723a43f01f92c34adfebe565cff2a5d92d",
+   "subject": "Run the two assertions in test_compat_upcast (#2414)",
+   "text_source": "PR #2414",
+   "tests": []
+  },
+  {
+   "ticket": "T28",
+   "sha": "6521366ea220fa99a023d885498846ccb920f9e5",
+   "subject": "Fix to_compact() raising OffsetUnitCalculusError on offset units below 1 (#2396)",
+   "text_source": "issue #2005",
+   "tests": [
+    "test_infer_base_unit.py::test_to_compact_offset_unit"
+   ]
+  },
+  {
+   "ticket": "T29",
+   "sha": "2dbfc60a0750a5b68a4e618baaef82526278b495",
+   "subject": "Fix np.sum/np.nansum not converting a Quantity initial value (#2410)",
+   "text_source": "issue #2400",
+   "tests": [
+    "test_numpy.py::TestNumpyMathematicalFunctions::test_sum_with_initial_arg",
+    "test_numpy.py::TestNumpyMathematicalFunctions::test_nansum_with_initial_arg"
+   ]
+  },
+  {
+   "ticket": "T30",
+   "sha": "cbf30f58b3682c03e8f47e3f843197bd02631d09",
+   "subject": "Pass sorter through in Quantity.searchsorted (#2394)",
+   "text_source": "PR #2394 + written description",
+   "tests": [
+    "test_numpy.py::TestNumpyUnclassified::test_searchsorted_sorter"
+   ]
+  },
+  {
+   "ticket": "T31",
+   "sha": "fd9f93fb5d0eb7540d85b2d874d62edded320649",
+   "subject": "Fix spurious DimensionalityError in to_preferred (#2395)",
+   "text_source": "PR #2395 + written description",
+   "tests": [
+    "test_quantity.py::TestQuantity::test_to_preferred_no_spurious_dimensionality_error"
+   ]
+  },
+  {
+   "ticket": "T32",
+   "sha": "6021852f49b15904bdb96e3af25a61092b4a523e",
+   "subject": "Improve type annotations for `Unit`'s `/`, `**` and copies (#2406)",
+   "text_source": "PR #2406 + written description",
+   "tests": [
+    "test_unit.py::TestUnit::test_unit_div"
+   ],
+   "ungraded": "its commit changes type annotations only; its test's final version checks a later ticket (T50)"
+  },
+  {
+   "ticket": "T33",
+   "sha": "2c682f2a76a1616d72cc15eb30b653903329a128",
+   "subject": "Convert the units of the numpy 2.1 clip min/max keywords (#2434)",
+   "text_source": "issue #2433",
+   "tests": [
+    "test_numpy.py::TestNumpyUnclassified::test_clip_numpy_func_array_api_names"
+   ]
+  },
+  {
+   "ticket": "T34",
+   "sha": "c47b433b56b55c31d2fa289e3372d6b8fb26870f",
+   "subject": "Fix `np.nanmax`/`np.nanmin` ignoring the units of a Quantity `initial` (#2425)",
+   "text_source": "PR #2425 + written description",
+   "tests": [
+    "test_numpy.py::TestNumpyUnclassified::test_nanmax",
+    "test_numpy.py::TestNumpyUnclassified::test_nanmin"
+   ]
+  },
+  {
+   "ticket": "T35",
+   "sha": "bf07ef8beaba45c3080857b208e172b925127e14",
+   "subject": "support more numpy functions (#2409)",
+   "text_source": "PR #2409 + written description",
+   "tests": [
+    "test_numpy.py::TestNumpyMathematicalFunctions::test_tensorsolve",
+    "test_numpy.py::TestNumpyUnclassified::test_linalg_qr",
+    "test_numpy.py::TestNumpyUnclassified::test_linalg_qr_offset",
+    "test_numpy.py::TestNumpyUnclassified::test_linalg_eig",
+    "test_numpy.py::TestNumpyUnclassified::test_linalg_eig_offset",
+    "test_numpy.py::TestNumpyUnclassified::test_linalg_det",
+    "test_numpy.py::TestNumpyUnclassified::test_linalg_det_offset"
+   ]
+  },
+  {
+   "ticket": "T36",
+   "sha": "8d1fb65078305f28d8054ebef4947075690aae45",
+   "subject": "Fix stale `Quantity.dimensionality` after in-place operations (#2444)",
+   "text_source": "issue #1938",
+   "tests": [
+    "test_quantity.py::TestDimensions::test_dimensionality_after_ito",
+    "test_quantity.py::TestDimensions::test_dimensionality_after_inplace_operation"
+   ]
+  },
+  {
+   "ticket": "T37",
+   "sha": "ee025d72e520c32afa6c6fbf05a1fc28112371a1",
+   "subject": "fix: return a delta from numpy.ptp for offset units (#2442)",
+   "text_source": "issue #2441",
+   "tests": [
+    "test_numpy.py::TestNumpyUnclassified::test_ptp_numpy_func"
+   ]
+  },
+  {
+   "ticket": "T38",
+   "sha": "e6bafae6191b0a7b693589938d13c31b38993fcb",
+   "subject": "Fix `**=` changing units when the in-place magnitude update fails (#2423)",
+   "text_source": "PR #2423 + written description",
+   "tests": [
+    "test_numpy.py::TestNumpyMathematicalFunctions::test_ipow_failed_cast_leaves_units_unchanged"
+   ]
+  },
+  {
+   "ticket": "T39",
+   "sha": "4a1f2ddec46551f98c67f2db104b902f3c59b408",
+   "subject": "Raise the definition error for a base unit with a scale (#2437)",
+   "text_source": "issue #2435",
+   "tests": [
+    "test_definitions.py::TestDefinition::test_baseunit_definition_with_a_scale"
+   ]
+  },
+  {
+   "ticket": "T40",
+   "sha": "d0ed9553dde6318a6a4f98222fb8f18fe18da9cc",
+   "subject": "Fix fathom to equal two international yards (#2445)",
+   "text_source": "issue #2397",
+   "tests": [
+    "test_issues.py::test_issue2397_fathom_is_exact_international_yards"
+   ]
+  },
+  {
+   "ticket": "T41",
+   "sha": "e80d5f3041bbc33b9818325f619e37362a50a602",
+   "subject": "Fix the angular mil so one turn is 6400 mil (#2436)",
+   "text_source": "PR #2436 + written description",
+   "tests": [
+    "test_angular_mil.py::test_angular_mil_fits_6400_in_a_turn"
+   ]
+  },
+  {
+   "ticket": "T42",
+   "sha": "3cd08cc8a0ac318de833a50352f652b9664dfa6b",
+   "subject": "Skip pluralizing an empty numerator when formatting with a locale (#2447)",
+   "text_source": "issue #2446",
+   "tests": []
+  },
+  {
+   "ticket": "T43",
+   "sha": "ccf655a20d0b4a90faf76a35b55f49509e19ce4a",
+   "subject": "Fix RecursionError in find_connected_nodes for deeply chained graphs (#2388)",
+   "text_source": "PR #2388 + written description",
+   "tests": [
+    "test_util.py::TestGraph::test_find_connected_nodes_deep_chain"
+   ]
+  },
+  {
+   "ticket": "T44",
+   "sha": "e29ea5aad7762fcf7b097d47759ea5a442da440f",
+   "subject": "Updated definition of US survey units to reflect the 2022 revision by NIST/NGS (#1920)",
+   "text_source": "issue #1912",
+   "tests": []
+  },
+  {
+   "ticket": "T45",
+   "sha": "ec4a5753f263ab46624d8c020e9eadddbd063bf0",
+   "subject": "Remove duplicate fathom definition (#2452)",
+   "text_source": "issue #2451",
+   "tests": [
+    "test_issues.py::test_issue2397_fathom_is_exact_international_yards"
+   ]
+  },
+  {
+   "ticket": "T46",
+   "sha": "73db36db921f56eee1d440980c8a007264157b5a",
+   "subject": "Warn on application registry getitem (#2338)",
+   "text_source": "issue #2267",
+   "tests": [
+    "test_application_registry.py::TestDefaultApplicationRegistry::test_getitem_warns"
+   ]
+  },
+  {
+   "ticket": "T47",
+   "sha": "41974c2de087e39f58a2ace9eb748bc8d8acc2be",
+   "subject": "Fix babel unit-name localization and unpin babel (#2453)",
+   "text_source": "issue #2234",
+   "tests": [
+    "test_babel.py::test_babel_units_use_canonical_names"
+   ]
+  },
+  {
+   "ticket": "T48",
+   "sha": "b47216c65b91aaa93f785bfd91dead0efb57b7dc",
+   "subject": "fix: convert Quantity prepend/append values in numpy.diff and numpy.ediff1d (#2456)",
+   "text_source": "PR #2456 + written description",
+   "tests": [
+    "test_numpy.py::TestNumpyMathematicalFunctions::test_diff_with_prepend_and_append",
+    "test_numpy.py::TestNumpyMathematicalFunctions::test_ediff1d_with_to_end_and_to_begin"
+   ]
+  },
+  {
+   "ticket": "T49",
+   "sha": "900d9c775d417a88e357f7f3f7aa32a39eef118c",
+   "subject": "fix: accept the period keyword in numpy.unwrap on a Quantity (#2465)",
+   "text_source": "PR #2465 + written description",
+   "tests": [
+    "test_numpy.py::TestNumpyMathematicalFunctions::test_unwrap_with_period"
+   ]
+  },
+  {
+   "ticket": "T50",
+   "sha": "8c9448cb95a230f196d9c1e7e90fb61a84acb74e",
+   "subject": "More robust arithmetic operations for `Quantity` and `Unit` (#2427)",
+   "text_source": "issue #2413",
+   "tests": [
+    "test_quantity.py::TestQuantity::test_quantity_creation",
+    "test_unit.py::TestUnit::test_unit_mul",
+    "test_unit.py::TestUnit::test_unit_div",
+    "test_unit.py::TestUnit::test_unit_rdiv",
+    "test_unit.py::TestUnit::test_unit_rdiv_non_int_type"
+   ]
+  }
+ ],
+ "regression_tests": 399,
+ "note": " regression: dropped TestOffsetUnitMath::test_multiplication_with_scalar (a case fails on the real final code in this image)"
+}

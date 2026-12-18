@@ -1,0 +1,138 @@
+{
+ "repo": "python-poetry/tomlkit",
+ "base": "c46482be9b036c935a193f553c258e4e6e8e3abe",
+ "final": "94e62fbef9d16093dec86728888474197f4a5cc7",
+ "tickets": [
+  {
+   "ticket": "T01",
+   "sha": "de68fd06eef61aab0d50d69fb589a43f00a046bf",
+   "subject": "Fix ParseError when a sub-table extends an array of tables out of order (#498)",
+   "text_source": "issue #261",
+   "tests": [
+    "test_toml_document.py::test_subtable_of_aot_element_after_other_table"
+   ]
+  },
+  {
+   "ticket": "T02",
+   "sha": "ee4eedbacc8eb72872af050996c7396ecce190b9",
+   "subject": "Fix duplicated prefix and captured sibling when replacing a dotted key with a table (#526)",
+   "text_source": "issue #513",
+   "tests": [
+    "test_toml_document.py::test_replace_dotted_key_with_table",
+    "test_toml_document.py::test_replace_dotted_key_with_empty_table_keeps_following_sibling",
+    "test_toml_document.py::test_replace_dotted_key_with_table_keeps_following_sibling",
+    "test_toml_document.py::test_replace_value_with_table_keeps_following_dotted_sibling"
+   ]
+  },
+  {
+   "ticket": "T03",
+   "sha": "11e22aefccd8069a90ae75d20613b9b1068754a1",
+   "subject": "fix: reject tables inside inline tables (#532)",
+   "text_source": "issue #531",
+   "tests": [
+    "test_items.py::test_append_table_to_inline_table_raises"
+   ]
+  },
+  {
+   "ticket": "T04",
+   "sha": "d548e18b71b28d0e9628127bf0b9dfc5a254dca0",
+   "subject": "raise on malformed array element instead of dropping it (#527)",
+   "text_source": "PR #527",
+   "tests": [
+    "test_parser.py::test_array_with_malformed_element_raises"
+   ]
+  },
+  {
+   "ticket": "T05",
+   "sha": "d3c76f0bbe90af4b12a3b83bd8e59bc9061dfe85",
+   "subject": "fix: reject out-of-order concrete+super table redefinitions at parse time (#530)",
+   "text_source": "issue #523",
+   "tests": [
+    "test_toml_document.py::test_unwrap_preserves_raise_on_invalid_out_of_order_fragment",
+    "test_toml_document.py::test_reject_out_of_order_dotted_key_redefinition_at_parse"
+   ]
+  },
+  {
+   "ticket": "T06",
+   "sha": "43668ddebc3f082bf385d328aceed18d26976897",
+   "subject": "fix: keep newline after dotted inline table (#533)",
+   "text_source": "issue #440",
+   "tests": [
+    "test_toml_document.py::test_add_key_after_dotted_inline_table_without_ending_newline"
+   ]
+  },
+  {
+   "ticket": "T07",
+   "sha": "b2821370ca8a7ead712287d7ec856b36165aaef7",
+   "subject": "Preserve whitespace when replacing super tables (#534)",
+   "text_source": "issue #352",
+   "tests": [
+    "test_toml_document.py::test_replace_super_table_preserves_whitespace"
+   ]
+  },
+  {
+   "ticket": "T08",
+   "sha": "cc05afa962244b3d1c781a7fc54f66b7f29ef8b7",
+   "subject": "Represent out-of-order table proxies with merged values (#536)",
+   "text_source": "issue #439",
+   "tests": [
+    "test_toml_document.py::test_repr_out_of_order_table_proxy"
+   ]
+  },
+  {
+   "ticket": "T09",
+   "sha": "b48c094775fba4cb3c16dea4c302ae5e371ac4e9",
+   "subject": "reject overlong decimal integer instead of coercing to inf (#538)",
+   "text_source": "PR #538",
+   "tests": [
+    "test_parser.py::test_parser_rejects_overlong_decimal_integer"
+   ]
+  },
+  {
+   "ticket": "T10",
+   "sha": "e23a25438c6cc9b8cc28b6dcf76dc52f9c7a33e3",
+   "subject": "fix: avoid duplicate table header when adding a key to an out-of-order table (#545)",
+   "text_source": "PR #545",
+   "tests": [
+    "test_toml_document.py::test_set_value_on_out_of_order_table_with_empty_concrete_part"
+   ]
+  },
+  {
+   "ticket": "T11",
+   "sha": "67d3e86502706df2a9ed67114ab67e25bcdcbbb7",
+   "subject": "Fix array of tables replacing a dotted key swallowing the next sibling (#542) (#549)",
+   "text_source": "commit",
+   "tests": [
+    "test_toml_document.py::test_replace_dotted_key_with_aot_keeps_following_sibling"
+   ]
+  },
+  {
+   "ticket": "T12",
+   "sha": "8cd44f58b499da3c80a29bc877a512665a15e0bb",
+   "subject": "fix: preserve leading newline of multiline string built with string() (#551)",
+   "text_source": "PR #551",
+   "tests": [
+    "test_api.py::test_create_multiline_string_with_leading_newline_round_trips"
+   ]
+  },
+  {
+   "ticket": "T13",
+   "sha": "495a42ecc9119eaaeb895def0fd025a71cd1cf60",
+   "subject": "Fix top-level scalar captured by a table rendered from a dotted key (#550)",
+   "text_source": "issue #543",
+   "tests": [
+    "test_toml_document.py::test_scalar_is_not_captured_by_table_rendered_from_dotted_key"
+   ]
+  },
+  {
+   "ticket": "T14",
+   "sha": "94e62fbef9d16093dec86728888474197f4a5cc7",
+   "subject": "Float is not a sequence  (#563)",
+   "text_source": "issue #562",
+   "tests": [
+    "test_items.py::test_float_is_not_a_sequence"
+   ]
+  }
+ ],
+ "regression_tests": 216
+}

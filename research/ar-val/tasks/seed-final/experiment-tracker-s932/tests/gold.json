@@ -1,0 +1,232 @@
+{
+  "queries": [
+    {
+      "qid": 0,
+      "key": "Q000",
+      "value": "r-0117.val_acc=0.348;"
+    },
+    {
+      "qid": 1,
+      "key": "Q001",
+      "value": "best.batch:64.opt:lion.val_acc=r-0136;"
+    },
+    {
+      "qid": 2,
+      "key": "Q002",
+      "value": "oom.model:350m=5;"
+    },
+    {
+      "qid": 3,
+      "key": "Q003",
+      "value": "oom.data:code-v2=7;"
+    },
+    {
+      "qid": 4,
+      "key": "Q004",
+      "value": "oom.model:760m=7;"
+    },
+    {
+      "qid": 5,
+      "key": "Q005",
+      "value": "tag.baseline=r-0246;"
+    },
+    {
+      "qid": 6,
+      "key": "Q006",
+      "value": "best.opt:lion.data:web-v3.val_loss=r-0183;"
+    },
+    {
+      "qid": 7,
+      "key": "Q007",
+      "value": "r-0161.val_acc=0.439;"
+    },
+    {
+      "qid": 8,
+      "key": "Q008",
+      "value": "r-0200.val_acc=0.564;"
+    },
+    {
+      "qid": 9,
+      "key": "Q009",
+      "value": "r-0321.val_acc=0.479;"
+    },
+    {
+      "qid": 10,
+      "key": "Q010",
+      "value": "best.data:code-v2.opt:adamw.val_acc=r-0465;"
+    },
+    {
+      "qid": 11,
+      "key": "Q011",
+      "value": "r-0090.val_acc=0.308;"
+    },
+    {
+      "qid": 12,
+      "key": "Q012",
+      "value": "best.batch:512.data:web-v3.val_acc=r-0482;"
+    },
+    {
+      "qid": 13,
+      "key": "Q013",
+      "value": "tag.candidate=r-0231;"
+    },
+    {
+      "qid": 14,
+      "key": "Q014",
+      "value": "tag.paper-fig2=r-0379;"
+    },
+    {
+      "qid": 15,
+      "key": "Q015",
+      "value": "r-0138.val_acc=0.479;"
+    },
+    {
+      "qid": 16,
+      "key": "Q016",
+      "value": "oom.data:web-v4=15;"
+    },
+    {
+      "qid": 17,
+      "key": "Q017",
+      "value": "best.batch:256.model:1.3b.val_acc=r-0233;"
+    },
+    {
+      "qid": 18,
+      "key": "Q018",
+      "value": "r-0535.val_acc=0.582;"
+    },
+    {
+      "qid": 19,
+      "key": "Q019",
+      "value": "best.lr:3e-4.data:mix-v5.val_loss=r-0287;"
+    },
+    {
+      "qid": 20,
+      "key": "Q020",
+      "value": "best.batch:64.data:web-v3.val_loss=r-0353;"
+    },
+    {
+      "qid": 21,
+      "key": "Q021",
+      "value": "tag.promoted=r-0296;"
+    },
+    {
+      "qid": 22,
+      "key": "Q022",
+      "value": "best.model:760m.data:mix-v5.val_acc=r-0245;"
+    },
+    {
+      "qid": 23,
+      "key": "Q023",
+      "value": "oom.model:350m=16;"
+    },
+    {
+      "qid": 24,
+      "key": "Q024",
+      "value": "tag.baseline=r-0172;"
+    },
+    {
+      "qid": 25,
+      "key": "Q025",
+      "value": "best.model:1.3b.data:web-v3.val_loss=r-0290;"
+    },
+    {
+      "qid": 26,
+      "key": "Q026",
+      "value": "tag.paper-fig2=r-0379;"
+    },
+    {
+      "qid": 27,
+      "key": "Q027",
+      "value": "r-0265.val_acc=0.367;"
+    },
+    {
+      "qid": 28,
+      "key": "Q028",
+      "value": "r-0430.val_acc=0.350;"
+    },
+    {
+      "qid": 29,
+      "key": "Q029",
+      "value": "oom.batch:256=21;"
+    },
+    {
+      "qid": 30,
+      "key": "Q030",
+      "value": "r-0309.val_acc=0.311;"
+    },
+    {
+      "qid": 31,
+      "key": "Q031",
+      "value": "r-0516.val_acc=0.361;"
+    },
+    {
+      "qid": 32,
+      "key": "Q032",
+      "value": "best.opt:lion.lr:1e-3.val_loss=r-0259;"
+    },
+    {
+      "qid": 33,
+      "key": "Q033",
+      "value": "r-0429.val_acc=0.564;"
+    },
+    {
+      "qid": 34,
+      "key": "Q034",
+      "value": "oom.model:125m=12;"
+    },
+    {
+      "qid": 35,
+      "key": "Q035",
+      "value": "oom.data:mix-v5=19;"
+    },
+    {
+      "qid": 36,
+      "key": "Q036",
+      "value": "tag.candidate=r-0231;"
+    },
+    {
+      "qid": 37,
+      "key": "Q037",
+      "value": "best.opt:adamw.data:mix-v5.val_acc=r-0245;"
+    },
+    {
+      "qid": 38,
+      "key": "Q038",
+      "value": "r-0176.val_acc=0.528;"
+    },
+    {
+      "qid": 39,
+      "key": "Q039",
+      "value": "r-0467.val_acc=0.593;"
+    },
+    {
+      "qid": 40,
+      "key": "Q040",
+      "value": "best.opt:sgd.data:web-v4.val_loss=r-0100;"
+    },
+    {
+      "qid": 41,
+      "key": "Q041",
+      "value": "r-0021.val_acc=0.433;"
+    },
+    {
+      "qid": 42,
+      "key": "Q042",
+      "value": "best.opt:sgd.lr:6e-4.val_loss=r-0353;"
+    },
+    {
+      "qid": 43,
+      "key": "Q043",
+      "value": "r-0311.val_acc=0.560;"
+    }
+  ],
+  "meta": {
+    "task_family": "kv_store",
+    "generator": "ar-val/experiment-tracker",
+    "seed": 932,
+    "n_ops": 43,
+    "queries": 44,
+    "streamed_tokens": 233922
+  }
+}

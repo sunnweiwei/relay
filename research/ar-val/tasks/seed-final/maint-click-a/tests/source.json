@@ -1,0 +1,130 @@
+{
+ "repo": "pallets/click",
+ "base": "02046e7a19480f85fff7e4577486518abe47e401",
+ "final": "0ef55fda47bb3d0dece21197d81d8d72a4250e73",
+ "tickets": [
+  {
+   "ticket": "T01",
+   "sha": "1a4d8c1bb1e8f8e214ede7223bd2c05dc2ce006a",
+   "subject": "Fix metavar for Choice options when show_choices=False (#2365)",
+   "text_source": "issue #2356",
+   "tests": [
+    "test_options.py::test_usage_show_choices"
+   ]
+  },
+  {
+   "ticket": "T02",
+   "sha": "a6e0d2936891030f5092c9869c7391104f6721d9",
+   "subject": "Hide default value when show_default is False (#2509)",
+   "text_source": "PR #2509 + written description",
+   "tests": [
+    "test_termui.py::test_false_show_default_cause_no_default_display_in_prompt"
+   ]
+  },
+  {
+   "ticket": "T03",
+   "sha": "948d7a707a0abda8ce0a1b39ba87390f11ffcd5e",
+   "subject": "Split generation of help extra items and rendering (#2517)",
+   "text_source": "issue #2516",
+   "tests": [
+    "test_options.py::test_dynamic_default_help_special_method",
+    "test_options.py::test_intrange_default_help_text",
+    "test_options.py::test_count_default_type_help",
+    "test_options.py::test_file_type_help_default",
+    "test_options.py::test_show_default_boolean_flag_name",
+    "test_options.py::test_show_true_default_boolean_flag_value",
+    "test_options.py::test_hide_false_default_boolean_flag_value",
+    "test_options.py::test_show_default_string",
+    "test_options.py::test_do_not_show_no_default",
+    "test_options.py::test_do_not_show_default_empty_multiple",
+    "test_options.py::test_show_default_precedence"
+   ]
+  },
+  {
+   "ticket": "T04",
+   "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+   "subject": "Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)",
+   "text_source": "issue #2522",
+   "tests": [
+    "test_termui.py::test_secho_non_text",
+    "test_testing.py::test_stderr",
+    "test_testing.py::test_isolation_stderr_errors"
+   ]
+  },
+  {
+   "ticket": "T05",
+   "sha": "1b524bb30d0bd39528369c7029b9296e7663cf19",
+   "subject": "show env var in error hint (#2696)",
+   "text_source": "issue #2695",
+   "tests": [
+    "test_options.py::test_missing_envvar"
+   ]
+  },
+  {
+   "ticket": "T06",
+   "sha": "c326df95e9e3da0425360e030413f6a3ee25fdee",
+   "subject": "Fix closing of callbacks on CLI exit (#2680)",
+   "text_source": "PR #2680 + written description",
+   "tests": [
+    "test_context.py::test_multiple_eager_callbacks",
+    "test_context.py::test_no_state_leaks"
+   ]
+  },
+  {
+   "ticket": "T07",
+   "sha": "fcd85032cff78aa536a6d2b455fb83bfcc02b228",
+   "subject": "Add functionality to hide the progress bar #2609 (#2727)",
+   "text_source": "issue #2609",
+   "tests": [
+    "test_termui.py::test_progressbar_hidden_manual"
+   ]
+  },
+  {
+   "ticket": "T08",
+   "sha": "380008389b32ca2b7de7c73f670a9eee1562004e",
+   "subject": "Give a UserWarning when Parameter is overriden by name (#2397)",
+   "text_source": "issue #2396",
+   "tests": [
+    "test_arguments.py::test_duplicate_names_warning",
+    "test_options.py::test_duplicate_names_warning"
+   ]
+  },
+  {
+   "ticket": "T09",
+   "sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+   "subject": "Added functionality to set flag_value correctly when using envvar (#2788)",
+   "text_source": "issue #2746",
+   "tests": [
+    "test_arguments.py::test_envvar_flag_value"
+   ]
+  },
+  {
+   "ticket": "T10",
+   "sha": "4271fe283dc9365563aebb369ada8d20eee015a8",
+   "subject": "feat: new method for choice fail (#2622)",
+   "text_source": "issue #2621",
+   "tests": [
+    "test_types.py::test_choice_get_invalid_choice_message"
+   ]
+  },
+  {
+   "ticket": "T11",
+   "sha": "d8763b93021c416549b5f8b4b5497234619410db",
+   "subject": "Help shown via no_args_is_help results in exit code 2, was 0 (#1489)",
+   "text_source": "issue #1394",
+   "tests": [
+    "test_commands.py::test_command_no_args_is_help"
+   ]
+  },
+  {
+   "ticket": "T12",
+   "sha": "0ef55fda47bb3d0dece21197d81d8d72a4250e73",
+   "subject": "Close contexts created during shell completion #2644. (#2800)",
+   "text_source": "issue #2644",
+   "tests": [
+    "test_shell_completion.py::test_files_closed"
+   ]
+  }
+ ],
+ "regression_tests": 298
+}

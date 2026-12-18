@@ -1,0 +1,104 @@
+[
+ {
+  "split": "val",
+  "task": "config-drift-s101",
+  "messages": 175,
+  "dir": "tasks/final-val/config-drift-s101"
+ },
+ {
+  "split": "val",
+  "task": "incident-logs-s201",
+  "messages": 61,
+  "dir": "tasks/final-val/incident-logs-s201"
+ },
+ {
+  "split": "val",
+  "task": "mity__md4c.472c417",
+  "messages": 34,
+  "dir": "tasks/final-val/mity__md4c.472c417"
+ },
+ {
+  "split": "val",
+  "task": "repo-session-boltons",
+  "messages": 30,
+  "dir": "tasks/final-val/repo-session-boltons"
+ },
+ {
+  "split": "val",
+  "task": "requirements-memory-v2-s401",
+  "messages": 256,
+  "dir": "tasks/final-val/requirements-memory-v2-s401"
+ },
+ {
+  "split": "val",
+  "task": "signal-lab-v4-val",
+  "messages": 30,
+  "dir": "tasks/final-val/signal-lab-v4-val"
+ },
+ {
+  "split": "val",
+  "task": "thesephist__oak.cba620a",
+  "messages": 34,
+  "dir": "tasks/final-val/thesephist__oak.cba620a"
+ },
+ {
+  "split": "train",
+  "task": "config-drift-s111",
+  "messages": 176,
+  "dir": "tasks/final-train/config-drift-s111"
+ },
+ {
+  "split": "train",
+  "task": "config-drift-s112",
+  "messages": 170,
+  "dir": "tasks/final-train/config-drift-s112"
+ },
+ {
+  "split": "train",
+  "task": "dalance__svlint.98e84ce",
+  "messages": 34,
+  "dir": "tasks/final-train/dalance__svlint.98e84ce"
+ },
+ {
+  "split": "train",
+  "task": "incident-logs-s211",
+  "messages": 61,
+  "dir": "tasks/final-train/incident-logs-s211"
+ },
+ {
+  "split": "train",
+  "task": "incident-logs-s212",
+  "messages": 61,
+  "dir": "tasks/final-train/incident-logs-s212"
+ },
+ {
+  "split": "train",
+  "task": "repo-session-more-itertools",
+  "messages": 30,
+  "dir": "tasks/final-train/repo-session-more-itertools"
+ },
+ {
+  "split": "train",
+  "task": "requirements-memory-v2-s411",
+  "messages": 255,
+  "dir": "tasks/final-train/requirements-memory-v2-s411"
+ },
+ {
+  "split": "train",
+  "task": "requirements-memory-v2-s412",
+  "messages": 254,
+  "dir": "tasks/final-train/requirements-memory-v2-s412"
+ },
+ {
+  "split": "train",
+  "task": "rhysd__actionlint.914e7df",
+  "messages": 34,
+  "dir": "tasks/final-train/rhysd__actionlint.914e7df"
+ },
+ {
+  "split": "train",
+  "task": "signal-lab-v4-train",
+  "messages": 30,
+  "dir": "tasks/final-train/signal-lab-v4-train"
+ }
+]

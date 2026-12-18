@@ -1,0 +1,462 @@
+{
+ "repo": "python-poetry/tomlkit",
+ "base": "fdfbc8a18c5fd5cfdcaaf11bfd59c4151da1f2ca",
+ "final": "446d6fab132ef38a2ec052a5b2124e04b427dea6",
+ "tickets": [
+  {
+   "ticket": "T01",
+   "sha": "f9b4b227f88ade30c1a95721f40eb19e237fa224",
+   "subject": "Move a value replacing a table out of the table region (#506)",
+   "text_source": "issue #504",
+   "tests": [
+    "test_toml_document.py::test_replace_middle_table_with_value"
+   ]
+  },
+  {
+   "ticket": "T02",
+   "sha": "afa41a570bfa26d585f851f2a081e3da80e629c9",
+   "subject": "Render self-dumping wrappers via as_string in dumps() (#508)",
+   "text_source": "issue #482",
+   "tests": [
+    "test_api.py::test_dumps_wrapper_delegating_as_string_preserves_layout"
+   ]
+  },
+  {
+   "ticket": "T03",
+   "sha": "ea9263f9e1dfd5715fabc2951699f0ee144eced9",
+   "subject": "Limit parser nesting depth instead of crashing with RecursionError (#510)",
+   "text_source": "issue #459",
+   "tests": [
+    "test_api.py::test_parse_rejects_deeply_nested_documents",
+    "test_api.py::test_parse_accepts_nesting_at_the_depth_limit"
+   ]
+  },
+  {
+   "ticket": "T04",
+   "sha": "5b2b1ffbc1a62df387d7114b733a606933bea17a",
+   "subject": "Prefix every line of a multiline comment with # (#511)",
+   "text_source": "issue #449",
+   "tests": [
+    "test_api.py::test_comment_multiline_is_valid_toml"
+   ]
+  },
+  {
+   "ticket": "T05",
+   "sha": "82bb211e031dc50ebf4e25465ee6144b23acd9bf",
+   "subject": "Add a native OutOfOrderTableProxy.__contains__ (#515)",
+   "text_source": "PR #515",
+   "tests": []
+  },
+  {
+   "ticket": "T06",
+   "sha": "281ca004386b83bc12d88d79c15b99c714477dc6",
+   "subject": "Place inline-table separator after the value, not the comment (#514)",
+   "text_source": "issue #512",
+   "tests": [
+    "test_items.py::test_append_key_after_inline_table_trailing_comment"
+   ]
+  },
+  {
+   "ticket": "T07",
+   "sha": "7c978a512b9b99ac02a5abd689c10418448148b6",
+   "subject": "reject a table redefined after its parent table header (#516)",
+   "text_source": "PR #516 + written description",
+   "tests": [
+    "test_parser.py::test_parser_rejects_table_redefined_after_parent"
+   ]
+  },
+  {
+   "ticket": "T08",
+   "sha": "989c1a79787d63806de37934a6c2b041e1f550d8",
+   "subject": "Skip the value attempt when an array closes right after a value (#517)",
+   "text_source": "PR #517",
+   "tests": []
+  },
+  {
+   "ticket": "T09",
+   "sha": "ae1b6790d99b21bc0a339a5825e7d5e40e7e6f6a",
+   "subject": "Validate out-of-order tables incrementally while parsing (#509)",
+   "text_source": "issue #479",
+   "tests": [
+    "test_api.py::test_parse_many_dotted_keys_with_shared_prefix",
+    "test_api.py::test_parse_rejects_collisions_across_out_of_order_fragments"
+   ]
+  },
+  {
+   "ticket": "T10",
+   "sha": "483f240ea7d45bd9c82fbd16d8e63270a69770c3",
+   "subject": "Return a single key from key() for a single-element list (#520)",
+   "text_source": "issue #430",
+   "tests": [
+    "test_api.py::test_key_with_single_element_list_is_a_single_key"
+   ]
+  },
+  {
+   "ticket": "T11",
+   "sha": "9ac3f98214dbfbca0157b6c370c7986f497c34e4",
+   "subject": "Speed up unwrap() by resolving keys from the key map, not items() (#521)",
+   "text_source": "PR #521 + written description",
+   "tests": [
+    "test_toml_document.py::test_unwrap_preserves_raise_on_invalid_out_of_order_fragment"
+   ],
+   "ungraded": "its commit is a speed-up with no behaviour change; its test's final version checks a later ticket (T20)"
+  },
+  {
+   "ticket": "T12",
+   "sha": "25ae63abce3181fd376aed7acdc52418d126df04",
+   "subject": "Merge AoT fragments when building an out-of-order table proxy (#507)",
+   "text_source": "issue #505",
+   "tests": [
+    "test_toml_document.py::test_out_of_order_table_merges_aot_fragments",
+    "test_toml_document.py::test_out_of_order_table_merges_three_aot_fragments"
+   ]
+  },
+  {
+   "ticket": "T13",
+   "sha": "c468c978b1c77528986c4e5eb9b27c92858ddeec",
+   "subject": "Bulk-scan multiline string bodies (#518)",
+   "text_source": "PR #518",
+   "tests": []
+  },
+  {
+   "ticket": "T14",
+   "sha": "9c126774d3f3481a4da3a433ad44cbe1f8bf1390",
+   "subject": "reject array-of-tables header missing its second closing bracket (#519)",
+   "text_source": "PR #519 + written description",
+   "tests": [
+    "test_parser.py::test_parser_rejects_aot_header_missing_second_bracket"
+   ]
+  },
+  {
+   "ticket": "T15",
+   "sha": "de68fd06eef61aab0d50d69fb589a43f00a046bf",
+   "subject": "Fix ParseError when a sub-table extends an array of tables out of order (#498)",
+   "text_source": "issue #261",
+   "tests": [
+    "test_toml_document.py::test_subtable_of_aot_element_after_other_table"
+   ]
+  },
+  {
+   "ticket": "T16",
+   "sha": "86f45625bf67b5ae875fec8ced6d9032aef886e1",
+   "subject": "Render inline tables in O(n) instead of O(n^2) (#525)",
+   "text_source": "PR #525",
+   "tests": []
+  },
+  {
+   "ticket": "T17",
+   "sha": "ee4eedbacc8eb72872af050996c7396ecce190b9",
+   "subject": "Fix duplicated prefix and captured sibling when replacing a dotted key with a table (#526)",
+   "text_source": "issue #513",
+   "tests": [
+    "test_toml_document.py::test_replace_dotted_key_with_table",
+    "test_toml_document.py::test_replace_dotted_key_with_empty_table_keeps_following_sibling",
+    "test_toml_document.py::test_replace_dotted_key_with_table_keeps_following_sibling",
+    "test_toml_document.py::test_replace_value_with_table_keeps_following_dotted_sibling"
+   ]
+  },
+  {
+   "ticket": "T18",
+   "sha": "11e22aefccd8069a90ae75d20613b9b1068754a1",
+   "subject": "fix: reject tables inside inline tables (#532)",
+   "text_source": "issue #531",
+   "tests": [
+    "test_items.py::test_append_table_to_inline_table_raises"
+   ]
+  },
+  {
+   "ticket": "T19",
+   "sha": "d548e18b71b28d0e9628127bf0b9dfc5a254dca0",
+   "subject": "raise on malformed array element instead of dropping it (#527)",
+   "text_source": "PR #527 + written description",
+   "tests": [
+    "test_parser.py::test_array_with_malformed_element_raises"
+   ]
+  },
+  {
+   "ticket": "T20",
+   "sha": "d3c76f0bbe90af4b12a3b83bd8e59bc9061dfe85",
+   "subject": "fix: reject out-of-order concrete+super table redefinitions at parse time (#530)",
+   "text_source": "issue #523",
+   "tests": [
+    "test_toml_document.py::test_unwrap_preserves_raise_on_invalid_out_of_order_fragment",
+    "test_toml_document.py::test_reject_out_of_order_dotted_key_redefinition_at_parse"
+   ]
+  },
+  {
+   "ticket": "T21",
+   "sha": "43668ddebc3f082bf385d328aceed18d26976897",
+   "subject": "fix: keep newline after dotted inline table (#533)",
+   "text_source": "issue #440",
+   "tests": [
+    "test_toml_document.py::test_add_key_after_dotted_inline_table_without_ending_newline"
+   ]
+  },
+  {
+   "ticket": "T22",
+   "sha": "b2821370ca8a7ead712287d7ec856b36165aaef7",
+   "subject": "Preserve whitespace when replacing super tables (#534)",
+   "text_source": "issue #352",
+   "tests": [
+    "test_toml_document.py::test_replace_super_table_preserves_whitespace"
+   ]
+  },
+  {
+   "ticket": "T23",
+   "sha": "49069361a41d2050086b7ec0f69a38a548802867",
+   "subject": "Preserve table display names on self assignment (#537)",
+   "text_source": "issue #291",
+   "tests": [
+    "test_toml_document.py::test_replace_table_with_itself_preserves_display_name"
+   ]
+  },
+  {
+   "ticket": "T24",
+   "sha": "cc05afa962244b3d1c781a7fc54f66b7f29ef8b7",
+   "subject": "Represent out-of-order table proxies with merged values (#536)",
+   "text_source": "issue #439",
+   "tests": [
+    "test_toml_document.py::test_repr_out_of_order_table_proxy"
+   ]
+  },
+  {
+   "ticket": "T25",
+   "sha": "b48c094775fba4cb3c16dea4c302ae5e371ac4e9",
+   "subject": "reject overlong decimal integer instead of coercing to inf (#538)",
+   "text_source": "PR #538 + written description",
+   "tests": [
+    "test_parser.py::test_parser_rejects_overlong_decimal_integer"
+   ]
+  },
+  {
+   "ticket": "T26",
+   "sha": "e23a25438c6cc9b8cc28b6dcf76dc52f9c7a33e3",
+   "subject": "fix: avoid duplicate table header when adding a key to an out-of-order table (#545)",
+   "text_source": "PR #545 + written description",
+   "tests": [
+    "test_toml_document.py::test_set_value_on_out_of_order_table_with_empty_concrete_part"
+   ]
+  },
+  {
+   "ticket": "T27",
+   "sha": "67d3e86502706df2a9ed67114ab67e25bcdcbbb7",
+   "subject": "Fix array of tables replacing a dotted key swallowing the next sibling (#542) (#549)",
+   "text_source": "issue #542",
+   "tests": [
+    "test_toml_document.py::test_replace_dotted_key_with_aot_keeps_following_sibling"
+   ]
+  },
+  {
+   "ticket": "T28",
+   "sha": "8cd44f58b499da3c80a29bc877a512665a15e0bb",
+   "subject": "fix: preserve leading newline of multiline string built with string() (#551)",
+   "text_source": "PR #551 + written description",
+   "tests": [
+    "test_api.py::test_create_multiline_string_with_leading_newline_round_trips"
+   ]
+  },
+  {
+   "ticket": "T29",
+   "sha": "21a4942ed31e773061c9fc047d55b1bb3c637ee3",
+   "subject": "reject a comment containing line breaks in Item.comment and add_line (#544)",
+   "text_source": "PR #544 + written description",
+   "tests": [
+    "test_items.py::test_array_add_line_multiline_comment_is_rejected",
+    "test_items.py::test_comment_method_multiline_comment_is_rejected"
+   ]
+  },
+  {
+   "ticket": "T30",
+   "sha": "495a42ecc9119eaaeb895def0fd025a71cd1cf60",
+   "subject": "Fix top-level scalar captured by a table rendered from a dotted key (#550)",
+   "text_source": "issue #543",
+   "tests": [
+    "test_toml_document.py::test_scalar_is_not_captured_by_table_rendered_from_dotted_key"
+   ]
+  },
+  {
+   "ticket": "T31",
+   "sha": "94e62fbef9d16093dec86728888474197f4a5cc7",
+   "subject": "Float is not a sequence  (#563)",
+   "text_source": "issue #562",
+   "tests": [
+    "test_items.py::test_float_is_not_a_sequence"
+   ]
+  },
+  {
+   "ticket": "T32",
+   "sha": "d8ed1e3cdb024dfc2c6f12b45a0dfd4d4d91f727",
+   "subject": "chore: release 0.15..1 (#564)",
+   "text_source": "PR #564",
+   "tests": []
+  },
+  {
+   "ticket": "T33",
+   "sha": "7ab7469addd60e03ca3bfbb1287642e8d771e1c0",
+   "subject": "Accept uppercase E exponent after a leading-zero mantissa (#586)",
+   "text_source": "PR #586 + written description",
+   "tests": [
+    "test_parser.py::test_parser_accepts_uppercase_exponent_after_leading_zero"
+   ]
+  },
+  {
+   "ticket": "T34",
+   "sha": "4b38becd75405e0f38ef3e47e9839eb407591c8a",
+   "subject": "fix: reject array slice assignment before mutation (#600)",
+   "text_source": "PR #600 + written description",
+   "tests": [
+    "test_items.py::test_array_slice_assignment_does_not_mutate"
+   ]
+  },
+  {
+   "ticket": "T35",
+   "sha": "8c959b51c7da2734662af759a7c9f95e9a78060a",
+   "subject": "chore: Define project metadata via [project] table (PEP 621) (#607)",
+   "text_source": "PR #607",
+   "tests": []
+  },
+  {
+   "ticket": "T36",
+   "sha": "49d6efa980fedb321f16371a4b05abd2a449f775",
+   "subject": "fix: add the stdlib `fold` argument to Time and DateTime (#619) (#620)",
+   "text_source": "issue #619",
+   "tests": [
+    "test_items.py::test_times_behave_like_times_fold",
+    "test_items.py::test_datetimes_behave_like_datetimes_fold"
+   ]
+  },
+  {
+   "ticket": "T37",
+   "sha": "ac3b04efe9b2e49186a0cdcb69f1fa254d2f0f10",
+   "subject": "Keep unwrap() key order after a value is replaced (#591)",
+   "text_source": "PR #591 + written description",
+   "tests": [
+    "test_toml_document.py::test_unwrap_keeps_key_order_after_replacing_a_value"
+   ]
+  },
+  {
+   "ticket": "T38",
+   "sha": "61941deb3c7155e88d5f038148b33a599c04a530",
+   "subject": "Escape content appended to a String via __add__ (#612)",
+   "text_source": "PR #612 + written description",
+   "tests": [
+    "test_items.py::test_string_add_escapes_appended_content"
+   ]
+  },
+  {
+   "ticket": "T39",
+   "sha": "ce8f8ee982411c4afef5cfb90df7313cc5f7d779",
+   "subject": "Render tz-aware times as local times without an offset (#613)",
+   "text_source": "PR #613 + written description",
+   "tests": [
+    "test_items.py::test_time_with_tzinfo_renders_as_local_time"
+   ]
+  },
+  {
+   "ticket": "T40",
+   "sha": "40dd59cfdc5b724a8d1256f39f89534265ec1f99",
+   "subject": "Preserve fold in datetime subtraction (#623)",
+   "text_source": "PR #623 + written description",
+   "tests": [
+    "test_items.py::test_datetime_subtraction_preserves_input_fold"
+   ]
+  },
+  {
+   "ticket": "T41",
+   "sha": "f466807e253b7479a3dbd9621f8b0782384ade9e",
+   "subject": "fix: preserve underscores when creating integers from strings (#610)",
+   "text_source": "issue #336",
+   "tests": [
+    "test_api.py::test_integer_preserves_grouping_underscores",
+    "test_api.py::test_integer_emission_matches_parse",
+    "test_api.py::test_integer_rejects_invalid_strings"
+   ]
+  },
+  {
+   "ticket": "T42",
+   "sha": "1e7053158092a588d1fa744d7d5620a45895bb13",
+   "subject": "Use \", \" separator when appending to a spaced inline table (#595)",
+   "text_source": "PR #595 + written description",
+   "tests": [
+    "test_items.py::test_appending_to_compact_inline_table_uses_spaced_separator"
+   ]
+  },
+  {
+   "ticket": "T43",
+   "sha": "90365ea1d67cee7aa3bc62e03ba817a6ddb6f67d",
+   "subject": "Reject trailing characters in key_value() (#594)",
+   "text_source": "PR #594 + written description",
+   "tests": [
+    "test_api.py::test_key_value_raises_on_trailing_chars",
+    "test_api.py::test_key_value_raises_on_a_second_pair",
+    "test_api.py::test_key_value_raises_on_invalid_example"
+   ]
+  },
+  {
+   "ticket": "T44",
+   "sha": "01b0f45cd43ca6d250e733b2db3a2ac84426c055",
+   "subject": "fix: write ESC as \\u001b instead of TOML 1.1-only \\e (#641)",
+   "text_source": "PR #641 + written description",
+   "tests": [
+    "test_write.py::test_write_escape_char_as_unicode_escape",
+    "test_write.py::test_write_escape_char_readable_by_tomllib"
+   ]
+  },
+  {
+   "ticket": "T45",
+   "sha": "76d4714da0402bb76c73b9dc2f04a0eb48852aee",
+   "subject": "Do not add a plus sign to a negative zero float result (#629)",
+   "text_source": "PR #629 + written description",
+   "tests": [
+    "test_items.py::test_no_extra_plus_sign_on_negative_zero"
+   ]
+  },
+  {
+   "ticket": "T46",
+   "sha": "88aa4b1c1128587b8c8ee92d0db11db7bfbdc0ed",
+   "subject": "Keep single-line array bracket off a trailing comment line (#581)",
+   "text_source": "issue #580",
+   "tests": [
+    "test_items.py::test_array_add_line_single_line_comment_round_trips"
+   ]
+  },
+  {
+   "ticket": "T47",
+   "sha": "8c30fc17d91aee7469c0287e509300e78aa15227",
+   "subject": "Fix Array.__delitem__ corrupting rendered output on slice deletion (#599)",
+   "text_source": "PR #599 + written description",
+   "tests": [
+    "test_items.py::test_array_slice_deletion_keeps_render_in_sync"
+   ]
+  },
+  {
+   "ticket": "T48",
+   "sha": "c07c0c15c49a893bb8a4c9f63401822d31e08942",
+   "subject": "fix: report the right line and column for CRLF and mixed line endings (#642)",
+   "text_source": "PR #642 + written description",
+   "tests": [
+    "test_parser.py::test_parser_reports_the_same_position_regardless_of_line_ending",
+    "test_parser.py::test_parser_reports_the_right_position_for_mixed_line_endings"
+   ]
+  },
+  {
+   "ticket": "T49",
+   "sha": "89cdcc7845da111e5d6b7eb0c1823684a274711a",
+   "subject": "Keep fold when unwrapping a datetime or time. (#626)",
+   "text_source": "PR #626 + written description",
+   "tests": [
+    "test_items.py::test_unwrap_keeps_fold"
+   ]
+  },
+  {
+   "ticket": "T50",
+   "sha": "446d6fab132ef38a2ec052a5b2124e04b427dea6",
+   "subject": "Reject non-lowercase special float literals (#628)",
+   "text_source": "PR #628 + written description",
+   "tests": [
+    "test_parser.py::test_parser_rejects_non_lowercase_special_floats"
+   ]
+  }
+ ],
+ "regression_tests": 167
+}

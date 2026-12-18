@@ -1,0 +1,82 @@
+{
+ "repo": "Python-Markdown/markdown",
+ "base": "3d70cfccdc0b54c0783edd5e7d168c5d8bfc0b1e",
+ "final": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+ "tickets": [
+  {
+   "ticket": "T01",
+   "sha": "59f6dbc53bf4688c66ca832abb66c6a424f0626f",
+   "subject": "Fix uneven backtick handling",
+   "text_source": "commit + written description + written description",
+   "tests": [
+    "test_syntax/inline/test_code.py::TestCode::test_bigger_end"
+   ]
+  },
+  {
+   "ticket": "T02",
+   "sha": "5e335ef7e7be8ff6692363c56d1352e71b8ef279",
+   "subject": "Fix TOC labels for quoted HTML angle brackets",
+   "text_source": "commit + written description",
+   "tests": [
+    "test_syntax/extensions/test_toc.py::TestTOC::testCustomLabelAttributeWithAngleBracket"
+   ]
+  },
+  {
+   "ticket": "T03",
+   "sha": "e76f0b739b5c081f5b6da56a0a5b647c07e4252c",
+   "subject": "Fix quadratic-time id generation in toc extension",
+   "text_source": "commit + written description",
+   "tests": [
+    "test_syntax/extensions/test_toc.py::TestTOC::testTOCUniqueFuncCounters"
+   ]
+  },
+  {
+   "ticket": "T04",
+   "sha": "b97b56cb3d65b46eb976ef69c8718fc8de431b69",
+   "subject": "attr_list: preserve valueless attributes as provided",
+   "text_source": "commit + written description",
+   "tests": [
+    "test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_valueless_non_boolean_preserved_xhtml",
+    "test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_valueless_non_boolean_consistent_across_formats",
+    "test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_explicit_value_equal_to_name_preserved",
+    "test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_html_only_boolean_attribute",
+    "test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_generic_valueless_attribute",
+    "test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_valueless_attribute_on_block_element",
+    "test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_get_attrs_and_remainder_marks_valueless_as_none",
+    "test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_serializer_renders_none_value_as_bare_name",
+    "test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_serializer_preserves_explicit_value_equal_to_name",
+    "test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_valueless_attribute_among_valued_attributes",
+    "test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_bad_syntax_header_with_valueless_attribute",
+    "test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_key_without_value"
+   ]
+  },
+  {
+   "ticket": "T05",
+   "sha": "8bfb9aaa49399b3c5104bc85402097f6cd11b67d",
+   "subject": "Ignore empty abbreviation definitions in element tails",
+   "text_source": "commit + written description",
+   "tests": [
+    "test_syntax/extensions/test_abbr.py::TestAbbr::test_abbr_glossary_empty_definition"
+   ]
+  },
+  {
+   "ticket": "T06",
+   "sha": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+   "subject": "Fix quadratic-time parsing of consecutive reference definitions",
+   "text_source": "commit + written description",
+   "tests": [
+    "test_syntax/blocks/test_reference_links.py::TestReferenceLinks::test_reference_definitions_before_setext_underline",
+    "test_syntax/blocks/test_reference_links.py::TestReferenceLinks::test_indented_reference_definitions_short_tab_length",
+    "test_syntax/extensions/test_footnotes.py::TestFootnotes::test_consecutive_footnotes_before_setext_underline"
+   ]
+  }
+ ],
+ "regression_tests": 400,
+ "dropped": [
+  {
+   "ticket": "T07",
+   "why": "its hidden test expects output that loses text (a bug fixed in a later commit)"
+  }
+ ],
+ "note": "graded with Python-Markdown's extension entry points registered (environment/app/markdown_ep-1.0.dist-info): tests that load an extension by name now count (11-26)"
+}

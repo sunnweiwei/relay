@@ -1,0 +1,212 @@
+{
+  "queries": [
+    {
+      "qid": 0,
+      "key": "Q000",
+      "value": "pricing.dev.flag_async_writes=on;"
+    },
+    {
+      "qid": 1,
+      "key": "Q001",
+      "value": "search.dev.flag_new_router=off;"
+    },
+    {
+      "qid": 2,
+      "key": "Q002",
+      "value": "reports.staging.queue=nats-core;"
+    },
+    {
+      "qid": 3,
+      "key": "Q003",
+      "value": "reports.dev.cache_ttl_s=30;"
+    },
+    {
+      "qid": 4,
+      "key": "Q004",
+      "value": "payments.dev.flag_new_router=off;"
+    },
+    {
+      "qid": 5,
+      "key": "Q005",
+      "value": "fraud.dev.retry_budget=2;"
+    },
+    {
+      "qid": 6,
+      "key": "Q006",
+      "value": "notifications.dev.timeout_ms=500;"
+    },
+    {
+      "qid": 7,
+      "key": "Q007",
+      "value": "catalog.staging.max_body_kb=128;"
+    },
+    {
+      "qid": 8,
+      "key": "Q008",
+      "value": "media.staging.image_tag=v2.23.5;"
+    },
+    {
+      "qid": 9,
+      "key": "Q009",
+      "value": "auth.prod.replicas=4;"
+    },
+    {
+      "qid": 10,
+      "key": "Q010",
+      "value": "reports.prod.retry_budget=6;"
+    },
+    {
+      "qid": 11,
+      "key": "Q011",
+      "value": "payments.prod.timeout_ms=2500;"
+    },
+    {
+      "qid": 12,
+      "key": "Q012",
+      "value": "ledger.staging.max_body_kb=128;"
+    },
+    {
+      "qid": 13,
+      "key": "Q013",
+      "value": "reports.dev.pool_size=20;"
+    },
+    {
+      "qid": 14,
+      "key": "Q014",
+      "value": "notifications.staging.queue=sqs-priority;"
+    },
+    {
+      "qid": 15,
+      "key": "Q015",
+      "value": "media.staging.flag_async_writes=on;"
+    },
+    {
+      "qid": 16,
+      "key": "Q016",
+      "value": "payments.prod.pool_size=10;"
+    },
+    {
+      "qid": 17,
+      "key": "Q017",
+      "value": "auth.staging.replicas=4;"
+    },
+    {
+      "qid": 18,
+      "key": "Q018",
+      "value": "gateway.staging.region=eu-central-1;"
+    },
+    {
+      "qid": 19,
+      "key": "Q019",
+      "value": "billing.staging.region=us-east-1;"
+    },
+    {
+      "qid": 20,
+      "key": "Q020",
+      "value": "media.prod.queue=sqs-default;"
+    },
+    {
+      "qid": 21,
+      "key": "Q021",
+      "value": "checkout.staging.cache_ttl_s=120;"
+    },
+    {
+      "qid": 22,
+      "key": "Q022",
+      "value": "pricing.dev.cache_ttl_s=60;"
+    },
+    {
+      "qid": 23,
+      "key": "Q023",
+      "value": "fraud.prod.retry_budget=0;"
+    },
+    {
+      "qid": 24,
+      "key": "Q024",
+      "value": "shipping.dev.pool_size=64;"
+    },
+    {
+      "qid": 25,
+      "key": "Q025",
+      "value": "reports.prod.queue=kafka-bulk;"
+    },
+    {
+      "qid": 26,
+      "key": "Q026",
+      "value": "shipping.prod.pool_size=64;"
+    },
+    {
+      "qid": 27,
+      "key": "Q027",
+      "value": "inventory.prod.timeout_ms=800;"
+    },
+    {
+      "qid": 28,
+      "key": "Q028",
+      "value": "reports.dev.rate_limit_rps=100;"
+    },
+    {
+      "qid": 29,
+      "key": "Q029",
+      "value": "billing.dev.replicas=4;"
+    },
+    {
+      "qid": 30,
+      "key": "Q030",
+      "value": "ledger.dev.flag_async_writes=on;"
+    },
+    {
+      "qid": 31,
+      "key": "Q031",
+      "value": "payments.staging.retry_budget=3;"
+    },
+    {
+      "qid": 32,
+      "key": "Q032",
+      "value": "ledger.prod.flag_async_writes=off;"
+    },
+    {
+      "qid": 33,
+      "key": "Q033",
+      "value": "notifications.prod.rate_limit_rps=800;"
+    },
+    {
+      "qid": 34,
+      "key": "Q034",
+      "value": "payments.staging.retry_budget=3;"
+    },
+    {
+      "qid": 35,
+      "key": "Q035",
+      "value": "checkout.prod.max_body_kb=64;"
+    },
+    {
+      "qid": 36,
+      "key": "Q036",
+      "value": "search.dev.queue=sqs-default;"
+    },
+    {
+      "qid": 37,
+      "key": "Q037",
+      "value": "reports.dev.timeout_ms=750;"
+    },
+    {
+      "qid": 38,
+      "key": "Q038",
+      "value": "reports.staging.flag_new_router=on;"
+    },
+    {
+      "qid": 39,
+      "key": "Q039",
+      "value": "gateway.staging.flag_async_writes=off;"
+    }
+  ],
+  "meta": {
+    "task_family": "kv_store",
+    "generator": "ar-val/config-drift",
+    "seed": 101,
+    "n_ops": 37,
+    "queries": 40,
+    "streamed_tokens": 201724
+  }
+}

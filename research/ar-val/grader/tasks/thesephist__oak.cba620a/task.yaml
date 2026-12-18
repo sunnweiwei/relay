@@ -1,0 +1,6 @@
+repository: "thesephist/oak"
+commit: "cba620a31db782a9c39aeba25f744c9de468d0a6"
+language: "go"
+difficulty: "medium"
+eval_clean_hashes:
+- "74490a21656fbca291ea7a2251cb8a8cb3baf4ec677eb2483e0607fe69e0c7a5"

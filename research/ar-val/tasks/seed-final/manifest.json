@@ -1,0 +1,322 @@
+{
+ "analyst-s1": {
+  "kind": "analyst-session",
+  "remote": false,
+  "speed": "medium",
+  "context": "user messages + tool output",
+  "core": true,
+  "notes": ""
+ },
+ "analyst-s2": {
+  "kind": "analyst-session",
+  "remote": false,
+  "speed": "medium",
+  "context": "user messages + tool output",
+  "core": true,
+  "notes": ""
+ },
+ "config-drift-s101": {
+  "kind": "state-tracking",
+  "remote": true,
+  "speed": "fast",
+  "context": "user messages",
+  "core": false,
+  "notes": "diagnostic probe (synthetic state tracking)"
+ },
+ "experiment-tracker-s931": {
+  "kind": "state-tracking",
+  "remote": true,
+  "speed": "fast",
+  "context": "user messages",
+  "core": false,
+  "notes": "diagnostic probe (synthetic state tracking)"
+ },
+ "experiment-tracker-s932": {
+  "kind": "state-tracking",
+  "remote": true,
+  "speed": "fast",
+  "context": "user messages",
+  "core": false,
+  "notes": "diagnostic probe (synthetic state tracking)"
+ },
+ "experiment-tracker-s933": {
+  "kind": "state-tracking",
+  "remote": true,
+  "speed": "fast",
+  "context": "user messages",
+  "core": false,
+  "notes": "diagnostic probe (synthetic state tracking)"
+ },
+ "gui-s1": {
+  "kind": "gui-session",
+  "remote": false,
+  "speed": "slow",
+  "context": "screenshots",
+  "core": false,
+  "notes": "near the ceiling for every start strategy (0.95-1.0)"
+ },
+ "gui-s2": {
+  "kind": "gui-session",
+  "remote": false,
+  "speed": "slow",
+  "context": "screenshots",
+  "core": false,
+  "notes": "near the ceiling for every start strategy (0.95-1.0)"
+ },
+ "incident-logs-s201": {
+  "kind": "state-tracking",
+  "remote": true,
+  "speed": "fast",
+  "context": "user messages",
+  "core": false,
+  "notes": "near the ceiling for clm; diagnostic probe (synthetic state tracking)"
+ },
+ "maint-sqlglot-a": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "speed": "medium",
+  "context": "own tool output (code reads, test runs)",
+  "core": true,
+  "notes": ""
+ },
+ "maint-sqlglot-b": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "speed": "slow",
+  "context": "own tool output (code reads, test runs)",
+  "core": true,
+  "notes": ""
+ },
+ "maint-tomlkit-a": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "speed": "medium",
+  "context": "own tool output (code reads, test runs)",
+  "core": true,
+  "notes": ""
+ },
+ "maint-tomlkit-b": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "speed": "medium",
+  "context": "own tool output (code reads, test runs)",
+  "core": true,
+  "notes": ""
+ },
+ "mity__md4c.472c417": {
+  "kind": "program-rebuild",
+  "remote": true,
+  "speed": "slow",
+  "context": "tool output",
+  "core": true,
+  "notes": ""
+ },
+ "repo-session-boltons": {
+  "kind": "repo-session",
+  "remote": true,
+  "speed": "slow",
+  "context": "tool output + tickets",
+  "core": true,
+  "notes": ""
+ },
+ "repo-session-networkx": {
+  "kind": "repo-session",
+  "remote": true,
+  "speed": "slow",
+  "context": "tool output + tickets",
+  "core": false,
+  "notes": "easy for native (0.90)"
+ },
+ "requirements-memory-v2-s401": {
+  "kind": "state-tracking",
+  "remote": true,
+  "speed": "fast",
+  "context": "user messages",
+  "core": false,
+  "notes": "near the ceiling for clm; diagnostic probe (synthetic state tracking)"
+ },
+ "rustq__3body-lang.fa2a7d5": {
+  "kind": "program-rebuild",
+  "remote": true,
+  "speed": "slow",
+  "context": "tool output",
+  "core": false,
+  "notes": ""
+ },
+ "schema-migrations-s911": {
+  "kind": "state-tracking",
+  "remote": true,
+  "speed": "fast",
+  "context": "user messages",
+  "core": false,
+  "notes": "diagnostic probe (synthetic state tracking)"
+ },
+ "schema-migrations-s912": {
+  "kind": "state-tracking",
+  "remote": true,
+  "speed": "fast",
+  "context": "user messages",
+  "core": false,
+  "notes": "diagnostic probe (synthetic state tracking)"
+ },
+ "schema-migrations-s913": {
+  "kind": "state-tracking",
+  "remote": true,
+  "speed": "fast",
+  "context": "user messages",
+  "core": false,
+  "notes": "diagnostic probe (synthetic state tracking)"
+ },
+ "thesephist__oak.cba620a": {
+  "kind": "program-rebuild",
+  "remote": true,
+  "speed": "slow",
+  "context": "tool output",
+  "core": true,
+  "notes": ""
+ },
+ "ticket-tracker-s921": {
+  "kind": "state-tracking",
+  "remote": true,
+  "speed": "fast",
+  "context": "user messages",
+  "core": false,
+  "notes": "diagnostic probe (synthetic state tracking)"
+ },
+ "ticket-tracker-s922": {
+  "kind": "state-tracking",
+  "remote": true,
+  "speed": "fast",
+  "context": "user messages",
+  "core": false,
+  "notes": "diagnostic probe (synthetic state tracking)"
+ },
+ "ticket-tracker-s923": {
+  "kind": "state-tracking",
+  "remote": true,
+  "speed": "fast",
+  "context": "user messages",
+  "core": false,
+  "notes": "diagnostic probe (synthetic state tracking)"
+ },
+ "tkuchiki__alp.971c46c": {
+  "kind": "program-rebuild",
+  "remote": true,
+  "speed": "slow",
+  "context": "tool output",
+  "core": false,
+  "notes": ""
+ },
+ "vladimirmarkelov__ttdl.f0e6ecb": {
+  "kind": "program-rebuild",
+  "remote": true,
+  "speed": "slow",
+  "context": "tool output",
+  "core": false,
+  "notes": "very hard (native 0.00)"
+ },
+ "dalance__svlint.98e84ce": {
+  "kind": "program-rebuild",
+  "remote": true,
+  "speed": "slow",
+  "core": true,
+  "notes": "",
+  "context": "tool output"
+ },
+ "maint-cattrs": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "speed": "medium",
+  "core": true,
+  "notes": "",
+  "context": "own tool output (code reads, test runs)"
+ },
+ "maint-markdown-a": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "speed": "medium",
+  "core": true,
+  "notes": "",
+  "context": "own tool output (code reads, test runs)"
+ },
+ "maint-markdown-b": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "speed": "medium",
+  "core": true,
+  "notes": "",
+  "context": "own tool output (code reads, test runs)"
+ },
+ "maint-sqlglot-b-ci": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "speed": "slow",
+  "core": true,
+  "notes": "CI feedback after each ticket (the next message opens with its test results)",
+  "context": "own tool output (code reads, test runs)"
+ },
+ "maint-sqlglot-b-long": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "speed": "slow",
+  "core": true,
+  "notes": "single instruction: the whole backlog at once, one long stretch of work",
+  "context": "own tool output (code reads, test runs)"
+ },
+ "maint-tomlkit-b-ci": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "speed": "slow",
+  "core": true,
+  "notes": "CI feedback after each ticket (the next message opens with its test results)",
+  "context": "own tool output (code reads, test runs)"
+ },
+ "maint-tomlkit-b-long": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "speed": "slow",
+  "core": true,
+  "notes": "single instruction: the whole backlog at once, one long stretch of work",
+  "context": "own tool output (code reads, test runs)"
+ },
+ "rhysd__actionlint.914e7df": {
+  "kind": "program-rebuild",
+  "remote": true,
+  "speed": "slow",
+  "core": true,
+  "notes": "",
+  "context": "tool output"
+ },
+ "maint-pint-a": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "context": "own tool output (code reads, test runs)",
+  "core": true,
+  "speed": "medium",
+  "notes": "scientific library (physical units, numpy); 25 real issues 2026-07..09 (11 graded, the rest asked for and kept by the regression tests)"
+ },
+ "maint-pint-backlog": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "context": "own tool output (code reads, test runs)",
+  "core": true,
+  "speed": "slow",
+  "notes": "long backlog: 50 real issues in one session (38 graded; the rest asked for and kept by the regression tests), scientific library; 3 h"
+ },
+ "maint-tomlkit-backlog": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "context": "own tool output (code reads, test runs)",
+  "core": true,
+  "speed": "slow",
+  "notes": "long backlog: 50 real issues in one session (43 graded); 3 h"
+ },
+ "maint-click-a": {
+  "kind": "maintainer-session",
+  "remote": false,
+  "context": "own tool output (code reads, test runs)",
+  "core": true,
+  "speed": "medium",
+  "notes": "CLI library, 12 real issues"
+ }
+}

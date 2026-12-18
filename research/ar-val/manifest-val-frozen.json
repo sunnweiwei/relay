@@ -1,0 +1,50 @@
+[
+ {
+  "split": "val",
+  "pattern": "P4",
+  "task": "config-drift-s101",
+  "messages": 37,
+  "dir": "tasks/val-frozen/config-drift-s101",
+  "agent_timeout_s": 2700
+ },
+ {
+  "split": "val",
+  "pattern": "P4",
+  "task": "incident-logs-s201",
+  "messages": 39,
+  "dir": "tasks/val-frozen/incident-logs-s201",
+  "agent_timeout_s": 2700
+ },
+ {
+  "split": "val",
+  "pattern": "P1",
+  "task": "mity__md4c.472c417",
+  "messages": 23,
+  "dir": "tasks/val-frozen/mity__md4c.472c417",
+  "agent_timeout_s": 2700
+ },
+ {
+  "split": "val",
+  "pattern": "P2",
+  "task": "repo-session-boltons",
+  "messages": 30,
+  "dir": "tasks/val-frozen/repo-session-boltons",
+  "agent_timeout_s": 2700
+ },
+ {
+  "split": "val",
+  "pattern": "P4",
+  "task": "requirements-memory-v2-s401",
+  "messages": 45,
+  "dir": "tasks/val-frozen/requirements-memory-v2-s401",
+  "agent_timeout_s": 2700
+ },
+ {
+  "split": "val",
+  "pattern": "P1",
+  "task": "thesephist__oak.cba620a",
+  "messages": 23,
+  "dir": "tasks/val-frozen/thesephist__oak.cba620a",
+  "agent_timeout_s": 2700
+ }
+]

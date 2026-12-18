@@ -1,0 +1,8 @@
+{
+  "task_family": "kv_store",
+  "generator": "ar-val/experiment-tracker",
+  "seed": 931,
+  "n_ops": 44,
+  "queries": 44,
+  "streamed_tokens": 234587
+}

@@ -1,0 +1,49 @@
+{
+ "note": "v4's Codex + gpt-6-luna EdgeBench cells: SForge's best_score read from each cell's own log (audit4 records best_pass_rate instead), 2026-11-29",
+ "best": {
+  "clm": {
+   "ffmpeg_swscale_reimplementation": 0.968849,
+   "nethack_dungeon_agent": 26.05,
+   "ordinal_notation_well_foundedness": 5.0,
+   "anchorhead_text_adventure": 12.0,
+   "borden_source_inversion": 7.033,
+   "cta_risk_budget_optimization": 36.25,
+   "jagua_nesting_optimization": 11.604089,
+   "k12_math_recommendation": 33.791,
+   "warehouse_forklift_routing": 30747.0
+  },
+  "compaction": {
+   "ffmpeg_swscale_reimplementation": 1.416624,
+   "nethack_dungeon_agent": 36.25,
+   "ordinal_notation_well_foundedness": 5.0,
+   "anchorhead_text_adventure": 11.0,
+   "borden_source_inversion": 30.831,
+   "cta_risk_budget_optimization": 38.75,
+   "jagua_nesting_optimization": 5.528873,
+   "k12_math_recommendation": 34.774,
+   "warehouse_forklift_routing": 50168.5
+  },
+  "folding": {
+   "ffmpeg_swscale_reimplementation": 1.098108,
+   "nethack_dungeon_agent": 29.5,
+   "ordinal_notation_well_foundedness": 5.0,
+   "anchorhead_text_adventure": 14.0,
+   "borden_source_inversion": 45.891,
+   "cta_risk_budget_optimization": 28.75,
+   "jagua_nesting_optimization": 3.954203,
+   "k12_math_recommendation": 32.375,
+   "warehouse_forklift_routing": 60021.200000000004
+  },
+  "native": {
+   "ffmpeg_swscale_reimplementation": 0.987028,
+   "nethack_dungeon_agent": 34.65,
+   "ordinal_notation_well_foundedness": 5.0,
+   "anchorhead_text_adventure": 18.0,
+   "borden_source_inversion": 7.088,
+   "cta_risk_budget_optimization": 35.0,
+   "jagua_nesting_optimization": 11.240865,
+   "k12_math_recommendation": 23.523,
+   "warehouse_forklift_routing": 2923.3
+  }
+ }
+}

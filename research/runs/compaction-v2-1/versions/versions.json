@@ -1,0 +1,366 @@
+[
+ {
+  "n": 0,
+  "sha": "c31ee866be774a583ee5c3ad4a9c66d1af6f0cb6",
+  "time": "2026-11-26T20:38:55+00:00",
+  "subject": "start: compaction as shipped in Relay",
+  "file": "000-c31ee866be.py"
+ },
+ {
+  "n": 1,
+  "sha": "2d868c90d7e730bed0b95526da43f36267367375",
+  "time": "2026-11-26T20:43:52+00:00",
+  "subject": "Preserve source evidence and a working suffix at compaction",
+  "file": "001-2d868c90d7.py"
+ },
+ {
+  "n": 2,
+  "sha": "5a404f20a091d64d40e65042072c7debf67e9bc9",
+  "time": "2026-11-26T20:46:48+00:00",
+  "subject": "Keep rolling handoffs recognizable across Relay integrations",
+  "file": "002-5a404f20a0.py"
+ },
+ {
+  "n": 3,
+  "sha": "a7f73232d11a6075e2bcd13256de100a78f29058",
+  "time": "2026-11-26T20:49:08+00:00",
+  "subject": "Keep cross-turn requirements in the handoff prompt",
+  "file": "003-a7f73232d1.py"
+ },
+ {
+  "n": 4,
+  "sha": "9463d1301b3215636c286f45ce9a42497f8ca0ce",
+  "time": "2026-11-26T20:53:19+00:00",
+  "subject": "Record live evidence retention and analyst probe results",
+  "file": "004-9463d1301b.py"
+ },
+ {
+  "n": 5,
+  "sha": "68f620863c55241670be49415470d3cac5347ae5",
+  "time": "2026-11-26T20:58:50+00:00",
+  "subject": "Plan screenshot and program-rebuild mechanism probes",
+  "file": "005-68f620863c.py"
+ },
+ {
+  "n": 6,
+  "sha": "36cb877fdc85754b3e0a61642c56319b0b883fc8",
+  "time": "2026-11-26T21:02:31+00:00",
+  "subject": "Record coding pilot and repeated analyst evidence",
+  "file": "006-36cb877fdc.py"
+ },
+ {
+  "n": 7,
+  "sha": "bb4369b0cb05b6b2e0bfa8edf1f8922ff295ecab",
+  "time": "2026-11-26T21:02:58+00:00",
+  "subject": "Verify copied exclusion lists against the complete source",
+  "file": "007-bb4369b0cb.py"
+ },
+ {
+  "n": 8,
+  "sha": "ea924d16c337bdf0bb0db73950ec21e56909d1ca",
+  "time": "2026-11-26T21:12:45+00:00",
+  "subject": "Test a smaller verbatim user-history budget",
+  "file": "008-ea924d16c3.py"
+ },
+ {
+  "n": 9,
+  "sha": "1eae34727406451c23c998b2be2a7bd21ff2a867",
+  "time": "2026-11-26T21:22:37+00:00",
+  "subject": "Record smaller-budget probe and plan paired evaluation",
+  "file": "009-1eae347274.py"
+ },
+ {
+  "n": 10,
+  "sha": "ca273f634dddf83090d7535d7f2c08062ba81a7e",
+  "time": "2026-11-26T21:25:04+00:00",
+  "subject": "Document screenshot outcome and smaller-budget panel jobs",
+  "file": "010-ca273f634d.py"
+ },
+ {
+  "n": 11,
+  "sha": "dfbdebd74983a203dbd1acddf2c8f48f9e703dd9",
+  "time": "2026-11-26T21:34:15+00:00",
+  "subject": "Record official harness smoke test and plan a longer rebuild probe",
+  "file": "011-dfbdebd749.py"
+ },
+ {
+  "n": 12,
+  "sha": "81fec092604d4ec7da7073826536d6fcb4d242bb",
+  "time": "2026-11-26T21:57:02+00:00",
+  "subject": "Probe an earlier compaction threshold on long sessions",
+  "file": "012-81fec09260.py"
+ },
+ {
+  "n": 13,
+  "sha": "d2bcfb89594de3f05ee11d3529dac101ec973c81",
+  "time": "2026-11-26T22:03:25+00:00",
+  "subject": "Record the completed 18K evaluation panel",
+  "file": "013-d2bcfb8959.py"
+ },
+ {
+  "n": 14,
+  "sha": "7891a8ec5d5ebf4302e4314c6720dad4a6de20dd",
+  "time": "2026-11-26T22:33:39+00:00",
+  "subject": "Record rebuild checkpoint behavior in the official sandbox",
+  "file": "014-7891a8ec5d.py"
+ },
+ {
+  "n": 15,
+  "sha": "34882a820a525bde849c118cd1a08b16efa94a30",
+  "time": "2026-11-26T22:51:41+00:00",
+  "subject": "Record the earlier-trigger probe outcomes",
+  "file": "015-34882a820a.py"
+ },
+ {
+  "n": 16,
+  "sha": "56186cf5502838bd28871ecdd6593d66b60a086c",
+  "time": "2026-11-26T23:01:08+00:00",
+  "subject": "Compact completed work earlier at user turn boundaries",
+  "file": "016-56186cf550.py"
+ },
+ {
+  "n": 17,
+  "sha": "2ca0801058b2cc6b9ab6ea4675b734f197edbc6f",
+  "time": "2026-11-27T00:07:13+00:00",
+  "subject": "Record the final panel and select the turn-boundary strategy",
+  "file": "017-2ca0801058.py"
+ },
+ {
+  "n": 18,
+  "sha": "b726e4505d0777b9a8c70da0eb1dfe87563be8cd",
+  "time": "2026-11-27T00:12:22+00:00",
+  "subject": "Trace a post-compaction exclusion error and record the source-retention hypothesis",
+  "file": "018-b726e4505d.py"
+ },
+ {
+  "n": 19,
+  "sha": "66f65c57bfd18b4ee92b933aeb684ff7107ac9d7",
+  "time": "2026-11-27T00:14:54+00:00",
+  "subject": "Preserve compact literal passages when dropping old user messages",
+  "file": "019-66f65c57bf.py"
+ },
+ {
+  "n": 20,
+  "sha": "ef41597cddbe99b769e2fdf22c83a1e50291b9e8",
+  "time": "2026-11-27T00:14:55+00:00",
+  "subject": "Keep turn-boundary compaction selected during source-excerpt evaluation",
+  "file": "020-ef41597cdd.py"
+ },
+ {
+  "n": 21,
+  "sha": "38f899479edcb073be7a1103bd260b1bff7ac56e",
+  "time": "2026-11-27T00:24:49+00:00",
+  "subject": "Record live source retention and contrast other observed failure causes",
+  "file": "021-38f899479e.py"
+ },
+ {
+  "n": 22,
+  "sha": "ac9ad91d8ef62f5b881ebf4fd122b05f917d4b0f",
+  "time": "2026-11-27T00:41:12+00:00",
+  "subject": "Record coding replay controls and cross-run analyst errors",
+  "file": "022-ac9ad91d8e.py"
+ },
+ {
+  "n": 23,
+  "sha": "d6f7d0457c819d37c97ab8e7dfa57e6c9b32465f",
+  "time": "2026-11-27T01:14:38+00:00",
+  "subject": "Record the full source-excerpt panel and retain the incumbent",
+  "file": "023-d6f7d0457c.py"
+ },
+ {
+  "n": 24,
+  "sha": "20e8a09744f9ecc4164b4f1918e6320e45bdce78",
+  "time": "2026-11-27T01:25:08+00:00",
+  "subject": "Audit coding checkpoint evidence and record stale handoff cases",
+  "file": "024-20e8a09744.py"
+ },
+ {
+  "n": 25,
+  "sha": "e952f23d19b69b90cdeecd51c035ce31eccff404",
+  "time": "2026-11-27T01:26:46+00:00",
+  "subject": "Summarize through the latest completed working evidence",
+  "file": "025-e952f23d19.py"
+ },
+ {
+  "n": 26,
+  "sha": "e89bc3ad3afd7f5e535db70f59ed645b7bf4430b",
+  "time": "2026-11-27T01:26:47+00:00",
+  "subject": "Keep turn-boundary compaction selected during completed-evidence evaluation",
+  "file": "026-e89bc3ad3a.py"
+ },
+ {
+  "n": 27,
+  "sha": "736433cbd6488c4c93283d614046ab0b6aa34b9e",
+  "time": "2026-11-27T01:41:06+00:00",
+  "subject": "Record the completed-evidence experiment and interim analyst traces",
+  "file": "027-736433cbd6.py"
+ },
+ {
+  "n": 28,
+  "sha": "f6bfdc85e8f2c117b1c9cdc45a3ee6416d4c7275",
+  "time": "2026-11-27T01:45:12+00:00",
+  "subject": "Check completed-group summarization across protocols and near the limit",
+  "file": "028-f6bfdc85e8.py"
+ },
+ {
+  "n": 29,
+  "sha": "d0abecdcc6cdac2aa4ea19934f40fc898058a64e",
+  "time": "2026-11-27T02:02:34+00:00",
+  "subject": "Record recovery from cross-run errors and short coding trace checks",
+  "file": "029-d0abecdcc6.py"
+ },
+ {
+  "n": 30,
+  "sha": "9397f89e0cffe557152426721d59d936f8b91675",
+  "time": "2026-11-27T02:33:01+00:00",
+  "subject": "Record the full completed-evidence panel and retain the lower-cost strategy",
+  "file": "030-9397f89e0c.py"
+ },
+ {
+  "n": 31,
+  "sha": "cecc2babe96f291c2b6e0479c2beef46e5e1b158",
+  "time": "2026-11-27T02:37:07+00:00",
+  "subject": "Trace the cost increase and document an earlier user-boundary hypothesis",
+  "file": "031-cecc2babe9.py"
+ },
+ {
+  "n": 32,
+  "sha": "4addeedd324864208ca99e1607f8392fbfc07d23",
+  "time": "2026-11-27T02:38:12+00:00",
+  "subject": "Compact completed work at 60 percent on user turns",
+  "file": "032-4addeedd32.py"
+ },
+ {
+  "n": 33,
+  "sha": "95636351194661d42449745bcb42063008630f8b",
+  "time": "2026-11-27T02:38:16+00:00",
+  "subject": "Keep turn-boundary compaction selected during the earlier-trigger panel",
+  "file": "033-9563635119.py"
+ },
+ {
+  "n": 34,
+  "sha": "63962f876b4ae5b1c3db5ad1fabb82310995453e",
+  "time": "2026-11-27T02:39:15+00:00",
+  "subject": "Record the image replay and launch of the earlier-trigger panel",
+  "file": "034-63962f876b.py"
+ },
+ {
+  "n": 35,
+  "sha": "9ec11d3c33f29fc56f392c13d08173a52aec768e",
+  "time": "2026-11-27T02:49:45+00:00",
+  "subject": "Record analyst timing, exact source loss, and stale script reuse",
+  "file": "035-9ec11d3c33.py"
+ },
+ {
+  "n": 36,
+  "sha": "404739f86ebe0b9e8cc1752923c68e004bfd3ff6",
+  "time": "2026-11-27T03:48:38+00:00",
+  "subject": "Select tested 60 percent user-boundary compaction and record the panel",
+  "file": "036-404739f86e.py"
+ },
+ {
+  "n": 37,
+  "sha": "0b632b7459eed35a6c4d4275a7e46017903ad798",
+  "time": "2026-11-27T03:50:13+00:00",
+  "subject": "Document the recurring source omission at the earlier checkpoint",
+  "file": "037-0b632b7459.py"
+ },
+ {
+  "n": 38,
+  "sha": "fba677a04290806f4ec023b697f2b405a7070815",
+  "time": "2026-11-27T03:51:25+00:00",
+  "subject": "Retain exact source passages at the earlier user-turn checkpoint",
+  "file": "038-fba677a042.py"
+ },
+ {
+  "n": 39,
+  "sha": "cc8b0340a2eab0977cbb97f4f445ddd1df22a180",
+  "time": "2026-11-27T03:51:25+00:00",
+  "subject": "Keep the evaluated 60 percent strategy selected during source testing",
+  "file": "039-cc8b0340a2.py"
+ },
+ {
+  "n": 40,
+  "sha": "66ab643e7ce32b9eec55ff5c40da8fc86d3fcd41",
+  "time": "2026-11-27T03:54:57+00:00",
+  "subject": "Document the exact recent correction displaced by excerpt retention",
+  "file": "040-66ab643e7c.py"
+ },
+ {
+  "n": 41,
+  "sha": "33505783b5eb030ad7a9f03084073ce848d0fa0b",
+  "time": "2026-11-27T03:58:31+00:00",
+  "subject": "Keep verbatim source excerpts without replacing recent user text",
+  "file": "041-33505783b5.py"
+ },
+ {
+  "n": 42,
+  "sha": "6cffb1337555ae542eac58de367b5cf9ae0bcdd7",
+  "time": "2026-11-27T03:58:31+00:00",
+  "subject": "Keep the panel-tested 60 percent strategy selected during source probes",
+  "file": "042-6cffb13375.py"
+ },
+ {
+  "n": 43,
+  "sha": "130310e2db434f5474f09e513c35862d75051c81",
+  "time": "2026-11-27T04:01:12+00:00",
+  "subject": "Record the quantity-cutoff counterfactual and link the capped-source candidate",
+  "file": "043-130310e2db.py"
+ },
+ {
+  "n": 44,
+  "sha": "64c5c7c9785c1752e9bb82255a8a1f29cfcd649e",
+  "time": "2026-11-27T04:22:47+00:00",
+  "subject": "Record live source retention and the remaining failure to use it",
+  "file": "044-64c5c7c978.py"
+ },
+ {
+  "n": 45,
+  "sha": "8526e5c14cca1d49968d8d2d1f38e5c5879d321a",
+  "time": "2026-11-27T04:26:36+00:00",
+  "subject": "Record the repeated source-retention results and keep the selected strategy",
+  "file": "045-8526e5c14c.py"
+ },
+ {
+  "n": 46,
+  "sha": "9509a21273298004feaf0987c9fa1d7803e6093b",
+  "time": "2026-11-27T04:32:23+00:00",
+  "subject": "Trace exact-record errors to the initial calculations",
+  "file": "046-9509a21273.py"
+ },
+ {
+  "n": 47,
+  "sha": "d176753ee79016c85ae6d062d2cbf6a0f6cc5b0f",
+  "time": "2026-11-27T04:35:14+00:00",
+  "subject": "Trace parser and verification failures with the full request visible",
+  "file": "047-d176753ee7.py"
+ },
+ {
+  "n": 48,
+  "sha": "48dae16e1bf92d4b5d51fa3fdef027452cdfc002",
+  "time": "2026-11-27T04:35:34+00:00",
+  "subject": "Count the sent requests separately from turn snapshots",
+  "file": "048-48dae16e1b.py"
+ },
+ {
+  "n": 49,
+  "sha": "b7eb9c553f614aeba103e998e891c4554d199cf7",
+  "time": "2026-11-27T04:37:02+00:00",
+  "subject": "Compare observed context and failures across the leading panel versions",
+  "file": "049-b7eb9c553f.py"
+ },
+ {
+  "n": 50,
+  "sha": "a46d9dc9d6c385dd76079108e8c1afc250b1353b",
+  "time": "2026-11-27T04:38:01+00:00",
+  "subject": "Verify the selected version against every completed panel comparator",
+  "file": "050-a46d9dc9d6.py"
+ },
+ {
+  "n": 51,
+  "sha": "64feb84732bdf60ab45f64d3431dabfab106adbe",
+  "time": "2026-11-27T04:38:35+00:00",
+  "subject": "Check sensitivity of the selected score to individual panel tasks",
+  "file": "051-64feb84732.py"
+ }
+]

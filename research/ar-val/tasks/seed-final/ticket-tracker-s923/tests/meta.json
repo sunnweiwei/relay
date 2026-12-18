@@ -1,0 +1,8 @@
+{
+  "task_family": "kv_store",
+  "generator": "ar-val/ticket-tracker",
+  "seed": 923,
+  "n_ops": 39,
+  "queries": 44,
+  "streamed_tokens": 175178
+}

@@ -1,0 +1,30 @@
+[metadata]
+author_name = "relay ar-val"
+category = "context-management"
+tags = ["context-management", "ar-val", "schema-migrations"]
+contextbench_family = "kv_store"
+contextbench_budget_tokens = 131072
+contextbench_reserve_tokens = 2048
+contextbench_pressure = 1.539
+contextbench_stream_count = 40
+contextbench_stream_sha256 = "ca43aa9c7994cf73d1932e7d7c7181fb6dbf0b51d33a8f0edbd70fbba513bb0a"
+instance_seed = 911
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 2700.0
+
+[environment]
+docker_image = "python:3.12-slim"
+workdir = "/app"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+
+[environment.env]
+CONTEXTBENCH_STREAM_COUNT = "40"
+CONTEXTBENCH_STREAM_SHA256 = "844889056ed320de9bb15e7d982cfdc47fcd9c377df99babb56a92030523a624"
+CONTEXTBENCH_STREAM_PATH = "/app/stream/chunks.jsonl"

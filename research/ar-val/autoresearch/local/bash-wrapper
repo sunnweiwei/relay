@@ -1,0 +1,7 @@
+#!/bin/bash.real
+# The evaluated agent's commands (a local experiment cell: Codex started with AR_CELL_UID) run as that cell's uid,
+# not root: they reach the cell's work directory only. Everything else runs bash unchanged.
+if [ -n "$AR_CELL_UID" ] && [ "$(id -u)" = 0 ]; then
+  exec setpriv --reuid="$AR_CELL_UID" --regid="$AR_CELL_UID" --clear-groups /bin/bash.real "$@"
+fi
+exec /bin/bash.real "$@"

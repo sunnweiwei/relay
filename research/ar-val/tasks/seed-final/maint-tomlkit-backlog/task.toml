@@ -1,0 +1,11 @@
+[metadata]
+author_name = "relay ar-val"
+category = "context-management"
+tags = ["ar-val", "maintainer-session", "tomlkit"]
+source = "python-poetry/tomlkit fdfbc8a18..446d6fab1"
+
+[agent]
+timeout_sec = 10800.0
+
+[environment]
+workdir = "/app"

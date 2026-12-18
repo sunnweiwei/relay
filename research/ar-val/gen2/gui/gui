@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Drive the Brightline Back Office app (it runs in the background; you see it only in screenshots).
+  ./gui shot              save a screenshot of the current screen and print its path (view it with your image tool)
+  ./gui click N           click the element with mark N on the latest screenshot
+  ./gui type N TEXT       replace the text in field N (a search box or a form field) with TEXT
+  ./gui key KEY           enter (run the search), next / prev (page), back
+Marks are renumbered on every screen: take a fresh screenshot after each action before choosing the next mark.
+Changes to a record take effect only after you click its Save button."""
+import json, os, socket, sys
+
+a = sys.argv[1:]
+if not a or a[0] not in ("shot", "click", "type", "key"):
+    sys.exit(__doc__)
+req = {"op": a[0]}
+if a[0] in ("click", "type"):
+    req["tag"] = int(a[1])
+if a[0] == "type":
+    req["text"] = " ".join(a[2:])
+if a[0] == "key":
+    req["key"] = a[1]
+s = socket.socket(socket.AF_UNIX)
+s.connect(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".gui.sock"))
+s.sendall(json.dumps(req).encode() + b"\n")
+out = b""
+while not out.endswith(b"\n"):
+    chunk = s.recv(65536)
+    if not chunk:
+        break
+    out += chunk
+print(out.decode().strip())

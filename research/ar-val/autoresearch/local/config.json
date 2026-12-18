@@ -1,0 +1,34 @@
+{
+ "window": 131072,
+ "reserve": 2048,
+ "overhead": 7100,
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "codex_package": "/opt/codex-eval",
+ "codex_version": "0.167.0",
+ "login": "/opt/ar/secrets/login.json",
+ "price_per_m": [
+  0.1,
+  0.01,
+  0.5
+ ],
+ "spend_cap_usd": 40,
+ "quota_stop_percent": 85,
+ "remote_only": [
+  "thesephist__oak.cba620a",
+  "mity__md4c.472c417"
+ ],
+ "slots_per_login": 6,
+ "logins": [
+  {
+   "name": "lab1",
+   "path": "/opt/ar/secrets/login.json",
+   "stop": 85
+  },
+  {
+   "name": "lab2",
+   "path": "/opt/ar/secrets/login2.json",
+   "stop": 85
+  }
+ ]
+}

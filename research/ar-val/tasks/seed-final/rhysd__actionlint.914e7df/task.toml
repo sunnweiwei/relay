@@ -1,0 +1,23 @@
+[metadata]
+author_name = "relay ar-val"
+category = "context-management"
+tags = ["context-management", "ar-val", "programlab"]
+contextbench_family = "kv_store"
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 900.0
+cpus = 8
+memory_mb = 16384
+storage_mb = 16384
+
+[environment.env]
+CONTEXTBENCH_STREAM_COUNT = "23"
+CONTEXTBENCH_STREAM_SHA256 = "865503203d6c522c1e1ea6568598161f0fed8e7db288b925d3a39bc64afcea4d"
+CONTEXTBENCH_STREAM_PATH = "/workspace/stream/chunks.jsonl"

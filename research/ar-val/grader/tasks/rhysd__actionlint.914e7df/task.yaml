@@ -1,0 +1,6 @@
+repository: "rhysd/actionlint"
+commit: "914e7df21a07ef503a81201c76d2b11c789d3fca"
+language: "go"
+difficulty: "medium"
+eval_clean_hashes:
+- "50802936b6350a9c27e8966306d3c3cd4fff9af75a52b5830a0d159914a1ea2c"

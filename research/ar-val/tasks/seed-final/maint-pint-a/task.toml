@@ -1,0 +1,11 @@
+[metadata]
+author_name = "relay ar-val"
+category = "context-management"
+tags = ["ar-val", "maintainer-session", "pint"]
+source = "hgrecco/pint 7703045af..cf61c851b"
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+workdir = "/app"

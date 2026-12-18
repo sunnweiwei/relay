@@ -1,0 +1,245 @@
+{
+ "repo": "tobymao/sqlglot",
+ "base": "f3251b8d6dacd99bf95fe421317e8141f15098bf",
+ "final": "374f0e67dcda5681ce4e9fc14ce20f1e679cbf98",
+ "tickets": [
+  {
+   "ticket": "T01",
+   "sha": "2f73bdbce88711e502d9d319641bfb1d39a396e1",
+   "subject": "fix(sqlite): preserve fractional seconds in strftime formats (#9178)",
+   "text_source": "issue #9178",
+   "tests": []
+  },
+  {
+   "ticket": "T02",
+   "sha": "709b6c0f58b38a5561ae5ebbebbacfa787f480be",
+   "subject": "fix(sqlite): preserve NUL-terminated LENGTH in DuckDB (#9182)",
+   "text_source": "issue #9181",
+   "tests": []
+  },
+  {
+   "ticket": "T03",
+   "sha": "48871a3ba46d8450bf0ffad879774299f8bfe76a",
+   "subject": "fix(sqlite): preserve character length across dialects (#9183)",
+   "text_source": "PR #9183",
+   "tests": []
+  },
+  {
+   "ticket": "T04",
+   "sha": "3721a79d71d7f7b4dd3c8f08e56fbe527d45eb5b",
+   "subject": "fix(parser): preserve comments after dots in table names (#9186)",
+   "text_source": "PR #9186",
+   "tests": [
+    "_c/T04/dialects/test_databricks.py::TestDatabricks::test_optimize_comments",
+    "_c/T04/dialects/test_databricks.py::TestDatabricks::test_optimize_comment_order"
+   ]
+  },
+  {
+   "ticket": "T05",
+   "sha": "eb11aec4be8cb2122afe713a4816662c3f0fb2fa",
+   "subject": "fix(sqlite): parse variadic IIF and IF calls [CODEX] (#9187)",
+   "text_source": "PR #9187",
+   "tests": [
+    "_c/T05/dialects/test_sqlite.py::TestSQLite::test_variadic_iif"
+   ]
+  },
+  {
+   "ticket": "T06",
+   "sha": "086612d48c1159efb27d85a8828395e0fa2703f8",
+   "subject": "strip type parameters in bigquery SAFE_CAST (#9189)",
+   "text_source": "PR #9189",
+   "tests": [
+    "_c/T06/dialects/test_bigquery.py::TestBigQuery::test_remove_precision_parameterized_types"
+   ]
+  },
+  {
+   "ticket": "T07",
+   "sha": "c62f4d6c0872432466d7c78f618c16e880b17329",
+   "subject": "fix(snowflake): support CREATE HYBRID TABLE parsing (#9191)",
+   "text_source": "PR #9191 + written description",
+   "tests": [
+    "_c/T07/dialects/test_snowflake.py::TestSnowflake::test_ddl"
+   ]
+  },
+  {
+   "ticket": "T08",
+   "sha": "8966e17169eca9d5fab65b5e608b1feee7e76e3a",
+   "subject": "feat(mysql): add FIND_IN_SET function support (#9192)",
+   "text_source": "PR #9192",
+   "tests": []
+  },
+  {
+   "ticket": "T09",
+   "sha": "d30884dc8521cf1f612ec37604b5091f78d37b30",
+   "subject": "fix(optimizer): unnest membership in WHERE CASE conditions [CODEX] (#9193)",
+   "text_source": "issue #9190",
+   "tests": []
+  },
+  {
+   "ticket": "T10",
+   "sha": "f36da3fa8c02bdd66fd1b9a04aadae923eb96bfa",
+   "subject": "fix(dialect): warn when TRY_CAST falls back to a lossy CAST (#9197)",
+   "text_source": "issue #9196",
+   "tests": [
+    "_c/T10/dialects/test_dialect.py::TestDialect::test_try_cast_fallback"
+   ]
+  },
+  {
+   "ticket": "T11",
+   "sha": "a59724cdf3a05f061e4faceae3f28ba59b9e28b7",
+   "subject": "feat(databricks): support MERGE WITH SCHEMA EVOLUTION [CODEX] (#9195)",
+   "text_source": "PR #9195",
+   "tests": [
+    "_c/T11/dialects/test_spark.py::TestSpark::test_merge_schema_evolution"
+   ]
+  },
+  {
+   "ticket": "T12",
+   "sha": "b4babf3a77de205a0ed39c5781754b355c39fd02",
+   "subject": "fix(duckdb): preserve column qualifiers in PIVOT sources [CODEX] (#9201)",
+   "text_source": "PR #9201",
+   "tests": [
+    "_c/T12/dialects/test_duckdb.py::TestDuckDB::test_pivot_source_qualifiers"
+   ]
+  },
+  {
+   "ticket": "T13",
+   "sha": "7398909ffaf3e84ca46e2d22fa6080daae1f1bdd",
+   "subject": "fix(postgres): parse CARDINALITY as ArraySize [CLAUDE] (#9200)",
+   "text_source": "PR #9200",
+   "tests": []
+  },
+  {
+   "ticket": "T14",
+   "sha": "83622a5303e3bd707f03fd2ea5cf5656963eed84",
+   "subject": "fix(sqlite): treat negative LIMIT as no limit [CLAUDE] (#9207)",
+   "text_source": "issue #9206",
+   "tests": []
+  },
+  {
+   "ticket": "T15",
+   "sha": "3ce7c4f8b2486f0d59d76bd0f54c72fbbf60e813",
+   "subject": "fix(optimizer): infer element types for lateral EXPLODE aliases (#9203)",
+   "text_source": "PR #9203",
+   "tests": []
+  },
+  {
+   "ticket": "T16",
+   "sha": "4441feb979ebd62913ce481a66b50bcdc20961e5",
+   "subject": "fix(exasol): support HASHTYPE data types (#9209)",
+   "text_source": "issue #9199",
+   "tests": [
+    "_c/T16/dialects/test_exasol.py::TestExasol::test_create_table_hashtype"
+   ]
+  },
+  {
+   "ticket": "T17",
+   "sha": "947af8722fa3eff4e45549d452177c97db0a6aa0",
+   "subject": "fix(postgres): parse and generate MAKE_DATE as DateFromParts (#9213)",
+   "text_source": "PR #9213",
+   "tests": []
+  },
+  {
+   "ticket": "T18",
+   "sha": "87bb5d3d7e06a934e72f72041abc8314a42be7fb",
+   "subject": "fix(presto): transpile ADD_MONTHS to DATE_ADD (#9208)",
+   "text_source": "PR #9208",
+   "tests": []
+  },
+  {
+   "ticket": "T19",
+   "sha": "6bc660fdb74837c098892a11c8558883328bf2ad",
+   "subject": "fix(mysql): parse MID as Substring (#9215)",
+   "text_source": "PR #9215 (implementation sentence removed)",
+   "tests": [
+    "_c/T19/dialects/test_mysql.py::TestMySQL::test_identity"
+   ]
+  },
+  {
+   "ticket": "T20",
+   "sha": "c08ee7092b4f66bf81e5d028d088731224d3ce7a",
+   "subject": "feat(teradata): parse integer postfix casts [CODEX] (#9198)",
+   "text_source": "PR #9198",
+   "tests": [
+    "_c/T20/dialects/test_teradata.py::TestTeradata::test_integer_postfix_cast",
+    "_c/T20/dialects/test_teradata.py::TestTeradata::test_postfix_conversion",
+    "_c/T20/dialects/test_teradata.py::TestTeradata::test_postfix_conversion_function_arguments"
+   ]
+  },
+  {
+   "ticket": "T21",
+   "sha": "32fa2f1a12adfd97efb196d4d866fcf878b88eaa",
+   "subject": "fix(postgres): return an empty string for a negative LEFT/RIGHT length (#9219)",
+   "text_source": "PR #9219",
+   "tests": []
+  },
+  {
+   "ticket": "T22",
+   "sha": "9359d41541ba83ab66d3acf16dec3f899cfcd741",
+   "subject": "fix(duckdb): transpile SQL-standard SIMILAR TO patterns to DuckDB (#9212)",
+   "text_source": "issue #9211",
+   "tests": [
+    "_c/T22/dialects/test_duckdb.py::TestDuckDB::test_similar_to",
+    "_c/T22/dialects/test_duckdb.py::TestDuckDB::test_regexp_full_match_to_postgres"
+   ]
+  },
+  {
+   "ticket": "T23",
+   "sha": "d4f68af87f9f238f269fc470c2860dc1d0caffde",
+   "subject": "fix(sqlite): parse 'now' as the current date/timestamp [CLAUDE] (#9222)",
+   "text_source": "issue #9221",
+   "tests": [
+    "_c/T23/dialects/test_sqlite.py::TestSQLite::test_strftime"
+   ]
+  },
+  {
+   "ticket": "T24",
+   "sha": "7891fa2aafa0c6c938a2859fe7b340bbedb0d47d",
+   "subject": "feat(databricks): support FULL, WHERE, and ZORDER BY in OPTIMIZE [CODEX] (#9229)",
+   "text_source": "PR #9229",
+   "tests": [
+    "_c/T24/dialects/test_databricks.py::TestDatabricks::test_optimize"
+   ]
+  },
+  {
+   "ticket": "T25",
+   "sha": "b94427dab0a9affa4b3ce6377379006e1be90a37",
+   "subject": "fix(bigquery): fold ARRAY_SORT and ARRAY_DISTINCT over a filtered ARRAY_AGG (#9217)",
+   "text_source": "PR #9217",
+   "tests": []
+  },
+  {
+   "ticket": "T26",
+   "sha": "cce39351f339f2f684e9925b8afbc7caafbdd448",
+   "subject": "fix(teradata): parse DELETE ALL [CODEX] (#9228)",
+   "text_source": "PR #9228",
+   "tests": []
+  },
+  {
+   "ticket": "T27",
+   "sha": "534375c62cffff607953f7ca69f4a5d6ad74e7be",
+   "subject": "fix(optimizer)!: preserve inferred result types when simplifying conditionals [CODEX] (#9231)",
+   "text_source": "issue #9216",
+   "tests": []
+  },
+  {
+   "ticket": "T28",
+   "sha": "f8438321ae8632b7a40160601e7b429ea6f3f693",
+   "subject": "feat(duckdb): parse LIST_INTERSECT and LIST_SLICE as ArrayIntersect and ArraySlice (#9232)",
+   "text_source": "PR #9232",
+   "tests": [
+    "_c/T28/dialects/test_duckdb.py::TestDuckDB::test_duckdb"
+   ]
+  },
+  {
+   "ticket": "T29",
+   "sha": "374f0e67dcda5681ce4e9fc14ce20f1e679cbf98",
+   "subject": "fix(teradata): parse period bound functions [CODEX] (#9233)",
+   "text_source": "PR #9233",
+   "tests": [
+    "_c/T29/dialects/test_teradata.py::TestTeradata::test_period_bounds"
+   ]
+  }
+ ],
+ "regression_tests": 400
+}
