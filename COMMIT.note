@@ -1,0 +1,8 @@
+2026-11-10: evals/context_bench.py updated in place before any ContextBench run (oracle_summary signs in with the ChatGPT login: no keys file required, no empty OPENAI_API_KEY); EVALS.sha256 regenerated
+2026-11-10: evals/context_bench_agent.py updated in place before any oracle_summary result (its options declared for Harbor 0.24); EVALS.sha256 regenerated
+2026-11-10: evals/harbor_codex_timed.py updated in place during the smoke (no Codex call started with under 30 s left); EVALS.sha256 regenerated
+2026-11-10: evals/context_bench_agent.py: stream_idle_timeout_ms in oracle_summary's provider table, none for Relay arms (Codex 0.167 ignores it at the top level); EVALS.sha256 regenerated
+2026-11-10 05:30 UTC: evals/terminal_bench.py: Harbor task containers get the CA bundle (ca-bundle-v4.crt) as Harbor's own Codex install would leave one; cells started before this ran without it (ks-solver-cpp failed its account check: rerun)
+2026-11-10 09:20 UTC: relay/ updated in place 5baaccc -> b14b310 (budget_unknown_media) and evals/terminal_bench.py (CAP: png_jpeg counter, budget_unknown_media=estimate); Relays started before then run 5baaccc (a JPEG or uncovered image refused the request: those cells are rerun)
+2026-11-10 15:45 UTC: evals/terminal_bench.py: UPSTREAM_429_WAIT reads RELAY_429_WAIT (default 300, unchanged); the CLE jev and mem1 reruns use 1800
+2026-11-10 20:30 UTC: evals/context_bench.py finished(): a turn timeout, or Codex's three failed turns on a refusal that is no rate limit/outage, is the trial's end (not rerun)

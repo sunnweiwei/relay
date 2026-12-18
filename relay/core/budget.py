@@ -356,9 +356,11 @@ class InputBudget:
                 raise InputAccountingError("Media token accounting is not supported by this input-budget policy",
                                            category="unsupported_policy")
             total = self.preamble_tokens(codec, body)
-            if has_media and body.get("model") != "gpt-6-luna":
+            if has_media and body.get("model") != "gpt-6-luna" and self.unknown_media != "estimate":
                 raise InputAccountingError("Empirical image accounting is calibrated only for gpt-6-luna",
                                            category="unsupported_model")
+            # (unknown_media "estimate": another model's images are counted by the same convention, an upper bound —
+            # relay-arval9 for the test set's model axis, 2026-11-24)
             for item in items:
                 total += self.item_tokens(item)
             # Response schemas and program definitions are outside input[] and

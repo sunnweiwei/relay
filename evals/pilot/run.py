@@ -747,7 +747,8 @@ def _run(args: argparse.Namespace) -> int:
                               "quota_mode": gate.quota_mode,
                               "account_no_overage_user_confirmed": gate.quota_mode == "account_enforced",
                               "source_fingerprint": source_fingerprint(),
-                              "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()}
+                              "source_commit": (subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
+                                                or (REPO / "COMMIT").read_text().strip())}  # (a snapshot: build-relay.sh's COMMIT)
     try:
         if not gate.check(force=True, starting=True):
             raise RuntimeError(gate.reason)
@@ -796,6 +797,7 @@ def _run(args: argparse.Namespace) -> int:
             settings["overflow_fallback"] = os.environ.get("RELAY_PILOT_OVERFLOW_FALLBACK", "error")
         if getattr(args, "harness_profile", None):
             settings["harness_profile"] = args.harness_profile
+        settings.update(json.loads(os.environ.get("RELAY_PILOT_EXTRA_SETTINGS", "{}")))
         write_json(relay / "settings.json", settings)
         # Relay reads its configuration from this process's environment.
         os.environ["RELAY_HOME"] = str(relay)

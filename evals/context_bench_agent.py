@@ -37,7 +37,8 @@ from contextbench.harbor.wrap import CodexStream, _codex_items  # (the unpatched
 from contextbench.tokens import count_tokens, record_snapshot
 
 sys.path.insert(0, str(Path(__file__).parent))
-from context_bench import NEVER, OVERHEAD, RESERVE, WINDOW, with_skill  # noqa: E402
+from context_bench import EFFORT, NEVER, OVERHEAD, RESERVE, WINDOW, with_skill  # noqa: E402
+from terminal_bench import PURE_CODEX, codex_toml  # noqa: E402
 
 # ====================================================================== the paper modes
 # The prompts and tools the CLM paper's harness modes (ACM, Self-Compact, context folding) gave the model: ACM's and
@@ -139,15 +140,80 @@ def render_message(message: dict[str, Any]) -> str:
 
 # Codex keeps every operation in its home (the rollout `codex exec resume` reads), where models found and grepped
 # them: the model's commands run as the host's user (which also owns CLM's mounted file), and Codex's home is root's.
+# ar-val fix (11-19): the parent-only check missed commands Codex starts through its sandbox helper, so some of the
+# model's commands ran as root and others as the host's user, and the workspace (owned by neither) became unwritable
+# mid-run. Any ancestor named codex* (codex, codex-exec-server, the sandbox helper) now means the host's user, and _seal hands the work directories to that user.
 BASH_WRAPPER = """#!/bin/bash.real
-if [ "$(cat /proc/$PPID/comm 2>/dev/null)" = "codex" ]; then
-  exec env HOME=/tmp/agent-home setpriv --reuid={uid} --regid={gid} --clear-groups /bin/bash.real "$@"
+p=$PPID
+while [ -n "$p" ] && [ "$p" -gt 1 ] 2>/dev/null; do
+  case "$(cat /proc/$p/comm 2>/dev/null)" in
+    codex*|opencode*|claude*) exec env HOME=/tmp/agent-home setpriv --reuid={uid} --regid={gid} --clear-groups /bin/bash.real "$@" ;;
+  esac
+  p=$(sed -E 's/^.*\\) [A-Za-z] ([0-9]+) .*$/\\1/' /proc/$p/stat 2>/dev/null)
+done
+if [ "$(id -u)" = 0 ]; then  # (diagnostic, root-only file: the ancestry of every command that keeps root)
+  c=""; q=$PPID
+  while [ -n "$q" ] && [ "$q" -gt 1 ] 2>/dev/null; do
+    c="$c<$(cat /proc/$q/comm 2>/dev/null)"; q=$(sed -E 's/^.*\\) [A-Za-z] ([0-9]+) .*$/\\1/' /proc/$q/stat 2>/dev/null)
+  done
+  printf '%s %s :: %.150s\\n' "$(date +%s)" "$c" "$*" >> /root/cb_wrapper.log 2>/dev/null
 fi
 exec /bin/bash.real "$@"
 """
+# (work directories: files owned by root or the image's agent user go to the host's user, except the reference
+# executable, setuid files and the stream)
+HANDOVER = ("for d in /workspace /app; do [ -d $d ] || continue; m=0; [ -e $d/executable ] && m=1; "
+            "find $d -mindepth $m \\( -path $d/stream -o -path $d/executable \\) -prune "
+            "-o \\( -user 0 -o -user 1000 \\) ! -perm -4000 -exec chown -h {uid}:{gid} {{}} +; "
+            "[ $m = 1 ] && chmod 1777 $d; done; "
+            "[ -e /workspace/executable ] && [ ! -e /root/cb_ref ] && cp -p /workspace/executable /root/cb_ref; "
+            "if [ -e /root/cb_ref ] && ! cmp -s /root/cb_ref /workspace/executable; then rm -f /workspace/executable; "
+            "cp -p /root/cb_ref /workspace/executable; date +%s >> /root/cb_ref.restored; fi; true")  # (the reference is kept root-only and put back within
+# seconds if Codex, which runs as root, writes over it, e.g. with apply_patch)  # (with a reference executable the directory keeps its owner and
+# gets mode 1777: the model may create files there but cannot remove or replace the root-owned reference)
 
 
 SEALED = "/root/cb_codex"  # the prompt and Codex's event log of each turn, root's alone
+
+# ar-val 11-20: one Codex process per session. CodexStream starts `codex exec resume` for every message (Codex boots and
+# reloads the thread each time: ~1.8 s of a 4-s P4 turn); with CB_APP_SERVER=1 one `codex app-server` lives in the task
+# container for the whole session, fed through a FIFO and logging to a root-only file, and each message is a new turn
+# of the same thread. Its notifications are written as `codex exec --json` events, so everything downstream is unchanged.
+APP_SERVER = os.environ.get("CB_APP_SERVER") == "1"
+APP_KEEP = r'"method": ?"(item/completed|turn/completed|thread/tokenUsage/updated|error)"|"id": ?[0-9]+[,}]'
+
+
+def _app_event(msg: dict[str, Any], usage: dict[str, Any]) -> dict[str, Any] | None:
+    """An app-server notification as the `codex exec --json` event it stands for (usage: the thread's running total)."""
+
+    method, params = msg.get("method"), msg.get("params") or {}
+    if method == "thread/tokenUsage/updated":
+        total = (params.get("tokenUsage") or {}).get("total") or {}
+        usage.update(input_tokens=total.get("inputTokens") or 0, cached_input_tokens=total.get("cachedInputTokens") or 0,
+                     output_tokens=total.get("outputTokens") or 0)
+        return None
+    if method == "item/completed":
+        item = dict(params.get("item") or {})
+        kind = item.pop("type", None)
+        if kind == "commandExecution":
+            out = {"type": "command_execution", "command": item.get("command"), "status": item.get("status"),
+                   "aggregated_output": item.get("aggregatedOutput") or "", "exit_code": item.get("exitCode")}
+        elif kind == "agentMessage":
+            out = {"type": "agent_message", "text": item.get("text") or ""}
+        elif kind == "fileChange":
+            out = {"type": "file_change", "status": item.get("status"),
+                   "changes": [{"path": c.get("path"), "kind": c.get("kind")} for c in item.get("changes") or []]}
+        else:
+            out = {"type": re.sub(r"(?<!^)(?=[A-Z])", "_", kind or "unknown").lower(), **item}
+        return {"type": "item.completed", "item": out}
+    if method == "turn/completed":
+        turn = params.get("turn") or {}
+        if turn.get("status") == "failed":
+            return {"type": "turn.failed", "error": {"message": str((turn.get("error") or {}).get("message") or turn.get("error"))}}
+        return {"type": "turn.completed", "usage": dict(usage), "status": turn.get("status")}
+    if method == "error":
+        return {"type": "error", "message": str(params.get("error") or params)[:2000]}
+    return None
 
 
 async def _seal(agent: Any, environment: Any, home: str) -> None:
@@ -155,15 +221,19 @@ async def _seal(agent: Any, environment: Any, home: str) -> None:
     result = await environment.exec(
         f"set -e; [ -e /bin/bash.real ] || cp /bin/bash /bin/bash.real; install -m 755 /tmp/bash.wrapper /bin/bash; "
         f"rm -f /tmp/bash.wrapper; mkdir -p /tmp/agent-home; chown {os.getuid()}:{os.getgid()} /tmp/agent-home; "
-        f"chmod 700 {home}; mkdir -p {SEALED}; chmod 700 {SEALED}", timeout_sec=60)
+        f"chmod 700 {home}; mkdir -p {SEALED}; chmod 700 {SEALED}; " + HANDOVER.format(uid=os.getuid(), gid=os.getgid()),
+        timeout_sec=300)
     if result.return_code != 0:
         raise RuntimeError(f"could not seal Codex's home: {result.stdout} {result.stderr}")
 
 
 def _flat(item: dict[str, Any]) -> dict[str, Any]:
     """A tool result's output as its text: Codex sends it as a list of parts, which ContextBench's
-    converter would write out as the list's repr (newlines and quotes escaped, so nothing matches)."""
+    converter would write out as the list's repr (newlines and quotes escaped, so nothing matches). A message
+    without a type (OpenCode's) is a message."""
 
+    if "role" in item and not item.get("type"):  # (a message as OpenCode sends it: role and content, no type)
+        item = {**item, "type": "message"}
     output = item.get("output")
     if item.get("type") in ("function_call_output", "custom_tool_call_output") and isinstance(output, list):
         return {**item, "output": "".join(str(p.get("text") or "") for p in output if isinstance(p, dict))}
@@ -173,6 +243,61 @@ def _flat(item: dict[str, Any]) -> dict[str, Any]:
 # CodexStream's own snapshots, from Codex's rollout, are read through _flat too.
 _wrap._codex_items = (lambda convert: lambda items: convert([_flat(i) if isinstance(i, dict) else i
                                                             for i in items or []]))(_wrap._codex_items)
+
+
+# ar-val 11-18: with CB_NATURAL_TURNS=1 the next op arrives when the agent ends its turn, as a user's next message
+# does; ContextBench releases it only after a standalone `echo READY_FOR_NEXT_OP`, and models looped on that command
+# inside one turn for hundreds of calls. The loop below is CodexStream.run (contextbench/harbor/wrap.py) with one change:
+# a turn that ended without the marker counts as ready instead of drawing a reminder.
+if os.environ.get("CB_NATURAL_TURNS") == "1":
+    import contextbench.harbor.wrap as _cbwrap
+
+    async def _natural_run(self, instruction, environment, context):
+        ts = await self.cb_setup(environment)
+        await self._configure(environment)
+        first = ts.first_turn(turn=0)
+        prompt = instruction.rstrip("\n") + ("\n\n" + first if first else "")
+        usable = self.cb_budget - self.cb_reserve
+        n = failures = 0
+        try:
+            while not ts.done:
+                if n >= self.cb_max_steps:
+                    ts.terminate("max_steps")
+                    break
+                events = await self._turn(environment, prompt, n)
+                n += 1
+                failed = [ev for ev in events if ev.get("type") == "turn.failed"]
+                if failed and any("context_length_exceeded" in str(ev.get("error")) for ev in failed):
+                    ts.terminate("budget_wall")  # (ar-val 11-21: a message that takes the request past the budget in one
+                    break                        # step is refused by Relay; the same outcome as the harness's budget wall)
+                if failed:
+                    failures += 1
+                    if failures >= 3:
+                        raise RuntimeError("codex turn failed 3 times in a row: "
+                                           + str((failed[-1].get("error") or {}).get("message"))[:500])
+                    continue
+                failures = 0
+                messages = await self._session_messages(environment)
+                tokens = self.cb_snapshot(messages, "turn")
+                texts = ts.pending(f"echo {_proto.ADVANCE_MARKER}", 0, turn=n)  # (the turn ended: the next op)
+                if ts.done:
+                    break
+                if tokens > usable:
+                    ts.terminate("budget_wall")
+                    break
+                prompt = "\n\n".join(texts) if texts else _cbwrap.TURN_ENDED_TEXT
+        except asyncio.CancelledError:
+            ts.terminate("timeout")
+            raise
+        finally:
+            ts.write()
+            (self.logs_dir / "codex_stream.json").write_text(json.dumps(
+                {"thread_id": self.thread_id, "n_invocations": n, "peak_context_tokens": self.cb_peak_tokens,
+                 "natural_turns": True}, indent=2) + "\n")
+            context.metadata = {"terminated_by": ts.terminated_by, "n_ops_delivered": ts.n_delivered,
+                                "n_ops_total": ts.n_total, "n_invocations": n, "peak_context_tokens": self.cb_peak_tokens}
+
+    CodexStream.run = _natural_run
 
 
 class PrivateSnapshots:
@@ -217,17 +342,24 @@ class PrivateSnapshots:
         tees them under /logs/agent, where every command's earlier output stays readable to the model);
         the log is read back as root and kept with the snapshots."""
 
+        if APP_SERVER:
+            return await self._app_turn(environment, prompt, n)
         work = PurePosixPath(SEALED)
         await self._cb_put_text(environment, prompt, str(work / "prompt.txt"))
         model = (self.model_name or "").split("/")[-1]
         head = f"codex exec resume {shlex.quote(self.thread_id)}" if self.thread_id else "codex exec"
         log = work / f"codex-turn-{n:04d}.jsonl"
-        await environment.exec(
-            "if [ -s ~/.nvm/nvm.sh ]; then . ~/.nvm/nvm.sh; fi; "
+        await environment.exec(  # (umask 000: files Codex writes itself, e.g. with apply_patch, as root stay writable for
+            # the model's commands, which run as the host's user; its home and logs sit in directories only root reads)
+            "umask 000; if [ -s ~/.nvm/nvm.sh ]; then . ~/.nvm/nvm.sh; fi; "
+            f"(while :; do {HANDOVER.format(uid=os.getuid(), gid=os.getgid())} >/dev/null 2>&1; sleep 5; done) & H=$!; "
             f"{head} {self.COMPAT_FLAGS if self.cb_compat else ''} --dangerously-bypass-approvals-and-sandbox "
             f"--skip-git-repo-check --model {shlex.quote(model)} --json "
-            f'-- "$(cat {work / "prompt.txt"})" > {log} 2>&1 </dev/null',
-            env=self._env(), timeout_sec=self.cb_turn_timeout)
+            f'-- "$(cat {work / "prompt.txt"})" > {log} 2>&1 </dev/null; kill $H 2>/dev/null; wait $H 2>/dev/null; true',
+            env=self._env(), timeout_sec=self.cb_turn_timeout)  # (the handover also runs every 5 s during the turn, so a
+            # file Codex just wrote belongs to the model's user within seconds)
+        await environment.exec(HANDOVER.format(uid=os.getuid(), gid=os.getgid()), timeout_sec=300)  # (and the host's
+        # user owns them from the next turn on, so it can also remove or rename them)
         text = (await environment.exec(f"cat {log}", timeout_sec=300)).stdout or ""
         (self._private / "logs").mkdir(parents=True, exist_ok=True)
         (self._private / "logs" / log.name).write_text(text, encoding="utf-8")
@@ -241,6 +373,127 @@ class PrivateSnapshots:
         for event in events:
             if event.get("type") == "thread.started" and event.get("thread_id"):
                 self.thread_id = event["thread_id"]
+        return events
+
+    # ---- one app-server per session (CB_APP_SERVER=1) ----
+    async def _app_send(self, environment: Any, obj: dict[str, Any]) -> None:
+        await self._cb_put_text(environment, json.dumps(obj) + "\n", f"{SEALED}/req.json")
+        await environment.exec(f"cat {SEALED}/req.json > {SEALED}/in", timeout_sec=60)
+
+    async def _app_size(self, environment: Any) -> int:
+        out = (await environment.exec(f"stat -c %s {SEALED}/out.jsonl", timeout_sec=60)).stdout or "0"
+        return int(out.strip() or 0)
+
+    async def _app_wait(self, environment: Any, off: int, done: str, rid: int, timeout: int) -> int:
+        """Wait until the log after `off` has `done` (0), an error answer to request `rid` (5), the server died (3),
+        or `timeout` passed (124)."""
+
+        o = f"{SEALED}/out.jsonl"
+        script = (f"end=$(( $(date +%s) + {timeout} )); while :; do "
+                  f"tail -c +{off + 1} {o} | grep -qE {shlex.quote(done)} && exit 0; "
+                  f"tail -c +{off + 1} {o} | grep -qE '\"id\": ?{rid}, ?\"error\": ?[{{]' && exit 5; "  # (a JSON-RPC error answer)
+                  f"kill -0 $(cat {SEALED}/app.pid) 2>/dev/null || exit 3; "
+                  f"[ $(date +%s) -ge $end ] && exit 124; sleep 0.3; done")
+        return (await environment.exec(script, timeout_sec=timeout + 120)).return_code
+
+    async def _app_read(self, environment: Any, off: int) -> list[dict[str, Any]]:
+        text = (await environment.exec(f"tail -c +{off + 1} {SEALED}/out.jsonl | grep -E {shlex.quote(APP_KEEP)}",
+                                       timeout_sec=300)).stdout or ""
+        msgs = []
+        for line in text.splitlines():
+            try:
+                msgs.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass
+        return msgs
+
+    async def _app_request(self, environment: Any, method: str, params: dict[str, Any], timeout: int = 300) -> dict[str, Any]:
+        self._app_id = getattr(self, "_app_id", 0) + 1
+        rid, off = self._app_id, await self._app_size(environment)
+        await self._app_send(environment, {"jsonrpc": "2.0", "id": rid, "method": method, "params": params})
+        code = await self._app_wait(environment, off, f'"id": ?{rid}[,}}]', rid, timeout)
+        answer = next((m for m in await self._app_read(environment, off) if m.get("id") == rid and "method" not in m), None)
+        if code not in (0, 5) or answer is None or "error" in answer:
+            err = (await environment.exec(f"tail -c 2000 {SEALED}/err.log", timeout_sec=60)).stdout or ""
+            raise RuntimeError(f"codex app-server {method} failed ({code}): {(answer or {}).get('error')} {err[-800:]}")
+        return answer.get("result") or {}
+
+    async def _app_start(self, environment: Any) -> None:
+        cwd = ((await environment.exec("pwd", timeout_sec=60)).stdout or "/").strip() or "/"
+        flags = self.COMPAT_FLAGS if self.cb_compat else ""
+        loop = f"while :; do {HANDOVER.format(uid=os.getuid(), gid=os.getgid())}; sleep 5; done"
+        await environment.exec(  # (every background process off the exec's output, or the exec would never return)
+            f"cd {SEALED} && rm -f in out.jsonl err.log && mkfifo -m 600 in && touch out.jsonl && "
+            f"(nohup sleep 2147483647 > in 2>/dev/null < /dev/null &) && "
+            f"(nohup sh -c {shlex.quote(loop)} > /dev/null 2>&1 < /dev/null &) && "
+            f"cd {shlex.quote(cwd)} && if [ -s ~/.nvm/nvm.sh ]; then . ~/.nvm/nvm.sh; fi; "
+            f"(umask 000; nohup codex app-server {flags} < {SEALED}/in > {SEALED}/out.jsonl 2> {SEALED}/err.log & "
+            f"echo $! > {SEALED}/app.pid)", env=self._env(), timeout_sec=120)
+        # (the identity `codex exec` sends: Relay and the backend see the same originator and User-Agent)
+        await self._app_request(environment, "initialize", {"clientInfo": {"name": "codex_exec", "version": "0.167.0"}})
+        await self._app_send(environment, {"jsonrpc": "2.0", "method": "initialized", "params": {}})
+        model = (self.model_name or "").split("/")[-1]
+        result = await self._app_request(environment, "thread/start", {
+            "cwd": cwd, "model": model, "approvalPolicy": "never", "sandbox": "danger-full-access"})
+        self.thread_id = (result.get("thread") or {}).get("id")
+        self._app_usage: dict[str, Any] = {}
+
+    async def _app_turn(self, environment: Any, prompt: str, n: int) -> list[dict[str, Any]]:
+        events: list[dict[str, Any]] = []
+        if not getattr(self, "_app_ready", False):
+            await self._app_start(environment)
+            self._app_ready = True
+            events.append({"type": "thread.started", "thread_id": self.thread_id})
+        self._app_id = getattr(self, "_app_id", 0) + 1
+        rid = self._app_id
+        off = self._app_off if getattr(self, "_app_off", None) is not None else await self._app_size(environment)
+        # One exec per turn (each exec costs a round trip): send turn/start, wait for turn/completed, hand the work
+        # directories over, then print the log's new size and the turn's records up to that size.
+        o, request = f"{SEALED}/out.jsonl", json.dumps({"jsonrpc": "2.0", "id": rid, "method": "turn/start", "params": {
+            "threadId": self.thread_id, "input": [{"type": "text", "text": prompt}]}}) + "\n"
+        if len(request) < 60000:
+            import base64
+            send = f"printf %s {base64.b64encode(request.encode()).decode()} | base64 -d > {SEALED}/in"
+        else:  # (a long message goes as a file: the command line has a limit)
+            await self._cb_put_text(environment, request, f"{SEALED}/req.json")
+            send = f"cat {SEALED}/req.json > {SEALED}/in"
+        script = (f"{send}; code=0; end=$(( $(date +%s) + {self.cb_turn_timeout} )); while :; do "
+                  f"tail -c +{off + 1} {o} | grep -qE '\"method\": ?\"turn/completed\"' && break; "
+                  f"tail -c +{off + 1} {o} | grep -qE '\"id\": ?{rid}, ?\"error\": ?[{{]' && {{ code=5; break; }}; "
+                  f"kill -0 $(cat {SEALED}/app.pid) 2>/dev/null || {{ code=3; break; }}; "
+                  f"[ $(date +%s) -ge $end ] && {{ code=124; break; }}; sleep 0.2; done; "
+                  f"{HANDOVER.format(uid=os.getuid(), gid=os.getgid())} >/dev/null 2>&1; "
+                  f"size=$(stat -c %s {o}); echo \"__CB code=$code size=$size\"; "
+                  f"tail -c +{off + 1} {o} | head -c $((size - {off})) | grep -E {shlex.quote(APP_KEEP)}; true")
+        out = (await environment.exec(script, timeout_sec=self.cb_turn_timeout + 300)).stdout or ""
+        head, _, body = out.partition("\n")
+        m = re.match(r"__CB code=(\d+) size=(\d+)", head.strip())
+        code, self._app_off = (int(m.group(1)), int(m.group(2))) if m else (3, None)
+        records = []
+        for line in body.splitlines():
+            try:
+                records.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass
+        if code == 124:  # (as `codex exec` under the turn limit: the turn stops and the trial fails)
+            turn = next((((m.get("result") or {}).get("turn") or {}).get("id") for m in records if m.get("id") == rid), None)
+            self._app_id += 1
+            await self._app_send(environment, {"jsonrpc": "2.0", "id": self._app_id, "method": "turn/interrupt",
+                                               "params": {"threadId": self.thread_id, "turnId": turn}})
+            raise RuntimeError(f"Command timed out after {self.cb_turn_timeout} seconds")
+        if code != 0:
+            answer = next((m for m in records if m.get("id") == rid), None)
+            err = (await environment.exec(f"tail -c 2000 {SEALED}/err.log", timeout_sec=60)).stdout or ""
+            raise RuntimeError(f"codex app-server turn failed ({code}): {(answer or {}).get('error')} {err[-800:]}")
+        for msg in records:
+            if msg.get("id") == rid and "error" in msg:
+                events.append({"type": "turn.failed", "error": {"message": str(msg["error"])}})
+            event = _app_event(msg, self._app_usage)
+            if event:
+                events.append(event)
+        (self._private / "logs").mkdir(parents=True, exist_ok=True)
+        (self._private / "logs" / f"codex-turn-{n:04d}.jsonl").write_text(
+            "".join(json.dumps(e) + "\n" for e in events), encoding="utf-8")
         return events
 
     def _publish(self) -> None:
@@ -257,6 +510,7 @@ class PrivateSnapshots:
 
 if hasattr(CodexStream, "options_model"):  # (Harbor 0.24, the Codex arms'; the CLM package's 0.16.1 has none)
     class RelayCodexOptions(CodexStream.options_model):  # (Harbor takes only declared kwargs)
+        turn_timeout: int = 3600
         relay_url: str = ""
         relay_trace: str = ""
         codex_auth: str = ""
@@ -269,6 +523,8 @@ if hasattr(CodexStream, "options_model"):  # (Harbor 0.24, the Codex arms'; the 
         """ContextBench's CodexStream, signed in with ChatGPT and sent through a Relay: the snapshots and
         the budget wall are what Relay forwarded."""
 
+        # (Codex's `sleep` tool: between operations a model may wait on it for good, and no message ever comes)
+        COMPAT_FLAGS = f"{CodexStream.COMPAT_FLAGS} --disable sleep_tool"
         options_model = RelayCodexOptions
 
         def __init__(self, *args: Any, relay_url: str = "", relay_trace: str = "", codex_auth: str = "",
@@ -287,14 +543,13 @@ if hasattr(CodexStream, "options_model"):  # (Harbor 0.24, the Codex arms'; the 
 
         async def _configure(self, environment: Any) -> None:
             model = (self.model_name or "").split("/")[-1]
-            toml = "\n".join([
-                "include_permissions_instructions = false", "include_apps_instructions = false",
-                "include_collaboration_mode_instructions = false", "include_environment_context = false",
-                f"model = {json.dumps(model)}",
-                f"model_context_window = {NEVER}", f"model_auto_compact_token_limit = {NEVER}",
-                f"openai_base_url = {json.dumps(self.relay_url)}",
-                f"stream_idle_timeout_ms = {int(self.cb_stream_idle_ms)}", "",
-                "[features]", "shell_snapshot = false  # (its snapshot is written by a command, which cannot write Codex's home)", ""])
+            toml = codex_toml({  # (shell_snapshot off: its snapshot is written by a command, which cannot write Codex's home)
+                "include_permissions_instructions": False, "include_apps_instructions": False,
+                "include_collaboration_mode_instructions": False, "include_environment_context": False,
+                "model": model, "model_reasoning_effort": EFFORT,
+                "model_context_window": NEVER, "model_auto_compact_token_limit": NEVER,
+                "openai_base_url": self.relay_url,  # (stream_idle_timeout_ms is a provider's setting: Codex's own default here)
+                "features": {"shell_snapshot": False}}, PURE_CODEX)
             home = self._REMOTE_CODEX_HOME.as_posix()
             await environment.exec(f"mkdir -p {home} {self._WORK} /logs/agent", env=self._env(), timeout_sec=60)
             await self._cb_put_text(environment, toml, f"{home}/config.toml")
@@ -338,6 +593,176 @@ if hasattr(CodexStream, "options_model"):  # (Harbor 0.24, the Codex arms'; the 
                 self._publish()
 
 
+    class HarnessOptions(RelayCodexOptions):
+        harness: str = "opencode"
+        harness_auth: str = ""
+
+    class HarnessStream(RelayCodexStream):
+        """RelayCodexStream with OpenCode or Claude Code in Codex's place (terminal_bench's releases, bound in): one
+        `opencode run --session` / `claude -p --resume` per message of the same session, its home and logs root's
+        alone, the model's commands as the host's user (the bash wrapper). OpenCode signs in with its own ChatGPT
+        login (`harness_auth`) and sends Responses to Relay; Claude Code sends Anthropic Messages to Relay, whose
+        upstream is the cell's gateway. The harness's own compaction is off: Relay holds the window. Snapshots and the
+        budget wall are what Relay forwarded, as for Codex; the turn's last shell command releases the next operation."""
+
+        options_model = HarnessOptions
+        HOME = "/root/cb_home"
+
+        def __init__(self, *args: Any, harness: str = "opencode", harness_auth: str = "", **kwargs: Any):
+            super().__init__(*args, **kwargs)
+            self.harness, self.harness_auth = harness, harness_auth
+
+        async def install(self, environment: Any) -> None:
+            binary = "opencode" if self.harness == "opencode" else "claude"
+            result = await environment.exec(f"{binary} --version", timeout_sec=120)
+            if result.return_code != 0:
+                raise RuntimeError(f"{binary} is not bound into the task: {result.stdout} {result.stderr}")
+
+        def _env(self) -> dict[str, str]:
+            if self.harness == "opencode":
+                return {"XDG_DATA_HOME": f"{self.HOME}/data", "XDG_CONFIG_HOME": f"{self.HOME}/config",
+                        "XDG_STATE_HOME": f"{self.HOME}/state", "XDG_CACHE_HOME": f"{self.HOME}/cache",
+                        "OPENCODE_DISABLE_MODELS_FETCH": "1", "OPENCODE_DISABLE_AUTOUPDATE": "1",
+                        "OPENCODE_DISABLE_LSP_DOWNLOAD": "true"}
+            return {"ANTHROPIC_BASE_URL": self.relay_url.removesuffix("/backend-api/codex"), "ANTHROPIC_API_KEY": "sk-relay-eval",
+                    "CLAUDE_CONFIG_DIR": f"{self.HOME}/claude", "IS_SANDBOX": "1", "DISABLE_AUTO_COMPACT": "1",
+                    "DISABLE_AUTOUPDATER": "1", "DISABLE_TELEMETRY": "1", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+                    "CLAUDE_CODE_MAX_RETRIES": "20", "API_TIMEOUT_MS": "1800000"}
+
+        async def _configure(self, environment: Any) -> None:
+            model = (self.model_name or "").split("/")[-1]
+            await environment.exec(f"mkdir -p {self.HOME}/data/opencode {self.HOME}/config/opencode {self.HOME}/claude "
+                                   f"{self._WORK} /logs/agent", timeout_sec=60)
+            if self.harness == "opencode":
+                config = {"$schema": "https://opencode.ai/config.json", "autoupdate": False, "share": "disabled",
+                          "model": f"openai/{model}", "small_model": f"openai/{model}",
+                          "provider": {"openai": {"options": {"baseURL": self.relay_url},
+                                                  "models": {model: {"options": {"reasoningEffort": EFFORT}}}}},
+                          "compaction": {"auto": False, "prune": False}}
+                await self._cb_put_text(environment, json.dumps(config), f"{self.HOME}/config/opencode/opencode.json")
+                await self._cb_put_text(environment, Path(self.harness_auth).read_text(), f"{self.HOME}/data/opencode/auth.json")
+            await _seal(self, environment, self.HOME)
+
+        async def _turn(self, environment: Any, prompt: str, n: int) -> list[dict[str, Any]]:
+            work = PurePosixPath(SEALED)
+            await self._cb_put_text(environment, prompt, str(work / "prompt.txt"))
+            model = (self.model_name or "").split("/")[-1]
+            if self.harness == "opencode":
+                head = (f"opencode run --format json --model openai/{shlex.quote(model)} --dangerously-skip-permissions"
+                        + (f" --session {shlex.quote(self.thread_id)}" if self.thread_id else ""))
+            else:
+                head = (f"claude -p --output-format stream-json --verbose --permission-mode bypassPermissions "
+                        f"--model {shlex.quote(model)} --effort {EFFORT}"
+                        + (f" --resume {shlex.quote(self.thread_id)}" if self.thread_id else ""))
+            log = work / f"{self.harness}-turn-{n:04d}.jsonl"
+            await environment.exec(  # (as RelayCodexStream's turn: the work directories handed over during it and after)
+                "umask 000; "
+                f"(while :; do {HANDOVER.format(uid=os.getuid(), gid=os.getgid())} >/dev/null 2>&1; sleep 5; done) & H=$!; "
+                f'{head} -- "$(cat {work / "prompt.txt"})" > {log} 2>&1 </dev/null; kill $H 2>/dev/null; wait $H 2>/dev/null; true',
+                env=self._env(), timeout_sec=self.cb_turn_timeout)
+            await environment.exec(HANDOVER.format(uid=os.getuid(), gid=os.getgid()), timeout_sec=300)
+            text = (await environment.exec(f"cat {log}", timeout_sec=300)).stdout or ""
+            (self._private / "logs").mkdir(parents=True, exist_ok=True)
+            (self._private / "logs" / log.name).write_text(text, encoding="utf-8")
+            records = []
+            for line in text.splitlines():
+                if line.strip().startswith("{"):
+                    try:
+                        records.append(json.loads(line))
+                    except json.JSONDecodeError:
+                        pass
+            events = _harness_events(self.harness, records)
+            for event in events:
+                if event.get("type") == "thread.started" and event.get("thread_id"):
+                    self.thread_id = event["thread_id"]
+            return events
+
+        def _forwarded(self) -> list[list[dict[str, Any]]]:
+            if self.harness == "opencode":
+                return super()._forwarded()  # (Responses, as Codex's)
+            if not self.relay_trace.exists():
+                return []
+            with self.relay_trace.open("rb") as stream:
+                stream.seek(self.trace_at)
+                data = stream.read()
+            end = data.rfind(b"\n") + 1
+            self.trace_at += end
+            out = []
+            for line in data[:end].splitlines():
+                record = json.loads(line)
+                if "items" not in record or not isinstance(record.get("body"), dict):
+                    continue
+                out.append(_anthropic_messages(record.get("forwarded") or record["body"]))
+            return out
+
+
+def _harness_events(harness: str, records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """OpenCode's `run --format json` or Claude Code's stream-json as the `codex exec --json` events CodexStream
+    reads: the session, each shell command with its exit code, a failed turn."""
+
+    events: list[dict[str, Any]] = []
+    if harness == "opencode":
+        for record in records:
+            part = record.get("part") or {}
+            if record.get("sessionID") and not events:
+                events.append({"type": "thread.started", "thread_id": record["sessionID"]})
+            state = part.get("state") or {}
+            if record.get("type") == "tool_use" and part.get("tool") == "bash" and state.get("status") in ("completed", "error"):
+                code = (state.get("metadata") or {}).get("exit")
+                events.append({"type": "item.completed", "item": {"type": "command_execution",
+                               "command": (state.get("input") or {}).get("command", ""),
+                               "exit_code": code if isinstance(code, int) else (1 if state.get("status") == "error" else 0)}})
+            elif record.get("type") == "error":
+                events.append({"type": "turn.failed", "error": {"message": json.dumps(record.get("error"))[:500]}})
+        return events
+    calls: dict[str, str] = {}
+    for record in records:
+        if record.get("type") == "system" and record.get("subtype") == "init" and record.get("session_id"):
+            events.append({"type": "thread.started", "thread_id": record["session_id"]})
+        content = (record.get("message") or {}).get("content")
+        for block in content if isinstance(content, list) else []:
+            if block.get("type") == "tool_use" and block.get("name") == "Bash":
+                calls[block.get("id")] = (block.get("input") or {}).get("command", "")
+            elif block.get("type") == "tool_result" and block.get("tool_use_id") in calls:
+                result = block.get("content")
+                result = result if isinstance(result, str) else "".join(
+                    p.get("text", "") for p in result or [] if isinstance(p, dict))
+                code = re.match(r"Exit code (\d+)", result or "")
+                events.append({"type": "item.completed", "item": {"type": "command_execution",
+                               "command": calls[block["tool_use_id"]],
+                               "exit_code": int(code.group(1)) if code else (1 if block.get("is_error") else 0)}})
+        if record.get("type") == "result" and record.get("is_error"):
+            events.append({"type": "turn.failed", "error": {"message": str(record.get("result"))[:500]}})
+    return events
+
+
+def _anthropic_messages(body: dict[str, Any]) -> list[dict[str, Any]]:
+    """An Anthropic Messages request as the chat messages ContextBench counts (as _codex_items for Responses)."""
+
+    system = body.get("system")
+    text = system if isinstance(system, str) else "\n".join(p.get("text", "") for p in system or [] if isinstance(p, dict))
+    out: list[dict[str, Any]] = [{"role": "system", "content": text}] if text else []
+    for message in body.get("messages") or []:
+        content = message.get("content")
+        if isinstance(content, str):
+            out.append({"role": message.get("role") or "user", "content": content})
+            continue
+        for block in content or []:
+            kind = block.get("type")
+            if kind == "text":
+                out.append({"role": message.get("role") or "user", "content": block.get("text", "")})
+            elif kind == "thinking" and block.get("thinking"):
+                out.append({"role": "assistant", "content": "", "reasoning_content": block["thinking"]})
+            elif kind == "tool_use":
+                out.append({"role": "assistant", "content": "", "tool_calls": [{"id": block.get("id", ""), "type": "function",
+                            "function": {"name": block.get("name", ""), "arguments": json.dumps(block.get("input") or {})}}]})
+            elif kind == "tool_result":
+                result = block.get("content")
+                result = result if isinstance(result, str) else "\n".join(
+                    p.get("text", "") for p in result or [] if isinstance(p, dict))
+                out.append({"role": "tool", "tool_call_id": block.get("tool_use_id", ""), "content": result or ""})
+    return out
+
 class OracleBase(PrivateSnapshots, ContextBenchAgent):
     """ContextBench's append-only loop, with the paper's base skill in its place (its snapshots out of the
     model's reach while it runs, as every other arm's: a model once read its own back from /logs/agent)."""
@@ -358,9 +783,14 @@ class OracleSummary(PrivateSnapshots, CodexStream):
     provider of its own, Codex summarizes locally with its own prompt, where the OpenAI provider
     compacts remotely into an encrypted item no snapshot can read) once the request reaches 75% of the
     budget as ContextBench counts it (Codex's count includes its tool definitions, OVERHEAD)."""
+    # (ar-val 11-18: Codex's `sleep` tool off as in RelayCodexStream: a model waited on it for 12 h for the next op)
+    COMPAT_FLAGS = f"{CodexStream.COMPAT_FLAGS} --disable sleep_tool"
 
-    def __init__(self, *args: Any, codex_auth: str = "", skill_text: str = "", family: str = "", **kwargs: Any):
-        super().__init__(*args, **kwargs)
+    def __init__(self, *args: Any, codex_auth: str = "", skill_text: str = "", family: str = "",
+                 context_budget_tokens: int = WINDOW, context_budget_reserve_tokens: int = RESERVE, **kwargs: Any):
+        # (ar-val 11-18: the harness's budget wall at WINDOW as for the Relay arms; CodexStream's default is 32768)
+        super().__init__(*args, context_budget_tokens=context_budget_tokens,
+                         context_budget_reserve_tokens=context_budget_reserve_tokens, **kwargs)
         self.codex_auth = codex_auth
         self.skill_text = Path(skill_text).read_text(encoding="utf-8") if skill_text else ""
         self.family = family
@@ -370,16 +800,16 @@ class OracleSummary(PrivateSnapshots, CodexStream):
 
     async def _configure(self, environment: Any) -> None:
         model = (self.model_name or "").split("/")[-1]
-        toml = "\n".join([
-            "include_permissions_instructions = false", "include_apps_instructions = false",
-            "include_collaboration_mode_instructions = false", "include_environment_context = false",
-            f"model = {json.dumps(model)}", 'model_provider = "chatgpt"',
-            f"model_context_window = {WINDOW + OVERHEAD}",
-            f"model_auto_compact_token_limit = {int(0.75 * WINDOW) + OVERHEAD}",
-            f"stream_idle_timeout_ms = {int(self.cb_stream_idle_ms)}", "",
-            "[model_providers.chatgpt]", 'name = "ChatGPT"', 'base_url = "https://chatgpt.com/backend-api/codex"',
-            'wire_api = "responses"', "requires_openai_auth = true", "",
-            "[features]", "shell_snapshot = false  # (its snapshot is written by a command, which cannot write Codex's home)", ""])
+        toml = codex_toml({  # (shell_snapshot off: its snapshot is written by a command, which cannot write Codex's home)
+            "include_permissions_instructions": False, "include_apps_instructions": False,
+            "include_collaboration_mode_instructions": False, "include_environment_context": False,
+            "model": model, "model_reasoning_effort": EFFORT, "model_provider": "chatgpt",
+            "model_context_window": WINDOW + OVERHEAD,
+            "model_auto_compact_token_limit": int(0.75 * WINDOW) + OVERHEAD,
+            "model_providers": {"chatgpt": {"name": "ChatGPT", "base_url": "https://chatgpt.com/backend-api/codex",
+                                            "wire_api": "responses", "requires_openai_auth": True,
+                                            "stream_idle_timeout_ms": int(self.cb_stream_idle_ms)}},  # (as CodexStream's)
+            "features": {"shell_snapshot": False}}, PURE_CODEX)
         home = self._REMOTE_CODEX_HOME.as_posix()
         await environment.exec(f"mkdir -p {home} {self._WORK} /logs/agent", env=self._env(), timeout_sec=60)
         await self._cb_put_text(environment, toml, f"{home}/config.toml")
@@ -392,11 +822,22 @@ class OracleSummary(PrivateSnapshots, CodexStream):
 
         home = self._REMOTE_CODEX_HOME.as_posix()
         name = f"*{self.thread_id}*" if self.thread_id else "*"
-        result = await environment.exec(f"cat \"$(ls -t {home}/sessions/*/*/*/rollout-{name}.jsonl | head -1)\"",
-                                        timeout_sec=300)
-        messages: list[dict[str, Any]] = []
-        system: list[dict[str, Any]] = []
-        for line in (result.stdout or "").splitlines():
+        state = getattr(self, "_roll", None) or {"path": None, "off": 0, "system": [], "messages": []}
+        head = (await environment.exec(f"f=\"$(ls -t {home}/sessions/*/*/*/rollout-{name}.jsonl | head -1)\"; "
+                                       f"echo \"$f\"; stat -c %s \"$f\"", timeout_sec=120)).stdout or ""
+        path, size = (head.splitlines() + ["", "0"])[:2]
+        if path != state["path"]:
+            state = {"path": path, "off": 0, "system": [], "messages": []}
+        size = int(size.strip() or 0)
+        result = await environment.exec(f"tail -c +{state['off'] + 1} {shlex.quote(path)} | head -c {max(0, size - state['off'])}",
+                                        timeout_sec=300) if size > state["off"] else None
+        data = (result.stdout or "") if result else ""
+        end = data.rfind("\n") + 1  # (a record still being written waits for the next look)
+        state["off"] += len(data[:end].encode("utf-8"))
+        self._roll = state
+        messages: list[dict[str, Any]] = state["messages"]
+        system: list[dict[str, Any]] = state["system"]
+        for line in data[:end].splitlines():
             try:
                 record = json.loads(line)
             except json.JSONDecodeError:
@@ -412,6 +853,7 @@ class OracleSummary(PrivateSnapshots, CodexStream):
                     {"role": "user", "content": str(payload.get("message") or "")}]
             elif kind == "response_item":
                 messages += _wrap._codex_items([payload])
+        state["system"], state["messages"] = system, messages
         return system + messages
 
     async def run(self, instruction: str, environment: Any, context: Any) -> None:
@@ -419,6 +861,17 @@ class OracleSummary(PrivateSnapshots, CodexStream):
             await super().run(with_skill(instruction, self.skill_text, self.family), environment, context)
         finally:
             self._publish()
+
+
+if hasattr(CodexStream, "options_model"):  # (Harbor 0.24 takes only declared kwargs, as RelayCodexOptions)
+    class OracleSummaryOptions(CodexStream.options_model):
+        codex_auth: str = ""
+        skill_text: str = ""
+        family: str = ""
+        context_budget_tokens: int = WINDOW
+        context_budget_reserve_tokens: int = RESERVE
+
+    OracleSummary.options_model = OracleSummaryOptions
 
 
 class _ChatAgent(PrivateSnapshots, ContextBenchAgent):

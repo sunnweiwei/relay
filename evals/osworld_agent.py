@@ -9,7 +9,7 @@ Configuration comes from the environment (the runner forks its workers, which in
     OSW_MODE      unset: the scaffold as it is (its own screenshot folding); else a MethodClient mode (below)
     OSW_STRATEGY  for `relay`: Relay's strategy (which tools the model gets: ACM's and folding's echo shell, CLM's bash)
     OSW_BUDGET    the context budget in tokens (the wall is the budget less 2,048, the model's own count)
-    OSW_LOG_DIR   where method_log.json goes (the method's calls, the wall)
+    OSW_LOG_DIR   where method_log.json goes (the method's calls, the wall, the model's count of each request)
     OSW_CTX_DIR, OSW_SANDBOX   relay with Relay's clm: the directory Relay writes the context file to, the sandbox
 
 ## Function calling
@@ -59,8 +59,13 @@ and tools they share: osworld.paper_modes):
   context file to (no network), since the scaffold has no shell of its own for the model to edit it with.
 
 Every arm: each GUI tool result ends with "[context: ~N/M tokens]" (the paper's readout) except where the method
-gives its own (relay ACM, CLM); the wall is the model's own count of the request (its reported prompt tokens):
-past budget - reserve, the run ends (the agent gets a terminate action).
+gives its own (relay ACM, CLM). N is what the model receives, on one ruler for every arm: the model's own count of
+the last request (its reported prompt tokens, which the bridge passes on; for relay, of what Relay forwarded) and
+this client's estimate of how the transcript changed since. The methods' own thresholds (Self-Compact's 37%,
+FoldAgent's over-budget message) stay on this client's estimate. The wall is the model's own count of the request:
+past budget - reserve, the run ends (the agent gets a terminate action); for relay it is recorded only, Relay
+holding the window before dispatch. method_log.json keeps the model's count of every request and its peak (for
+native_fold too).
 """
 
 from __future__ import annotations
@@ -210,7 +215,26 @@ def to_wire(messages: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[
 
 
 class FunctionCallClient(QwenClient):
-    """QwenClient sending declared tools and reading tool calls (no streaming)."""
+    """QwenClient sending declared tools and reading tool calls (no streaming). The model's count of each request
+    goes to method_log.json in OSW_LOG_DIR, with its peak (native_fold's only entry)."""
+
+    usage: dict[str, Any] | None = None
+    log_dir: Path | None = None
+
+    def _used(self, used: int) -> None:
+        if self.usage is None:
+            self.usage = {"kind": "usage", "peak": 0, "peak_request": 0, "prompt_tokens": []}
+            self.log = [self.usage]
+        self.usage["prompt_tokens"].append(used)
+        if used > self.usage["peak"]:
+            self.usage.update(peak=used, peak_request=len(self.usage["prompt_tokens"]))
+        self._write()
+
+    def _write(self) -> None:
+        directory = self.log_dir or (Path(os.environ["OSW_LOG_DIR"]) if os.environ.get("OSW_LOG_DIR") else None)
+        if directory:
+            directory.mkdir(parents=True, exist_ok=True)
+            (directory / "method_log.json").write_text(json.dumps(self.log, indent=1))
 
     def complete(self, payload: dict[str, Any]) -> Completion:
         messages, tool = to_wire(payload["messages"])
@@ -223,6 +247,8 @@ class FunctionCallClient(QwenClient):
                 response = self._openai_client().chat.completions.create(
                     model=payload.get("model", self.model), messages=messages, tools=[tool],
                     max_tokens=payload.get("max_tokens", 32768))
+                if isinstance(used := getattr(response.usage, "prompt_tokens", None), int):
+                    self._used(used)
                 message = response.choices[0].message
                 calls = []
                 for call in _field(message, "tool_calls") or []:
@@ -313,12 +339,13 @@ class MethodClient(FunctionCallClient):
         self.seen = 0  # agent wire messages already in the transcript
         self.task = ""
         self.walled = False
-        self.peak = 0
+        self.sent: tuple[int, int] | None = None  # (the model's count of the last request, this client's estimate of it)
+        self.usage = {"kind": "usage", "peak": 0, "peak_request": 0, "prompt_tokens": []}
         self.since, self.summaries, self.boundary = 0, 0, 2
         self.originals: dict[int, list[dict[str, str]]] = {}
         self.branch: tuple[int, str] | None = None  # (index of the branch call's result, description)
         self.warned = False  # (FoldAgent's over-budget message, once a branch)
-        self.log: list[dict[str, Any]] = []
+        self.log: list[dict[str, Any]] = [self.usage]
 
     def _tools(self, computer: dict[str, Any]) -> list[dict[str, Any]]:
         extra = {"acm": [MANAGE_TOOL, QUERY_TOOL], "folding": [BRANCH_TOOL, *([RETURN_TOOL] if self.branch else [])]}
@@ -361,21 +388,38 @@ class MethodClient(FunctionCallClient):
         response = self._call(messages, None, max_tokens)
         return THINK.sub("", response.choices[0].message.content or "").strip()
 
-    def _gauge(self) -> None:
-        """The readout after the newest GUI result (the paper's), unless the method has its own."""
+    def _gauge(self, fresh: int) -> None:
+        """The readout after the newest GUI result (the paper's), unless the method has its own; only on what arrived
+        from `fresh` on (a message already sent stays as it went)."""
 
         if self.mode == "relay" and self.strategy in ("acm", "clm"):
             return
-        for m in reversed(self.transcript):
+        for m in reversed(self.transcript[fresh:]):
             if m.get("role") == "tool":
-                note = {"type": "text", "text": f"[context: ~{tokens(self.transcript)}/{self.budget} tokens]"}
+                note = {"type": "text", "text": f"[context: ~{self._size()}/{self.budget} tokens]"}
                 m["content"] = [*m["content"], note] if isinstance(m["content"], list) else f"{m['content']}\n{note['text']}"
                 return
 
+    def _size(self) -> int:
+        """What the model receives next, on one ruler for every arm: the model's own count of the last request (for
+        relay, of what Relay forwarded: compacted, truncated, its notes and summaries in; not Relay's trace, which
+        holds every screenshot of every request), and this client's estimate of how much the transcript changed
+        since (what came; less what a method took out); before the first answer, the estimate alone. In the model's
+        tokens: Relay holds 128,000 in its own count, which charges a screenshot more (2,678 for 1920x1080, the model
+        ~2,450), so under Relay's hold this reads below the window."""
+
+        if self.sent is None:
+            return tokens(self.transcript)
+        used, counted = self.sent
+        return used + tokens(self.transcript) - counted
+
+    def _used(self, used: int) -> None:
+        self.sent = (used, tokens(self.transcript))
+        super()._used(used)
+
     def _record(self, kind: str, **data: Any) -> None:
         self.log.append({"kind": kind, "step": self.seen, **data})
-        self.log_dir.mkdir(parents=True, exist_ok=True)
-        (self.log_dir / "method_log.json").write_text(json.dumps(self.log, indent=1))
+        self._write()
 
     def complete(self, payload: dict[str, Any]) -> Completion:
         wire, computer = to_wire(payload["messages"])
@@ -383,9 +427,10 @@ class MethodClient(FunctionCallClient):
             return super().complete(payload)
         if self.walled:
             return Completion("", _xml({"action": "terminate", "status": "failure"}))
+        fresh = len(self.transcript)
         if not self.transcript or len(wire) < self.seen:  # (a new task)
             self.reset_state()
-            self.transcript, self.seen = copy.deepcopy(wire), len(wire)
+            self.transcript, self.seen, fresh = copy.deepcopy(wire), len(wire), 0
             self.task = next((m.get("content") for m in wire if m.get("role") == "user"), "")
             self.task = " ".join(str(p.get("text") or "") for p in self.task) if isinstance(self.task, list) else str(self.task)
         else:
@@ -393,7 +438,7 @@ class MethodClient(FunctionCallClient):
             self.transcript += copy.deepcopy(wire[self.seen:])
             self.seen = len(wire)
             self.since += 1
-        self._gauge()
+        self._gauge(fresh)
         if self.mode == "self_compact":
             self._probe()
         if self.mode == "folding" and self.branch and not self.warned and tokens(self.transcript) > self.budget - self.reserve:
@@ -402,11 +447,20 @@ class MethodClient(FunctionCallClient):
         for _ in range(INNER_LIMIT):
             response = self._call(self.transcript, self._tools(computer), payload.get("max_tokens", 32768))
             used = response.usage.prompt_tokens
-            self.peak = max(self.peak, used)
+            self._used(used)
             if used > self.budget - self.reserve:
-                self.walled = True
-                self._record("budget_wall", prompt_tokens=used)
-                return Completion("", _xml({"action": "terminate", "status": "failure"}))
+                # Relay holds the window before it sends (its strict count, which charges a screenshot more than
+                # the model does, the strategy forced and then the oldest groups truncated past it; the headroom
+                # arm, as terminal_bench's: compaction on the size the upstream reports), as it does for every
+                # other benchmark's relay arms, which have no wall: a request past the wall here is recorded and
+                # gone on. The arms without Relay's window (none, the native ones) end at the wall, on the
+                # model's own count, as before.
+                if self.mode == "relay":
+                    self._record("past_wall", prompt_tokens=used)
+                else:
+                    self.walled = True
+                    self._record("budget_wall", prompt_tokens=used)
+                    return Completion("", _xml({"action": "terminate", "status": "failure"}))
             message = response.choices[0].message
             text = (message.content or "").strip()
             calls = [c.model_dump() for c in message.tool_calls or []]

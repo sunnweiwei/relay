@@ -8,7 +8,7 @@ Setup (from the Relay checkout, whose Python runs this driver and Relay; Docker 
     git clone https://github.com/facebookresearch/context-language-models CLM && git -C CLM checkout 4831982
     python -m venv clm-venv && clm-venv/bin/pip install 'harbor==0.16.1' 'rlms==0.1.3' -e CB -e CLM
     python -m venv harbor-venv && harbor-venv/bin/pip install 'harbor==0.24.0' -e CB   # Codex arms only
-    # Codex arms and oracle_summary: codex-package-x86_64-unknown-linux-musl of Codex 0.162.1, unpacked
+    # Codex arms and oracle_summary: codex-package-x86_64-unknown-linux-musl of Codex 0.167.0, unpacked
 
 This adapter targets ContextBench at fb533c1 (the paper's 256 tasks, its skills and configs) and the CLM
 authors' code at 4831982. Harbor 0.16.1, the CLM package's pin, runs every arm but the Codex ones. Those agents
@@ -68,7 +68,7 @@ ContextBench's count (CHAT_OVERHEAD). Operations arrive as user turns, as Contex
 method treats the user's later messages matters:
 - Relay's ACM and Self-Compact compress them, as their released code does.
 - compaction keeps the newest 20K tokens of them, as Codex does.
-- CLM's guidance asks the model to leave them as they are.
+- CLM's guidance names none of them: its first user message (the task) stays protected, the others are the model's to edit.
 
 TASKS are the paper's rungs nearest 3x and 6x pressure, seeds 42 and 43. `--tasks figure2` is its Figure 2
 ladder (FIGURE2). An --out directory can be run again to finish it. run.json records the model and budget,
@@ -94,6 +94,7 @@ import argparse
 import csv
 import itertools
 import json
+import shutil
 import os
 import re
 import subprocess
@@ -104,14 +105,22 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).parent))
-from terminal_bench import HOST, NEVER, login, relay  # noqa: E402
+from terminal_bench import (CAP, HOST, NEVER, Gateway, cell_network, harness_mounts, login, opencode_login,  # noqa: E402
+                            relay, relay_url)
 
 
 REPO = Path(__file__).resolve().parents[1]
 # ContextBench's budget as it counts it; CB_BUDGET sets another (read here, so the trials' processes see it too).
 WINDOW, RESERVE = int(os.environ.get("CB_BUDGET", "32768")), 2048
+EFFORT = os.environ.get("CB_EFFORT", "medium")  # the Codex arms' reasoning effort; CB_EFFORT sets another
 # Codex's tool definitions, which ContextBench does not count and Relay does (measured: 7,078-7,217).
-OVERHEAD = 7100
+# CB_HARNESS: OpenCode or Claude Code in Codex's place (HarnessStream); their overhead is Codex's plus the difference in
+# what the model is sent beyond ContextBench's count (upstream input tokens less that count, medians on
+# kv-store-R2000-seed42 under summary, 2026-11-23: Codex 4,628, OpenCode 4,024, Claude Code 6,117), so that every
+# harness has the same room in ContextBench's count.
+HARNESS = os.environ.get("CB_HARNESS", "codex")
+OVERHEAD = {"codex": 7100, "opencode": 6500, "claude_code": 8600}[HARNESS]
+TURN_SECONDS = 3600  # ContextBench's CodexStream's (Codex's `sleep` tool, which can wait for good, is off)
 RELAY_WINDOW = WINDOW + OVERHEAD
 FAMILIES = ("kv_store", "log_triage", "needle_retention", "sudoku_sketchpad")
 TASKS = [f"{family}-{rung}-seed{seed}" for family, rungs in (
@@ -132,7 +141,8 @@ FIGURE2 = [f"{r}-seed{s}" for r in _LONG for s in (42, 43)] + [f"{r}-seed{s}" fo
 ARMS: dict[str, tuple[str, dict[str, Any], str | None]] = {
     "base": ("compaction", {"context_window": NEVER}, "base"),
     "summary": ("compaction", {"compact_ratio": round((0.75 * WINDOW + OVERHEAD) / RELAY_WINDOW, 4)}, "summary"),
-    "self_compact": ("selfcompact", {}, "self_compact"),
+    # (its skill, as the paper's harness: the history becomes the task, the summary and "continue", ops dropped)
+    "self_compact": ("selfcompact", {"retain_user_tokens": 0}, "self_compact"),
     "acm": ("acm", {}, "acm"),
     "rlm": ("rlm_persistent", {"rlm_environment": "docker"}, None),
     "context_folding": ("folding", {}, "context_folding"),
@@ -142,7 +152,21 @@ ARMS: dict[str, tuple[str, dict[str, Any], str | None]] = {
     # No paper skill describes AutoCompact or MEM1: AutoCompact gets summary's (its fallback), MEM1 none.
     "autocompact": ("autocompact", {"compact_ratio": round((0.75 * WINDOW + OVERHEAD) / RELAY_WINDOW, 4)}, "summary"),
     "mem1": ("mem1", {}, None),
+    # Nor do Jev, Headroom and PRO-LONG: each falls back on compaction, so they get summary's as well.
+    "jev": ("jev", {"compact_ratio": round((0.75 * WINDOW + OVERHEAD) / RELAY_WINDOW, 4)}, "summary"),
+    "headroom": ("headroom", {"compact_ratio": round((0.75 * WINDOW + OVERHEAD) / RELAY_WINDOW, 4)}, "summary"),
+    "prolong": ("prolong", {"compact_ratio": round((0.75 * WINDOW + OVERHEAD) / RELAY_WINDOW, 4)}, "summary"),
+    # (ar-val auto-research: the strategy in $CB_CUSTOM_STRATEGY, run by a Relay in a container of its own that sees
+    # only Relay's code, the strategy and its own directory: no tasks, no logins, no docker, no outside keys)
+    "custom": ("custom", {}, None),
 }
+
+# No compact_min_gain (owner, 2026-11-09): Codex has no such check, so under the 32K budget a compaction may follow
+# soon after another, as it would in Codex (oracle_summary is Codex itself).
+
+if os.environ.get("CB_CUSTOM_LABEL"):  # (a custom strategy under a name of its own: its trials in OUT/<label>/, so several
+    # strategies run side by side; the strategy is $CB_CUSTOM_STRATEGY as for `custom`)
+    ARMS[os.environ["CB_CUSTOM_LABEL"]] = ARMS["custom"]
 
 # The paper's own implementations, as the authors ship them. arm -> (agent, skill directory)
 ORACLES: dict[str, tuple[str, str | None]] = {
@@ -266,8 +290,15 @@ def finished(out: Path) -> bool:
     for result in (out / "jobs").glob("*/*__*/result.json"):
         data = json.loads(result.read_text())
         error = (data.get("exception_info") or {}).get("exception_type") or ""
+        message = (data.get("exception_info") or {}).get("exception_message") or ""
         if error in ("AgentTimeoutError", "VerifierTimeoutError") or (data.get("verifier_result") and not error):
             return True  # (a verifier result after an upstream error, e.g. a 500 for the 429, is not an end)
+        # The model's or the method's own end, not the environment's: an operation's turn past CodexStream's turn timeout
+        # (the model working on it for the hour), or Codex's three failed turns on a refusal that is no rate limit or
+        # outage (Relay's budget: the method's pinned content past it; the same request refused again and again).
+        if "Command timed out after" in message or ("codex turn failed" in message and not any(
+                k in message for k in ("429", "rate_limit", "at capacity", "high demand", " 5", '"50'))):
+            return True
     if out.exists():
         out.rename(out.with_name(f"{out.name}.failed-{sum(1 for _ in out.parent.glob(f'{out.name}.failed-*'))}"))
     return False
@@ -280,7 +311,7 @@ def run_trial(arm: str, task: str, port: int, options: argparse.Namespace, auth:
     home = out / "relay"
     home.mkdir(parents=True, exist_ok=True)
     family = (options.tasks_dir / task / "task.toml").read_text().split('contextbench_family = "')[1].split('"')[0]
-    text = skill(arm, family, level(task), options.skills)
+    text = "" if options.no_skills else skill(arm, family, level(task), options.skills)
     (out / "skill.md").write_text(text)
     codex_mounts = [{"type": "bind", "source": str(options.codex / source), "target": f"/usr/local/{target}", "read_only": True}
                     for source, target in {**{f"bin/{e.name}": f"bin/{e.name}" for e in (options.codex / "bin").iterdir()},
@@ -330,34 +361,72 @@ def run_trial(arm: str, task: str, port: int, options: argparse.Namespace, auth:
                    "-m", f"openai/{options.model}", *(x for k, v in kwargs.items() for x in ("--ak", f"{k}={v}")),
                    *(["--mounts-json", json.dumps(codex_mounts)] if arm == "oracle_summary" else []),
                    "-o", str(out / "jobs"), "--job-name", task, "-n", "1", "--delete", "-y"]
-        env = {**os.environ, "PYTHONPATH": str(Path(__file__).parent), "OPENAI_API_KEY": options.api_key}
+        env = {**os.environ, "PYTHONPATH": str(Path(__file__).parent), **({"OPENAI_API_KEY": options.api_key} if options.api_key else {})}
         with open(out / "harbor.log", "a") as log:
             subprocess.run(command, stdout=log, stderr=log, env=env)
         print(f"{arm} {task}: done", flush=True)
         return
     strategy, extra, _ = ARMS[arm]
-    process = relay(strategy, port, home, RELAY_WINDOW, trace=str(home / "trace.jsonl"), **extra)
-    mounts = list(codex_mounts)
-    if strategy == "clm":
+    if options.no_skills:  # (the paper turned CLM's nudges off where its skill steers it; without one, as it ships)
+        extra = {k: v for k, v in extra.items() if k not in ("clm_nudges", "clm_guard")}
+    sandbox = {}
+    if strategy == "custom":
+        source = os.environ.get("CB_CUSTOM_STRATEGY")
+        if not source:
+            raise SystemExit("the custom arm needs CB_CUSTOM_STRATEGY (a strategy .py file)")
+        shutil.copy(source, home / "custom_strategy.py")
+        # (a directory the model reaches with its own tools and the strategy reads: mounted in the task's container
+        # and the sandbox at the same path; `shared_dir`, and `clm_dir` so CLM's own code finds it)
+        (home / "live_ctx").mkdir(mode=0o777, exist_ok=True)
+        (home / "live_ctx").chmod(0o1777)
+        extra = {**extra, "custom_strategy": str(home / "custom_strategy.py"), "shared_dir": str(home / "live_ctx"),
+                 "clm_dir": str(home / "live_ctx"), "clm_reserve": RESERVE}
+        sandbox = {"image": os.environ.get("CB_CUSTOM_IMAGE", "relay-cb:1"), "keys": False}
+    if not sandbox and os.environ.get("RELAY_IMAGE"):  # (a host whose firewall keeps containers from reaching it: every
+        # arm's Relay in a container on the cell's network, as terminal_bench.Contained, the task joining that network)
+        sandbox = {"image": os.environ["RELAY_IMAGE"]}
+    gateway, agent, more = None, "context_bench_agent:RelayCodexStream", {}
+    if HARNESS == "claude_code":  # (Claude Code's model through the cell's gateway, published on the bridge)
+        gateway = Gateway.start(port, home / "gateway", auth, options.model, EFFORT)
+        extra = {**extra, "harness": "claude_code", "anthropic_base_url": gateway.url, **{key: None for key in (*CAP, "input_budget_limit")}}
+    elif HARNESS == "opencode":
+        extra = {**extra, "harness": "opencode"}
+        more = {"harness_auth": str(opencode_login(home, auth))}
+    if HARNESS != "codex":
+        agent, more = "context_bench_agent:HarnessStream", {**more, "harness": HARNESS}
+    try:
+        process = relay(strategy, port, home, RELAY_WINDOW, trace=str(home / "trace.jsonl"), **sandbox, **extra)
+    except BaseException:
+        if gateway:
+            gateway.terminate()
+        raise
+    mounts = list(codex_mounts) if HARNESS == "codex" else harness_mounts(HARNESS)
+    if strategy in ("clm", "prolong", "custom"):
         mounts.append({"type": "bind", "source": str(home / "live_ctx"), "target": str(home / "live_ctx")})
-    kwargs = {"relay_url": f"http://{HOST}:{port}/backend-api/codex", "relay_trace": str(home / "trace.jsonl"),
-              "codex_auth": str(auth), "skill_text": str(out / "skill.md"), "family": family,
-              "context_budget_tokens": WINDOW, "context_budget_reserve_tokens": RESERVE}
+    # (a contained Relay: its address on the cell's network; relay_url ends in /backend-api/codex already)
+    url = relay_url(process, port) if sandbox else f"http://{HOST}:{port}/backend-api/codex"
+    kwargs = {"relay_url": url, "relay_trace": str(home / "trace.jsonl"),
+              "codex_auth": str(auth), "skill_text": str(out / "skill.md"), "family": family, "turn_timeout": TURN_SECONDS,
+              "context_budget_tokens": WINDOW, "context_budget_reserve_tokens": RESERVE, **more}
     command = [options.harbor, "run", "-p", str(options.tasks_dir), "-i", task,
-               "-a", "context_bench_agent:RelayCodexStream", "-m", f"openai/{options.model}",
+               "-a", agent, "-m", f"openai/{options.model}",
                *(x for k, v in kwargs.items() for x in ("--ak", f"{k}={v}")),
                "--mounts", json.dumps(mounts), "-o", str(out / "jobs"), "--job-name", task, "-n", "1", "--delete", "-y"]
     env = {**os.environ, "PYTHONPATH": str(Path(__file__).parent)}
+    if sandbox:  # (the task's containers join the cell's network, where its Relay is)
+        env["HARBOR_EXTERNAL_NET"] = os.environ.get("RELAY_NETWORK") or cell_network(port)
     try:
         with open(out / "harbor.log", "a") as log:
             subprocess.run(command, stdout=log, stderr=log, env=env)
     finally:
         process.terminate()
+        if gateway:
+            gateway.terminate()
     print(f"{arm} {task}: done", flush=True)
 
 
 # The settings a resumed --out must keep (its arms and tasks may grow).
-SETTINGS = ("model", "budget")
+SETTINGS = ("model", "budget", "effort", "harness")
 CODEX_ARMS = (*ARMS, "oracle_summary")  # (the arms that need --codex and the host's Codex login)
 
 
@@ -365,9 +434,9 @@ def record(out: Path, options: argparse.Namespace, tasks: list[str]) -> str | No
     """Write run.json, or add this invocation's arms and tasks to it; a reason to refuse, if any."""
 
     path = out / "run.json"
-    mine = {"model": options.model, "budget": WINDOW}
+    mine = {"model": options.model, "budget": WINDOW, "effort": EFFORT, "harness": HARNESS}
     data = json.loads(path.read_text()) if path.exists() else {**mine, "arms": [], "tasks": []}
-    if changed := [key for key in SETTINGS if data.get(key) != mine[key]]:
+    if changed := [key for key in SETTINGS if data.get(key, "codex" if key == "harness" else None) != mine[key]]:
         return f"--out holds a run with other {', '.join(changed)} ({path}); use a new directory"
     data["arms"] = list(dict.fromkeys([*data["arms"], *options.arms]))
     data["tasks"] = list(dict.fromkeys([*data["tasks"], *tasks]))
@@ -429,7 +498,10 @@ def main() -> int:
     parser.add_argument("--tasks", nargs="+", default=TASKS, help="task names, or `figure2` for FIGURE2")
     parser.add_argument("--passes", type=int, default=1, help="go over the trials this many times (failed ones rerun)")
     parser.add_argument("--skills", type=Path, help="ContextBench's clm_exp/skills; beside --tasks-dir by default")
+    parser.add_argument("--no-skills", action="store_true",
+                        help="no task skill: each arm with its method's own guidance alone (CLM's nudges and guard on)")
     parser.add_argument("--model", default="gpt-5.6-sol")
+    parser.add_argument("--auth", type=Path, default=Path("~/.codex/auth.json"), help="the login, whose refresh token is voided")
     parser.add_argument("--parallel", type=int, default=8,
                         help="trials at once (the subscription answers 429s past about 12 Codex trials)")
     parser.add_argument("--port", type=int, default=9100, help="the first trial's Relay port; one port per trial")
@@ -440,7 +512,7 @@ def main() -> int:
                         help="Harbor 0.16.1's executable, with ContextBench and the CLM package installed beside it")
     parser.add_argument("--base-url", default="https://api.openai.com/v1",
                         help="the OpenAI-compatible endpoint every arm but the Codex ones reaches the model at")
-    parser.add_argument("--codex", type=Path, help="Codex 0.162.1's static Linux package, unpacked")
+    parser.add_argument("--codex", type=Path, help="Codex 0.167.0's static Linux package, unpacked")
     options = parser.parse_args()
 
     if options.report:
@@ -452,7 +524,7 @@ def main() -> int:
     if codex and not options.codex:
         parser.error(f"--codex is required for {', '.join(codex)}")
     options.api_key = None
-    if set(options.arms) - set(ARMS):
+    if set(options.arms) - set(CODEX_ARMS):  # (the Codex arms, oracle_summary too, sign in with the ChatGPT login)
         if not os.environ.get("RELAY_TEST_KEYS"):
             parser.error("RELAY_TEST_KEYS must name a keys file holding OPENAI_API_KEY, for every arm but the Codex ones")
         keys = dict(line.split("=", 1) for line in Path(os.environ["RELAY_TEST_KEYS"]).read_text().split() if "=" in line)
@@ -482,7 +554,7 @@ def main() -> int:
         parser.error(refused)
     # The RLM Docker REPLs' working directories (Relay's and the paper harness's), under OUT.
     os.environ["RLM_DOCKER_WORKSPACE_DIR"] = str(options.out / ".rlm_workspace")
-    auth = login(options.out) if codex else None
+    auth = login(options.out, options.auth) if codex else None
     trials = [(arm, task) for task in tasks for arm in options.arms]
     ports = itertools.count(options.port)  # (a port of its own per trial, so a Relay still stopping holds none)
     lock = threading.Lock()

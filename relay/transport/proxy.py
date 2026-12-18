@@ -100,6 +100,8 @@ def budget_from_settings() -> InputBudget | None:
 
 def strategy_from_settings() -> Strategy:
     name = settings.value("strategy", "compaction")
+    if name == "custom":  # (ar-val auto-research: a strategy class from a file, written against relay.strategies.base)
+        return _custom_strategy(settings.value("custom_strategy"))
     if name not in STRATEGIES:
         raise ValueError(f"unknown strategy {name!r}: one of {', '.join(STRATEGIES)}")
     return STRATEGIES[name].from_settings()
@@ -541,3 +543,29 @@ def _json(content: bytes) -> Any:
         return json.loads(content)
     except (json.JSONDecodeError, UnicodeDecodeError):
         return None
+
+
+def _custom_strategy(path: str | None) -> Strategy:
+    """The strategy in `path`: its module's STRATEGY (a class or instance), else its one class with `plan` and `name`;
+    built with `from_settings()` when the class has it, else with no arguments."""
+
+    import importlib.util
+
+    if not path:
+        raise ValueError("strategy=custom needs custom_strategy (a .py file)")
+    import sys
+
+    spec = importlib.util.spec_from_file_location("relay_custom_strategy", path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module  # (registered first: dataclasses and pickling look the module up there)
+    spec.loader.exec_module(module)
+    found = getattr(module, "STRATEGY", None)
+    if found is None:
+        classes = [v for v in vars(module).values() if isinstance(v, type) and v.__module__ == module.__name__
+                   and callable(getattr(v, "plan", None)) and isinstance(getattr(v, "name", None), str)]
+        if len(classes) != 1:
+            raise ValueError(f"{path}: define STRATEGY, or exactly one class with `name` and `plan` (found {len(classes)})")
+        found = classes[0]
+    if isinstance(found, type):
+        return found.from_settings() if callable(getattr(found, "from_settings", None)) else found()
+    return found
