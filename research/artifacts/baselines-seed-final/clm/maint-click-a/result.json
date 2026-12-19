@@ -1,0 +1,40 @@
+{
+ "task": "maint-click-a",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 12,
+ "ops_total": 12,
+ "turns": 12,
+ "peak_context_tokens": 59621,
+ "minutes": 26.8,
+ "cost_usd": 0.1615,
+ "agent_cost_usd": 0.1543,
+ "strategy_cost_usd": 0.0072,
+ "strategy_calls": 2,
+ "tokens": {
+  "input": 6336341,
+  "cached_input": 5690496,
+  "output": 65664,
+  "strategy_input": 66848,
+  "strategy_cached_input": 7808,
+  "strategy_output": 2484
+ },
+ "score": 0.4537,
+ "grader": "tickets",
+ "per_ticket": {
+  "T01": 0.0,
+  "T02": 1.0,
+  "T03": 0.0,
+  "T04": 0.25,
+  "T05": 0.0,
+  "T06": 1.0,
+  "T07": 0.0,
+  "T08": 0.6667,
+  "T09": 1.0,
+  "T10": 0.0,
+  "T11": 0.0,
+  "T12": 1.0,
+  "T00-regression": 0.9813
+ },
+ "arm": "clm"
+}

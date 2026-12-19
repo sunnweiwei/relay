@@ -1,0 +1,10 @@
+{
+ "task": "dalance__svlint.98e84ce",
+ "rep": 1,
+ "score": 0.4268,
+ "cost_usd": 0.6052,
+ "agent_cost_usd": 0.5998,
+ "minutes": 120.0,
+ "ended": "AgentTimeoutError",
+ "arm": "clm"
+}

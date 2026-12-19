@@ -1,0 +1,32 @@
+{
+ "task": "maint-markdown-b",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 4,
+ "ops_total": 4,
+ "turns": 4,
+ "peak_context_tokens": 32614,
+ "minutes": 6.9,
+ "cost_usd": 0.0161,
+ "agent_cost_usd": 0.0161,
+ "strategy_cost_usd": 0.0,
+ "strategy_calls": 0,
+ "tokens": {
+  "input": 799253,
+  "cached_input": 741888,
+  "output": 5842,
+  "strategy_input": 0,
+  "strategy_cached_input": 0,
+  "strategy_output": 0
+ },
+ "score": 0.8,
+ "grader": "tickets",
+ "per_ticket": {
+  "T01": 0.0,
+  "T02": 1.0,
+  "T03": 1.0,
+  "T04": 1.0,
+  "T00-regression": 1.0
+ },
+ "arm": "compaction"
+}

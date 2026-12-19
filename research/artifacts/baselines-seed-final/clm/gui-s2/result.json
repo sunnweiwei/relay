@@ -1,0 +1,375 @@
+{
+ "task": "gui-s2",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 40,
+ "ops_total": 40,
+ "turns": 40,
+ "peak_context_tokens": 23010,
+ "minutes": 65.4,
+ "cost_usd": 0.4306,
+ "agent_cost_usd": 0.4306,
+ "strategy_cost_usd": 0.0,
+ "strategy_calls": 0,
+ "tokens": {
+  "input": 25153611,
+  "cached_input": 23617280,
+  "output": 81638,
+  "strategy_input": 0,
+  "strategy_cached_input": 0,
+  "strategy_output": 0
+ },
+ "grader": "grade.py",
+ "score": 0.9744,
+ "changes_right": 27,
+ "changes": 27,
+ "answers_right": 11,
+ "answers": 12,
+ "unrequested_edits": 0,
+ "change_details": [
+  {
+   "request": 1,
+   "ent": "customers",
+   "id": "C1077",
+   "field": "tier",
+   "value": "Platinum",
+   "got": "Platinum",
+   "right": true
+  },
+  {
+   "request": 3,
+   "ent": "customers",
+   "id": "C1014",
+   "field": "email",
+   "value": "billing2@stoneanalytics.com",
+   "got": "billing2@stoneanalytics.com",
+   "right": true
+  },
+  {
+   "request": 4,
+   "ent": "customers",
+   "id": "C1083",
+   "field": "email",
+   "value": "team@lumenhealth.com",
+   "got": "team@lumenhealth.com",
+   "right": true
+  },
+  {
+   "request": 6,
+   "ent": "tickets",
+   "id": "T374",
+   "field": "assignee",
+   "value": "Priya",
+   "got": "Priya",
+   "right": true
+  },
+  {
+   "request": 7,
+   "ent": "customers",
+   "id": "C1047",
+   "field": "phone",
+   "value": "(731) 555-2114",
+   "got": "(731) 555-2114",
+   "right": true
+  },
+  {
+   "request": 8,
+   "ent": "customers",
+   "id": "C1071",
+   "field": "phone",
+   "value": "(439) 555-7874",
+   "got": "(439) 555-7874",
+   "right": true
+  },
+  {
+   "request": 9,
+   "ent": "customers",
+   "id": "C1083",
+   "field": "phone",
+   "value": "(369) 555-7227",
+   "got": "(369) 555-7227",
+   "right": true
+  },
+  {
+   "request": 11,
+   "ent": "customers",
+   "id": "C1099",
+   "field": "email",
+   "value": "finance@bluehealth.com",
+   "got": "finance@bluehealth.com",
+   "right": true
+  },
+  {
+   "request": 13,
+   "ent": "customers",
+   "id": "C1041",
+   "field": "tier",
+   "value": "Gold",
+   "got": "Gold",
+   "right": true
+  },
+  {
+   "request": 14,
+   "ent": "tickets",
+   "id": "T488",
+   "field": "status",
+   "value": "Resolved",
+   "got": "Resolved",
+   "right": true
+  },
+  {
+   "request": 16,
+   "ent": "customers",
+   "id": "C1099",
+   "field": "phone",
+   "value": "(216) 555-1856",
+   "got": "(216) 555-1856",
+   "right": true
+  },
+  {
+   "request": 19,
+   "ent": "tickets",
+   "id": "T485",
+   "field": "status",
+   "value": "Resolved",
+   "got": "Resolved",
+   "right": true
+  },
+  {
+   "request": 20,
+   "ent": "tickets",
+   "id": "T375",
+   "field": "assignee",
+   "value": "Yuki",
+   "got": "Yuki",
+   "right": true
+  },
+  {
+   "request": 21,
+   "ent": "customers",
+   "id": "C1071",
+   "field": "city",
+   "value": "Denver",
+   "got": "Denver",
+   "right": true
+  },
+  {
+   "request": 22,
+   "ent": "tickets",
+   "id": "T489",
+   "field": "assignee",
+   "value": "Marco",
+   "got": "Marco",
+   "right": true
+  },
+  {
+   "request": 23,
+   "ent": "orders",
+   "id": "O5385",
+   "field": "status",
+   "value": "Shipped",
+   "got": "Shipped",
+   "right": true
+  },
+  {
+   "request": 25,
+   "ent": "customers",
+   "id": "C1047",
+   "field": "tier",
+   "value": "Silver",
+   "got": "Silver",
+   "right": true
+  },
+  {
+   "request": 26,
+   "ent": "customers",
+   "id": "C1001",
+   "field": "phone",
+   "value": "(451) 555-7552",
+   "got": "(451) 555-7552",
+   "right": true
+  },
+  {
+   "request": 28,
+   "ent": "customers",
+   "id": "C1075",
+   "field": "tier",
+   "value": "Bronze",
+   "got": "Bronze",
+   "right": true
+  },
+  {
+   "request": 30,
+   "ent": "customers",
+   "id": "C1077",
+   "field": "email",
+   "value": "team@ironmotors.com",
+   "got": "team@ironmotors.com",
+   "right": true
+  },
+  {
+   "request": 31,
+   "ent": "customers",
+   "id": "C1140",
+   "field": "phone",
+   "value": "(293) 555-4901",
+   "got": "(293) 555-4901",
+   "right": true
+  },
+  {
+   "request": 32,
+   "ent": "tickets",
+   "id": "T442",
+   "field": "status",
+   "value": "Resolved",
+   "got": "Resolved",
+   "right": true
+  },
+  {
+   "request": 33,
+   "ent": "customers",
+   "id": "C1047",
+   "field": "email",
+   "value": "billing2@vistatextiles.com",
+   "got": "billing2@vistatextiles.com",
+   "right": true
+  },
+  {
+   "request": 34,
+   "ent": "tickets",
+   "id": "T422",
+   "field": "status",
+   "value": "Resolved",
+   "got": "Resolved",
+   "right": true
+  },
+  {
+   "request": 35,
+   "ent": "tickets",
+   "id": "T313",
+   "field": "status",
+   "value": "Resolved",
+   "got": "Resolved",
+   "right": true
+  },
+  {
+   "request": 36,
+   "ent": "tickets",
+   "id": "T370",
+   "field": "assignee",
+   "value": "Omar",
+   "got": "Omar",
+   "right": true
+  },
+  {
+   "request": 38,
+   "ent": "customers",
+   "id": "C1072",
+   "field": "email",
+   "value": "ops@ironbakery.com",
+   "undone_by": 40,
+   "got": "ops@ironbakery.com",
+   "right": true
+  }
+ ],
+ "answer_details": [
+  {
+   "key": "Q000",
+   "value": "Q000=2;",
+   "request": 2,
+   "got": "Q000=2;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q001",
+   "value": "Q001=0;",
+   "request": 5,
+   "got": "Q001=0;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q002",
+   "value": "Q002=ops@stoneanalytics.com;",
+   "request": 10,
+   "got": "Q002=ops@stoneanalytics.com;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q003",
+   "value": "Q003=Bronze;",
+   "request": 12,
+   "got": "Q003=Bronze;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q004",
+   "value": "Q004=Denver;",
+   "request": 15,
+   "got": null,
+   "right": false,
+   "delivered": true
+  },
+  {
+   "key": "Q005",
+   "value": "Q005=Richmond;",
+   "request": 17,
+   "got": "Q005=Richmond;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q006",
+   "value": "Q006=(711) 555-2557;",
+   "request": 18,
+   "got": "Q006=(711) 555-2557;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q007",
+   "value": "Q007=0;",
+   "request": 24,
+   "got": "Q007=0;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q008",
+   "value": "Q008=Waiting;",
+   "request": 27,
+   "got": "Q008=Waiting;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q009",
+   "value": "Q009=$1950.16;",
+   "request": 29,
+   "got": "Q009=$1950.16;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q010",
+   "value": "Q010=(761) 555-8819;",
+   "request": 37,
+   "got": "Q010=(761) 555-8819;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q011",
+   "value": "Q011=ops@stoneanalytics.com;",
+   "request": 39,
+   "got": "Q011=ops@stoneanalytics.com;",
+   "right": true,
+   "delivered": true
+  }
+ ],
+ "unrequested": [],
+ "arm": "clm"
+}

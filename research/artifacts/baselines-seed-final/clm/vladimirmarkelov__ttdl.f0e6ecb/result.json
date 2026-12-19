@@ -1,0 +1,10 @@
+{
+ "task": "vladimirmarkelov__ttdl.f0e6ecb",
+ "rep": 1,
+ "score": 0.218,
+ "cost_usd": 0.5671,
+ "agent_cost_usd": 0.5639,
+ "minutes": 120.0,
+ "ended": "AgentTimeoutError",
+ "arm": "clm"
+}

@@ -1,0 +1,10 @@
+{
+ "task": "tkuchiki__alp.971c46c",
+ "rep": 1,
+ "score": 0.446,
+ "cost_usd": 0.6171,
+ "agent_cost_usd": 0.6056,
+ "minutes": 120.0,
+ "ended": "AgentTimeoutError",
+ "arm": "clm"
+}

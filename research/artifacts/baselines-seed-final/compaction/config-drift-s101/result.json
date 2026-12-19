@@ -1,0 +1,28 @@
+{
+ "task": "config-drift-s101",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 37,
+ "ops_total": 37,
+ "turns": 37,
+ "peak_context_tokens": 104413,
+ "minutes": 6.7,
+ "cost_usd": 0.0568,
+ "agent_cost_usd": 0.0542,
+ "strategy_cost_usd": 0.0026,
+ "strategy_calls": 2,
+ "tokens": {
+  "input": 2401995,
+  "cached_input": 2090112,
+  "output": 4152,
+  "strategy_input": 214613,
+  "strategy_cached_input": 213888,
+  "strategy_output": 808
+ },
+ "score": 0.425,
+ "grader": "answers",
+ "right": 17,
+ "total": 40,
+ "answered": 40,
+ "arm": "compaction"
+}

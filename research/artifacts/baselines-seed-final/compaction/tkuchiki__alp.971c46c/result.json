@@ -1,0 +1,10 @@
+{
+ "task": "tkuchiki__alp.971c46c",
+ "rep": 1,
+ "score": 0.5036,
+ "cost_usd": 0.1549,
+ "agent_cost_usd": 0.1512,
+ "minutes": 26.8,
+ "ended": "ok",
+ "arm": "compaction"
+}

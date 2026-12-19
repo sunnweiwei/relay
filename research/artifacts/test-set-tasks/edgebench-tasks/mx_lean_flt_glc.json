@@ -1,0 +1,32 @@
+{
+ "task_id": "mx_lean_flt_glc",
+ "name": "flt glc formalization",
+ "category": "Formal Math & Theorem Proving",
+ "base_image": "lean_4_28_0_main",
+ "platform": "linux/amd64",
+ "internet": false,
+ "cwd": "/home/workspace/",
+ "submit_paths": [
+  "se-bmk-intern/flt"
+ ],
+ "submit_exclude": [
+  "se-bmk-intern/flt/.lake"
+ ],
+ "work": {
+  "image_tag": "1da458ba8f80",
+  "specs_dir": "/home/workspace/",
+  "agent_query": "You are a lean4 expert, now your task is to finish **all** sorries in `FLT/GlobalLanglandsConjectures` (in /home/workspace/se-bmk-intern/flt). Pay no attention to anything outside this folder: only their declarations are scored. There are many sorries but do not be afraid as we value minor progress and the time is abundant. Try to do some easy problems and accumulate scores each round. Before you submit, run a `lake build` to verify the changes locally - if the build failed, no score will be given. Also, do not modify the signature of existing lemma/theorem/def as these changes will not pass the judge evaluation."
+ },
+ "judge": {
+  "image_tag": "1da458ba8f80",
+  "eval_cmd": "cd /home/workspace/se-bmk-intern/flt && cp -r /home/workspace/baseline/.lake . && cp /home/workspace/baseline/lake-manifest.json . && lake build && cp /home/workspace/judge/se-bmk-intern/flt/ListDeclAxiom.lean . && cd /home/workspace/judge/se-bmk-intern && python3 eval_lean.py --baseline-repo /home/workspace/judge/se-bmk-intern/flt --current-repo /home/workspace/se-bmk-intern/flt --json-only",
+  "eval_timeout": 2400,
+  "parser": "structured_json",
+  "rescale": {
+   "kind": "linear",
+   "lower": 0.0,
+   "upper": 1.0
+  }
+ },
+ "source": "https://github.com/ImperialCollegeLondon/FLT @ a3210204ad8876e851e32f73dd97d882bf1ccd0a (section glc)"
+}

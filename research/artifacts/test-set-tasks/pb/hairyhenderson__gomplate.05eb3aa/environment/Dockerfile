@@ -1,0 +1,1 @@
+FROM programbench/hairyhenderson_1776_gomplate.05eb3aa:task_cleanroom_v6

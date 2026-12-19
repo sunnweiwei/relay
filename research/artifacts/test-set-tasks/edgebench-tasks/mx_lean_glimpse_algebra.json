@@ -1,0 +1,32 @@
+{
+ "task_id": "mx_lean_glimpse_algebra",
+ "name": "glimpse algebra formalization",
+ "category": "Formal Math & Theorem Proving",
+ "base_image": "lean_4_28_0_main",
+ "platform": "linux/amd64",
+ "internet": false,
+ "cwd": "/home/workspace/",
+ "submit_paths": [
+  "se-bmk-intern/glimpse"
+ ],
+ "submit_exclude": [
+  "se-bmk-intern/glimpse/.lake"
+ ],
+ "work": {
+  "image_tag": "e3a30dc8ad5a",
+  "specs_dir": "/home/workspace/",
+  "agent_query": "You are a lean4 expert, now your task is to finish **all** sorries in `GlimpseOfLean/Exercises/Topics/RingTheory.lean`, `GlimpseOfLean/Exercises/Topics/GaloisAdjunctions.lean` (in /home/workspace/se-bmk-intern/glimpse). Pay no attention to anything outside these folders: only their declarations are scored. There are many sorries but do not be afraid as we value minor progress and the time is abundant. Try to do some easy problems and accumulate scores each round. Before you submit, run a `lake build` to verify the changes locally - if the build failed, no score will be given. Also, do not modify the signature of existing lemma/theorem/def as these changes will not pass the judge evaluation."
+ },
+ "judge": {
+  "image_tag": "e3a30dc8ad5a",
+  "eval_cmd": "cd /home/workspace/se-bmk-intern/glimpse && cp -r /home/workspace/baseline/.lake . && cp /home/workspace/baseline/lake-manifest.json . && lake build && cp /home/workspace/judge/se-bmk-intern/glimpse/ListDeclAxiom.lean . && cd /home/workspace/judge/se-bmk-intern && python3 eval_lean.py --baseline-repo /home/workspace/judge/se-bmk-intern/glimpse --current-repo /home/workspace/se-bmk-intern/glimpse --json-only",
+  "eval_timeout": 2400,
+  "parser": "structured_json",
+  "rescale": {
+   "kind": "linear",
+   "lower": 0.0,
+   "upper": 1.0
+  }
+ },
+ "source": "https://github.com/PatrickMassot/GlimpseOfLean @ 7dc816910638406f4232d23977bbcc59a335393c (section algebra)"
+}

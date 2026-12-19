@@ -1,0 +1,10 @@
+{
+ "task": "thesephist__oak.cba620a",
+ "rep": 1,
+ "score": 0.2306,
+ "cost_usd": 0.1549,
+ "agent_cost_usd": 0.1533,
+ "minutes": 30.3,
+ "ended": "ok",
+ "arm": "compaction"
+}

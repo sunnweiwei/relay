@@ -1,0 +1,1 @@
+FROM programbench/skeema_1776_skeema.6a76243:task_cleanroom_v6

@@ -1,0 +1,28 @@
+{
+ "task": "analyst-s2",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 34,
+ "ops_total": 34,
+ "turns": 34,
+ "peak_context_tokens": 100869,
+ "minutes": 16.1,
+ "cost_usd": 0.0785,
+ "agent_cost_usd": 0.077,
+ "strategy_cost_usd": 0.0014,
+ "strategy_calls": 1,
+ "tokens": {
+  "input": 4501953,
+  "cached_input": 4237056,
+  "output": 16322,
+  "strategy_input": 107565,
+  "strategy_cached_input": 106496,
+  "strategy_output": 530
+ },
+ "score": 0.6071,
+ "grader": "answers",
+ "right": 17,
+ "total": 28,
+ "answered": 27,
+ "arm": "compaction"
+}

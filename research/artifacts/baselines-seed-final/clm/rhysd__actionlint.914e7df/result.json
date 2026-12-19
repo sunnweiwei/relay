@@ -1,0 +1,10 @@
+{
+ "task": "rhysd__actionlint.914e7df",
+ "rep": 1,
+ "score": 0.0116,
+ "cost_usd": 0.5379,
+ "agent_cost_usd": 0.5354,
+ "minutes": 120.0,
+ "ended": "AgentTimeoutError",
+ "arm": "clm"
+}

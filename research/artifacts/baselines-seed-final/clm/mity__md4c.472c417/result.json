@@ -1,0 +1,10 @@
+{
+ "task": "mity__md4c.472c417",
+ "rep": 1,
+ "score": 0.7718,
+ "cost_usd": 0.581,
+ "agent_cost_usd": 0.573,
+ "minutes": 108.1,
+ "ended": "ok",
+ "arm": "clm"
+}

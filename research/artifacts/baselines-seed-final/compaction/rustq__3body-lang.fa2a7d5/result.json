@@ -1,0 +1,10 @@
+{
+ "task": "rustq__3body-lang.fa2a7d5",
+ "rep": 1,
+ "score": 0.0515,
+ "cost_usd": 0.1095,
+ "agent_cost_usd": 0.108,
+ "minutes": 21.6,
+ "ended": "ok",
+ "arm": "compaction"
+}

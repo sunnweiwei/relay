@@ -1,0 +1,28 @@
+{
+ "task": "requirements-memory-v2-s401",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 45,
+ "ops_total": 45,
+ "turns": 45,
+ "peak_context_tokens": 123420,
+ "minutes": 7.3,
+ "cost_usd": 0.0709,
+ "agent_cost_usd": 0.0677,
+ "strategy_cost_usd": 0.0032,
+ "strategy_calls": 2,
+ "tokens": {
+  "input": 3381199,
+  "cached_input": 3022336,
+  "output": 3178,
+  "strategy_input": 255471,
+  "strategy_cached_input": 254720,
+  "strategy_output": 1250
+ },
+ "score": 0.5312,
+ "grader": "answers",
+ "right": 17,
+ "total": 32,
+ "answered": 32,
+ "arm": "folding"
+}

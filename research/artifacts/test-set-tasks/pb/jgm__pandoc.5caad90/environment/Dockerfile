@@ -1,0 +1,1 @@
+FROM programbench/jgm_1776_pandoc.5caad90:task_cleanroom_v6

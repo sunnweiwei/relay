@@ -1,0 +1,367 @@
+{
+ "task": "gui-s1",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 40,
+ "ops_total": 40,
+ "turns": 40,
+ "peak_context_tokens": 18452,
+ "minutes": 54.0,
+ "cost_usd": 0.3096,
+ "agent_cost_usd": 0.306,
+ "strategy_cost_usd": 0.0036,
+ "strategy_calls": 3,
+ "tokens": {
+  "input": 23079047,
+  "cached_input": 22410880,
+  "output": 30131,
+  "strategy_input": 284897,
+  "strategy_cached_input": 282368,
+  "strategy_output": 1075
+ },
+ "grader": "grade.py",
+ "score": 0.9474,
+ "changes_right": 26,
+ "changes": 27,
+ "answers_right": 10,
+ "answers": 11,
+ "unrequested_edits": 0,
+ "change_details": [
+  {
+   "request": 1,
+   "ent": "tickets",
+   "id": "T457",
+   "field": "assignee",
+   "value": "Marco",
+   "got": "Marco",
+   "right": true
+  },
+  {
+   "request": 2,
+   "ent": "customers",
+   "id": "C1078",
+   "field": "email",
+   "value": "team@northoutfitters.com",
+   "got": "team@northoutfitters.com",
+   "right": true
+  },
+  {
+   "request": 3,
+   "ent": "customers",
+   "id": "C1051",
+   "field": "tier",
+   "value": "Silver",
+   "got": "Silver",
+   "right": true
+  },
+  {
+   "request": 4,
+   "ent": "customers",
+   "id": "C1081",
+   "field": "tier",
+   "value": "Bronze",
+   "got": "Bronze",
+   "right": true
+  },
+  {
+   "request": 5,
+   "ent": "tickets",
+   "id": "T487",
+   "field": "assignee",
+   "value": "Marco",
+   "got": "Marco",
+   "right": true
+  },
+  {
+   "request": 7,
+   "ent": "customers",
+   "id": "C1120",
+   "field": "tier",
+   "value": "Gold",
+   "got": "Gold",
+   "right": true
+  },
+  {
+   "request": 8,
+   "ent": "customers",
+   "id": "C1095",
+   "field": "phone",
+   "value": "(819) 555-6845",
+   "got": "(819) 555-6845",
+   "right": true
+  },
+  {
+   "request": 9,
+   "ent": "orders",
+   "id": "O5002",
+   "field": "status",
+   "value": "Shipped",
+   "got": "Shipped",
+   "right": true
+  },
+  {
+   "request": 13,
+   "ent": "customers",
+   "id": "C1090",
+   "field": "tier",
+   "value": "Silver",
+   "got": "Silver",
+   "right": true
+  },
+  {
+   "request": 14,
+   "ent": "tickets",
+   "id": "T459",
+   "field": "assignee",
+   "value": "Priya",
+   "got": "Priya",
+   "right": true
+  },
+  {
+   "request": 16,
+   "ent": "orders",
+   "id": "O5327",
+   "field": "status",
+   "value": "Shipped",
+   "got": "Shipped",
+   "right": true
+  },
+  {
+   "request": 17,
+   "ent": "orders",
+   "id": "O5006",
+   "field": "status",
+   "value": "Shipped",
+   "got": "Shipped",
+   "right": true
+  },
+  {
+   "request": 18,
+   "ent": "customers",
+   "id": "C1010",
+   "field": "email",
+   "value": "ops@goldenworks.com",
+   "undone_by": 31,
+   "got": "billing@goldenworks.com",
+   "right": false
+  },
+  {
+   "request": 19,
+   "ent": "tickets",
+   "id": "T340",
+   "field": "assignee",
+   "value": "Omar",
+   "got": "Omar",
+   "right": true
+  },
+  {
+   "request": 20,
+   "ent": "customers",
+   "id": "C1051",
+   "field": "city",
+   "value": "Denver",
+   "got": "Denver",
+   "right": true
+  },
+  {
+   "request": 22,
+   "ent": "customers",
+   "id": "C1120",
+   "field": "email",
+   "value": "finance@maplefarms.com",
+   "got": "finance@maplefarms.com",
+   "right": true
+  },
+  {
+   "request": 26,
+   "ent": "customers",
+   "id": "C1095",
+   "field": "email",
+   "value": "finance@oaksupply.com",
+   "got": "finance@oaksupply.com",
+   "right": true
+  },
+  {
+   "request": 27,
+   "ent": "orders",
+   "id": "O5161",
+   "field": "status",
+   "value": "Cancelled",
+   "got": "Cancelled",
+   "right": true
+  },
+  {
+   "request": 30,
+   "ent": "customers",
+   "id": "C1083",
+   "field": "phone",
+   "value": "(355) 555-5365",
+   "got": "(355) 555-5365",
+   "right": true
+  },
+  {
+   "request": 32,
+   "ent": "tickets",
+   "id": "T322",
+   "field": "assignee",
+   "value": "Priya",
+   "got": "Priya",
+   "right": true
+  },
+  {
+   "request": 33,
+   "ent": "customers",
+   "id": "C1101",
+   "field": "email",
+   "value": "ap@granitetextiles.com",
+   "got": "ap@granitetextiles.com",
+   "right": true
+  },
+  {
+   "request": 34,
+   "ent": "customers",
+   "id": "C1088",
+   "field": "email",
+   "value": "ap@pioneersystems.com",
+   "got": "ap@pioneersystems.com",
+   "right": true
+  },
+  {
+   "request": 35,
+   "ent": "customers",
+   "id": "C1009",
+   "field": "email",
+   "value": "finance@irongoods.com",
+   "got": "finance@irongoods.com",
+   "right": true
+  },
+  {
+   "request": 36,
+   "ent": "tickets",
+   "id": "T345",
+   "field": "assignee",
+   "value": "Priya",
+   "got": "Priya",
+   "right": true
+  },
+  {
+   "request": 37,
+   "ent": "customers",
+   "id": "C1095",
+   "field": "tier",
+   "value": "Platinum",
+   "got": "Platinum",
+   "right": true
+  },
+  {
+   "request": 38,
+   "ent": "customers",
+   "id": "C1095",
+   "field": "city",
+   "value": "Boise",
+   "got": "Boise",
+   "right": true
+  },
+  {
+   "request": 40,
+   "ent": "orders",
+   "id": "O5111",
+   "field": "status",
+   "value": "Shipped",
+   "got": "Shipped",
+   "right": true
+  }
+ ],
+ "answer_details": [
+  {
+   "key": "Q000",
+   "value": "Q000=1;",
+   "request": 6,
+   "got": "Q000=1;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q001",
+   "value": "Q001=(724) 555-4339;",
+   "request": 11,
+   "got": "Q001=(724) 555-4339;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q002",
+   "value": "Q002=$1449.33;",
+   "request": 12,
+   "got": "Q002=$1449.33;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q003",
+   "value": "Q003=$1449.33;",
+   "request": 15,
+   "got": "Q003=$1449.33;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q004",
+   "value": "Q004=Omar;",
+   "request": 21,
+   "got": "Q004=Omar;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q005",
+   "value": "Q005=0;",
+   "request": 23,
+   "got": "Q005=0;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q006",
+   "value": "Q006=Austin;",
+   "request": 24,
+   "got": "Q006=Austin;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q007",
+   "value": "Q007=(813) 555-6577;",
+   "request": 25,
+   "got": "Q007=(813) 555-6577;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q008",
+   "value": "Q008=Portland;",
+   "request": 28,
+   "got": "Q008=Portland;",
+   "right": true,
+   "delivered": true
+  },
+  {
+   "key": "Q009",
+   "value": "Q009=Lena;",
+   "request": 29,
+   "got": "Q009=Priya;",
+   "right": false,
+   "delivered": true
+  },
+  {
+   "key": "Q010",
+   "value": "Q010=Bronze;",
+   "request": 39,
+   "got": "Q010=Bronze;",
+   "right": true,
+   "delivered": true
+  }
+ ],
+ "unrequested": [],
+ "arm": "compaction"
+}

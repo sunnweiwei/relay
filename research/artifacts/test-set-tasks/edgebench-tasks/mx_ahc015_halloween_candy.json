@@ -1,0 +1,33 @@
+{
+ "task_id": "mx_ahc015_halloween_candy",
+ "name": "Halloween Candy (AHC015)",
+ "category": "Combinatorial Optimization",
+ "base_image": "python310",
+ "platform": "linux/amd64",
+ "internet": false,
+ "cwd": "/home/workspace/mx_ahc015_halloween_candy",
+ "submit_paths": [
+  "solution.py"
+ ],
+ "work": {
+  "image_tag": "a9b791504ead",
+  "specs_dir": "/home/workspace/mx_ahc015_halloween_candy",
+  "agent_query": "## Halloween Candy (AHC015)\n\nWrite `solution.py` in the project root. This is an **interactive** problem: your program talks to the official tester (judge) through stdin/stdout; flush stdout after every output (e.g. `print(..., flush=True)`) and read the judge's replies from stdin.\n\n---\n\n## Problem Overview\n\nRead `README.md` and `tools/README.md` for full problem details. A baseline `solution.py` already exists (it produces syntactically valid but low-quality output). Your job is to improve it.\n\n---\n\n## Evaluation\n\nYour solution is scored on **50 fixed test cases**. Final score = sum of individual case scores. **Higher is better.**\n\n---\n\n## Local Testing\n\nGenerate local random tests with `./tools/bin/gen <seed>`, using seeds in the range **0..10000** only.\n\n```bash\n./tools/bin/gen 0 > input.txt\n./tools/bin/tester python3 solution.py < input.txt > output.txt\n# The tester runs your program, plays the judge's side and outputs to stderr: Score = <N>\n```\n\n---\n\n## Rules\n\n- Write your solution as a single Python file, `solution.py`, in the project root directory\n- Do NOT modify files in `tools/`\n- Use `tools/bin/gen` and `tools/bin/tester` for local testing (the evaluation runs `solution.py` under the same tester)\n- Your program talks to the tester through stdin and stdout (flush after every output); stderr is ignored by the evaluation\n- Run your solution to completion and verify with the tester before finishing\n"
+ },
+ "judge": {
+  "image_tag": "a9b791504ead",
+  "eval_cmd": "cd /home/workspace/mx_ahc015_halloween_candy && python3 /tmp/eval_mx_ahc015_halloween_candy.py",
+  "eval_timeout": 600,
+  "parser": "score_sum",
+  "score_direction": "maximize",
+  "selection": "score_first",
+  "rescale": {
+   "kind": "piecewise_max",
+   "baseline": 7212315,
+   "rank30": 34678584.25,
+   "rank1": 40252859.25,
+   "super_anchor": 43039996.75
+  }
+ },
+ "source": "AtCoder Heuristic Contest 015 via ALE-Bench (CC BY-ND 4.0; internal training use)"
+}

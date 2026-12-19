@@ -1,0 +1,28 @@
+{
+ "task": "schema-migrations-s912",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 42,
+ "ops_total": 42,
+ "turns": 42,
+ "peak_context_tokens": 69675,
+ "minutes": 14.8,
+ "cost_usd": 0.0903,
+ "agent_cost_usd": 0.0875,
+ "strategy_cost_usd": 0.0028,
+ "strategy_calls": 2,
+ "tokens": {
+  "input": 3185841,
+  "cached_input": 2741120,
+  "output": 31138,
+  "strategy_input": 80290,
+  "strategy_cached_input": 78208,
+  "strategy_output": 3687
+ },
+ "score": 0.6136,
+ "grader": "answers",
+ "right": 27,
+ "total": 44,
+ "answered": 44,
+ "arm": "clm"
+}

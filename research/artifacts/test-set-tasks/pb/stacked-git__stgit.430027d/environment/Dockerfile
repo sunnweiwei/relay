@@ -1,0 +1,1 @@
+FROM programbench/stacked-git_1776_stgit.430027d:task_cleanroom_v6

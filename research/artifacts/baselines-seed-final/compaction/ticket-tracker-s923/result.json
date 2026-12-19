@@ -1,0 +1,28 @@
+{
+ "task": "ticket-tracker-s923",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 39,
+ "ops_total": 39,
+ "turns": 39,
+ "peak_context_tokens": 100047,
+ "minutes": 6.1,
+ "cost_usd": 0.0519,
+ "agent_cost_usd": 0.0492,
+ "strategy_cost_usd": 0.0027,
+ "strategy_calls": 2,
+ "tokens": {
+  "input": 2389176,
+  "cached_input": 2145408,
+  "output": 6767,
+  "strategy_input": 212639,
+  "strategy_cached_input": 212096,
+  "strategy_output": 1087
+ },
+ "score": 0.4091,
+ "grader": "answers",
+ "right": 18,
+ "total": 44,
+ "answered": 44,
+ "arm": "compaction"
+}

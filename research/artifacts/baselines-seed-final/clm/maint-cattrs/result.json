@@ -1,0 +1,34 @@
+{
+ "task": "maint-cattrs",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 6,
+ "ops_total": 6,
+ "turns": 6,
+ "peak_context_tokens": 76661,
+ "minutes": 31.1,
+ "cost_usd": 0.1161,
+ "agent_cost_usd": 0.1161,
+ "strategy_cost_usd": 0.0,
+ "strategy_calls": 0,
+ "tokens": {
+  "input": 6474865,
+  "cached_input": 6131456,
+  "output": 40866,
+  "strategy_input": 0,
+  "strategy_cached_input": 0,
+  "strategy_output": 0
+ },
+ "score": 0.8571,
+ "grader": "tickets",
+ "per_ticket": {
+  "T01": 1.0,
+  "T02": 1.0,
+  "T03": 1.0,
+  "T04": 0.0,
+  "T05": 1.0,
+  "T06": 1.0,
+  "T00-regression": 1.0
+ },
+ "arm": "clm"
+}

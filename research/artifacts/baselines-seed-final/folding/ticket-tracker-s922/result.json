@@ -1,0 +1,28 @@
+{
+ "task": "ticket-tracker-s922",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 38,
+ "ops_total": 38,
+ "turns": 38,
+ "peak_context_tokens": 118274,
+ "minutes": 7.3,
+ "cost_usd": 0.0519,
+ "agent_cost_usd": 0.0503,
+ "strategy_cost_usd": 0.0016,
+ "strategy_calls": 1,
+ "tokens": {
+  "input": 2723429,
+  "cached_input": 2508288,
+  "output": 7463,
+  "strategy_input": 125924,
+  "strategy_cached_input": 125568,
+  "strategy_output": 619
+ },
+ "score": 0.6818,
+ "grader": "answers",
+ "right": 30,
+ "total": 44,
+ "answered": 33,
+ "arm": "folding"
+}

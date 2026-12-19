@@ -1,0 +1,28 @@
+{
+ "task": "incident-logs-s201",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 39,
+ "ops_total": 39,
+ "turns": 39,
+ "peak_context_tokens": 123733,
+ "minutes": 5.7,
+ "cost_usd": 0.0551,
+ "agent_cost_usd": 0.0533,
+ "strategy_cost_usd": 0.0017,
+ "strategy_calls": 1,
+ "tokens": {
+  "input": 3033005,
+  "cached_input": 2790528,
+  "output": 2380,
+  "strategy_input": 128621,
+  "strategy_cached_input": 128256,
+  "strategy_output": 782
+ },
+ "score": 0.4583,
+ "grader": "answers",
+ "right": 11,
+ "total": 24,
+ "answered": 24,
+ "arm": "folding"
+}

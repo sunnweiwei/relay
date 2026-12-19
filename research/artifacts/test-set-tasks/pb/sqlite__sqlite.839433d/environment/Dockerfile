@@ -1,0 +1,1 @@
+FROM programbench/sqlite_1776_sqlite.839433d:task_cleanroom_v6

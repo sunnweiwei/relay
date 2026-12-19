@@ -1,0 +1,10 @@
+{
+ "task": "dalance__svlint.98e84ce",
+ "rep": 1,
+ "score": 0.2258,
+ "cost_usd": 0.2439,
+ "agent_cost_usd": 0.2386,
+ "minutes": 44.4,
+ "ended": "ok",
+ "arm": "compaction"
+}

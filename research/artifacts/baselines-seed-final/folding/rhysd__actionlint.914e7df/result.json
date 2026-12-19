@@ -1,0 +1,10 @@
+{
+ "task": "rhysd__actionlint.914e7df",
+ "rep": 1,
+ "score": 0.2896,
+ "cost_usd": 0.2844,
+ "agent_cost_usd": 0.2789,
+ "minutes": 51.3,
+ "ended": "ok",
+ "arm": "folding"
+}

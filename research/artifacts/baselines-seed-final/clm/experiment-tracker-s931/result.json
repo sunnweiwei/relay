@@ -1,0 +1,28 @@
+{
+ "task": "experiment-tracker-s931",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 44,
+ "ops_total": 44,
+ "turns": 44,
+ "peak_context_tokens": 68603,
+ "minutes": 25.8,
+ "cost_usd": 0.1705,
+ "agent_cost_usd": 0.1604,
+ "strategy_cost_usd": 0.01,
+ "strategy_calls": 2,
+ "tokens": {
+  "input": 4918730,
+  "cached_input": 3982080,
+  "output": 53927,
+  "strategy_input": 103636,
+  "strategy_cached_input": 15616,
+  "strategy_output": 2153
+ },
+ "score": 0.6591,
+ "grader": "answers",
+ "right": 29,
+ "total": 44,
+ "answered": 44,
+ "arm": "clm"
+}
