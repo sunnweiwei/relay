@@ -1,0 +1,91 @@
+{
+ "id": "1221-172341-prefix-conditional-panel",
+ "created": "2026-12-21T17:23:41+00:00",
+ "strategy_source": "/workspace/strategy.py",
+ "version": {
+  "commit": "ecdab39b699d6cdc8b443c5bb6819caf125714ae",
+  "subject": "Preserve journal records across interleaved histories"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "done",
+ "cells": [
+  {
+   "name": "analyst-s1-r1",
+   "task": "/opt/ar/tasks/analyst-s1",
+   "rep": 1
+  },
+  {
+   "name": "analyst-s1-r2",
+   "task": "/opt/ar/tasks/analyst-s1",
+   "rep": 2
+  },
+  {
+   "name": "analyst-s1-r3",
+   "task": "/opt/ar/tasks/analyst-s1",
+   "rep": 3
+  },
+  {
+   "name": "analyst-s2-r1",
+   "task": "/opt/ar/tasks/analyst-s2",
+   "rep": 1
+  },
+  {
+   "name": "analyst-s2-r2",
+   "task": "/opt/ar/tasks/analyst-s2",
+   "rep": 2
+  },
+  {
+   "name": "analyst-s2-r3",
+   "task": "/opt/ar/tasks/analyst-s2",
+   "rep": 3
+  },
+  {
+   "name": "maint-sqlglot-b-r1",
+   "task": "/opt/ar/tasks/maint-sqlglot-b",
+   "rep": 1
+  },
+  {
+   "name": "maint-sqlglot-b-r2",
+   "task": "/opt/ar/tasks/maint-sqlglot-b",
+   "rep": 2
+  },
+  {
+   "name": "maint-sqlglot-b-r3",
+   "task": "/opt/ar/tasks/maint-sqlglot-b",
+   "rep": 3
+  },
+  {
+   "name": "maint-tomlkit-b-ci-r1",
+   "task": "/opt/ar/tasks/maint-tomlkit-b-ci",
+   "rep": 1
+  },
+  {
+   "name": "maint-tomlkit-b-ci-r2",
+   "task": "/opt/ar/tasks/maint-tomlkit-b-ci",
+   "rep": 2
+  },
+  {
+   "name": "maint-tomlkit-b-ci-r3",
+   "task": "/opt/ar/tasks/maint-tomlkit-b-ci",
+   "rep": 3
+  },
+  {
+   "name": "repo-session-boltons-r1",
+   "task": "/opt/ar/tasks/repo-session-boltons",
+   "rep": 1
+  },
+  {
+   "name": "repo-session-boltons-r2",
+   "task": "/opt/ar/tasks/repo-session-boltons",
+   "rep": 2
+  },
+  {
+   "name": "repo-session-boltons-r3",
+   "task": "/opt/ar/tasks/repo-session-boltons",
+   "rep": 3
+  }
+ ],
+ "finished": "2026-12-21T19:19:32+00:00"
+}

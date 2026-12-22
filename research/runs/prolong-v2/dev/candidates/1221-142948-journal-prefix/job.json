@@ -1,0 +1,45 @@
+{
+ "id": "1221-142948-journal-prefix",
+ "created": "2026-12-21T14:29:48+00:00",
+ "strategy_source": "/workspace/strategy.py",
+ "version": {
+  "commit": "3b55bcfc27e987c37bc79e003f9bb29a9f62a697",
+  "subject": "Preserve tool outcomes across interleaved request histories"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "cancelled",
+ "cells": [
+  {
+   "name": "maint-sqlglot-b-long-r1",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 1
+  },
+  {
+   "name": "maint-sqlglot-b-long-r2",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 2
+  },
+  {
+   "name": "maint-sqlglot-b-long-r3",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 3
+  },
+  {
+   "name": "maint-tomlkit-backlog-r1",
+   "task": "/opt/ar/tasks/maint-tomlkit-backlog",
+   "rep": 1
+  },
+  {
+   "name": "maint-tomlkit-backlog-r2",
+   "task": "/opt/ar/tasks/maint-tomlkit-backlog",
+   "rep": 2
+  },
+  {
+   "name": "maint-tomlkit-backlog-r3",
+   "task": "/opt/ar/tasks/maint-tomlkit-backlog",
+   "rep": 3
+  }
+ ]
+}

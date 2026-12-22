@@ -1,0 +1,138 @@
+diff --git a/evals/context_bench.py b/evals/context_bench.py
+index 295e31f..a80ca6e 100644
+--- a/evals/context_bench.py
++++ b/evals/context_bench.py
+@@ -304,6 +304,20 @@ def finished(out: Path) -> bool:
+     return False
+ 
+ 
++def prepare_auth(out: Path, source: Path) -> tuple[Path, str | None, str | None]:
++    """The login for the trials: a ChatGPT login with its refresh token voided, or an API key copied as is.
++    Returns the auth file, the API key when the login is an API-key one (None for a ChatGPT login), and the
++    endpoint that login names (logins may sit on different providers)."""
++
++    data = json.loads(source.expanduser().read_text())
++    if data.get("OPENAI_API_KEY") and not data.get("tokens"):
++        path = out / "auth.json"
++        path.write_text(json.dumps(data))
++        path.chmod(0o600)
++        return path, data["OPENAI_API_KEY"], data.get("openai_base_url")
++    return login(out, source), None, None
++
++
+ def run_trial(arm: str, task: str, port: int, options: argparse.Namespace, auth: Path | None) -> None:
+     out = options.out / arm / task
+     if finished(out):
+@@ -369,6 +383,9 @@ def run_trial(arm: str, task: str, port: int, options: argparse.Namespace, auth:
+     strategy, extra, _ = ARMS[arm]
+     if options.no_skills:  # (the paper turned CLM's nudges off where its skill steers it; without one, as it ships)
+         extra = {k: v for k, v in extra.items() if k not in ("clm_nudges", "clm_guard")}
++    if options.codex_api_key:  # (an API-key login: Relay's openai upstream carries the key; Codex reaches it at /v1)
++        extra = {**extra, "openai_base_url": options.codex_base_url or os.environ.get(
++            "AR_OPENAI_BASE_URL", "https://provider.example/v1"), "openai_api_key": options.codex_api_key}
+     sandbox = {}
+     if strategy == "custom":
+         source = os.environ.get("CB_CUSTOM_STRATEGY")
+@@ -405,9 +422,13 @@ def run_trial(arm: str, task: str, port: int, options: argparse.Namespace, auth:
+         mounts.append({"type": "bind", "source": str(home / "live_ctx"), "target": str(home / "live_ctx")})
+     # (a contained Relay: its address on the cell's network; relay_url ends in /backend-api/codex already)
+     url = relay_url(process, port) if sandbox else f"http://{HOST}:{port}/backend-api/codex"
++    if options.codex_api_key:  # (the openai upstream is Relay's /v1 path, not the chatgpt one)
++        url = url[: -len("/backend-api/codex")] + "/v1"
+     kwargs = {"relay_url": url, "relay_trace": str(home / "trace.jsonl"),
+               "codex_auth": str(auth), "skill_text": str(out / "skill.md"), "family": family, "turn_timeout": TURN_SECONDS,
+               "context_budget_tokens": WINDOW, "context_budget_reserve_tokens": RESERVE, **more}
++    if options.codex_api_key:
++        kwargs["api_key"] = options.codex_api_key
+     command = [options.harbor, "run", "-p", str(options.tasks_dir), "-i", task,
+                "-a", agent, "-m", f"openai/{options.model}",
+                *(x for k, v in kwargs.items() for x in ("--ak", f"{k}={v}")),
+@@ -554,7 +575,8 @@ def main() -> int:
+         parser.error(refused)
+     # The RLM Docker REPLs' working directories (Relay's and the paper harness's), under OUT.
+     os.environ["RLM_DOCKER_WORKSPACE_DIR"] = str(options.out / ".rlm_workspace")
+-    auth = login(options.out, options.auth) if codex else None
++    auth, options.codex_api_key, options.codex_base_url = (prepare_auth(options.out, options.auth) if codex
++                                                           else (None, None, None))
+     trials = [(arm, task) for task in tasks for arm in options.arms]
+     ports = itertools.count(options.port)  # (a port of its own per trial, so a Relay still stopping holds none)
+     lock = threading.Lock()
+diff --git a/research/ar-val/autoresearch/local/cell.py b/research/ar-val/autoresearch/local/cell.py
+index a790540..a1e7e5d 100644
+--- a/research/ar-val/autoresearch/local/cell.py
++++ b/research/ar-val/autoresearch/local/cell.py
+@@ -205,11 +205,19 @@ def main():
+ 
+     shutil.copy(a.strategy, home / "custom_strategy.py")
+     port = free_port()
++    login_data = json.loads(a.login.read_text())
++    api_key = login_data.get("OPENAI_API_KEY")  # (an API-key login: the Relay's openai upstream carries the key)
+     settings = {"host": "127.0.0.1", "allow_network": "true", "port": port, "strategy": "custom",
+                 "context_window": RELAY_WINDOW, "upstream_429_wait": 300, "event_log": str(home / "events.jsonl"),
+                 "cache_path": str(home / "store.json"), **CAP, "input_budget_limit": RELAY_WINDOW,
+                 "trace": str(home / "trace.jsonl"), "custom_strategy": str(home / "custom_strategy.py"),
+-                "shared_dir": str(shared), "clm_dir": str(shared), "clm_reserve": RESERVE}
++                "shared_dir": str(shared), "clm_dir": str(shared), "clm_reserve": RESERVE,
++                "prolong_log": str(shared / "log.jsonl")}
++    if api_key:
++        # (a login may name its own endpoint: the lab's logins can sit on different providers)
++        settings |= {"openai_base_url": login_data.get("openai_base_url")
++                     or CONF.get("openai_base_url", "https://provider.example/v1"),
++                     "openai_api_key": api_key}
+     (home / "settings.json").write_text(json.dumps(settings, indent=2))
+     relay = subprocess.Popen([sys.executable, "-m", "relay.cli", "serve"], cwd="/opt/relay-src",
+                              stdout=open(home / "relay.log", "ab"), stderr=subprocess.STDOUT,
+@@ -228,17 +236,28 @@ def main():
+     codex_home = out / "codex-home"
+     codex_home.mkdir(exist_ok=True)
+     codex_home.chmod(0o700)
++    # (an API-key login reaches the Relay's openai upstream at /v1; a ChatGPT login its chatgpt upstream at
++    # /backend-api/codex. The custom provider is what lets Codex skip websockets (supports_websockets = false).)
++    endpoint = (f'model_provider = "relay"\n' if api_key else
++                f'openai_base_url = "http://127.0.0.1:{port}/backend-api/codex"\n')
++    provider_table = (f'\n[model_providers.relay]\nname = "Relay"\nbase_url = "http://127.0.0.1:{port}/v1"\n'
++                      'env_key = "OPENAI_API_KEY"\nwire_api = "responses"\nsupports_websockets = false\n'
++                      if api_key else "")
+     (codex_home / "config.toml").write_text(
+         "include_permissions_instructions = false\ninclude_apps_instructions = false\n"
+         "include_collaboration_mode_instructions = false\ninclude_environment_context = false\n"
+         f'model = "{a.model}"\nmodel_reasoning_effort = "{a.effort}"\nmodel_context_window = {NEVER}\n'
+-        f'model_auto_compact_token_limit = {NEVER}\nopenai_base_url = "http://127.0.0.1:{port}/backend-api/codex"\n'
+-        + PURE_CODEX)
+-    shutil.copy(a.login, codex_home / "auth.json")
++        f'model_auto_compact_token_limit = {NEVER}\n' + endpoint + PURE_CODEX + provider_table)
++    if api_key:  # (only the key: the login file's own fields are for this harness, not for Codex)
++        (codex_home / "auth.json").write_text(json.dumps({"OPENAI_API_KEY": api_key}))
++    else:
++        shutil.copy(a.login, codex_home / "auth.json")
+     (codex_home / "auth.json").chmod(0o600)
+     env = {"PATH": f"{CODEX / 'codex-path'}:/usr/local/bin:/usr/bin:/bin", "CODEX_HOME": str(codex_home),
+            "HOME": str(uhome), "AR_CELL_UID": str(uid), "LANG": "C.UTF-8", "TMPDIR": str(uhome),
+            "PYTHONPATH": str(work)}  # (as a repo task's image sets it)
++    if api_key:
++        env["OPENAI_API_KEY"] = api_key
+     for k, v in ((meta.get("environment") or {}).get("env") or {}).items():  # (the task's own variables, its paths mapped)
+         if not k.startswith("CONTEXTBENCH_"):
+             env[k] = str(v).replace(workdir.rstrip("/"), str(work))
+diff --git a/research/ar-val/autoresearch/research.sh b/research/ar-val/autoresearch/research.sh
+index f75c84b..99de697 100755
+--- a/research/ar-val/autoresearch/research.sh
++++ b/research/ar-val/autoresearch/research.sh
+@@ -8,7 +8,7 @@
+ set -euo pipefail
+ NAME=$1; START=$2; LOGIN=$3; LAB=$4; HOURS=${5:-8}; MODEL=${6:-gpt-6.2-sol}; REMOTE=${7:-auth_personal}; LAB2=${8:-}
+ HERE=$(cd "$(dirname "$0")" && pwd); AR=$(dirname "$HERE")
+-B=/usr0/home/weiweis/marl-root/relay-evals-2026-11; S=$B/relay-arval9; ARCH=/usr1/data/weiweis/ar-val-runs-archive
++B=${RELAY_EVALS_BASE:-/path/to/relay-evals}; S=$B/relay-arval9; ARCH=$B/archive
+ TASKS=$HERE/tasks/$NAME; OUT=$AR/runs/research/$NAME
+ mkdir -p "$TASKS" "$OUT"
+ if [ -n "${RESUME:-}" ]; then  # (RESUME=<earlier run's name>: this run continues it; its history is the start of ours)
+@@ -41,7 +41,7 @@ subprocess.run(["python3", f"{here}/build_env.py", f"{here}/tasks/{name}", "cont
+ PY
+ umask 022
+ exec docker run --rm --name "ar-research-$NAME" --network host --user "$(id -u):$(id -g)" \
+-  --group-add "$(stat -c %g /var/run/docker.sock)" -e HOME=/tmp -e TMPDIR=/tmp -e PATH="$B/bin:/usr/local/bin:/usr/bin:/bin" \
++  --group-add "$(stat -c %g /var/run/docker.sock)" -e HOME=/tmp -e TMPDIR=/tmp -e AR_OPENAI_BASE_URL -e PATH="$B/bin:/usr/local/bin:/usr/bin:/bin" \
+   -v /var/run/docker.sock:/var/run/docker.sock -v "$S:/relay:ro" -v "$B:$B" -v "$AR:$AR" -v "$ARCH:$ARCH:ro" \
+   -v "$HOME/$LOGIN.json:/auth/login.json:ro" -v "$HOME/$LAB.json:/auth/lab.json:ro" \
+   ${LAB2:+-v "$HOME/$LAB2.json:/auth/lab2.json:ro"} -w /relay relay-cb:1 \

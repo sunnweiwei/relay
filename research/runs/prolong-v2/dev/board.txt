@@ -1,0 +1,14 @@
+panel: 8 tasks; reference: the start strategy (prolong), 3-3 runs per task
+run-to-run noise of the reference (sd of one run's score, per task): median 0.093, max 0.184
+versions on the panel (score: mean difference from the reference, paired by task; * the interval is above 0):
+  fc12b3360a Guide exact-value calculations to decoded journa    tasks 2/8  runs>=1  score +0.091 [+0.017, +0.222] *  cost $0.084/task (0.94x)
+  d67a3e1b56 Guide decision retrieval to the matching complet    tasks 1/8  runs>=3  score +0.071 [+0.024, +0.119] *  cost $0.090/task (0.97x)
+  e4a0e4c6c2 Bound PRO-LONG search excerpts after trajectory     tasks 3/8  runs>=3  score +0.039 [-0.091, +0.163]    cost $0.106/task (1.01x)
+  5399333b95 Make PRO-LONG lookups conditional on missing han    tasks 5/8  runs>=3  score +0.036 [-0.021, +0.106]    cost $0.330/task (0.94x)
+  uncommitted e0725e52 (1221-163823-combined-structured-values)  tasks 2/8  runs>=3  score +0.030 [-0.128, +0.150]    cost $0.082/task (0.92x)
+  87d2d5a27e Carry scoped user rules forward in compaction su    tasks 1/8  runs>=2  score +0.024 [-0.083, +0.131]    cost $0.080/task (0.87x)
+  ecdab39b69 Preserve journal records across interleaved hist    tasks 8/8  runs>=3  score +0.022 [-0.071, +0.104]    cost $0.228/task (0.73x)
+  938a4f0be8 Retain the opening user brief within the compact    tasks 7/8  runs>=1  score +0.017 [-0.067, +0.094]    cost $0.219/task (0.72x)
+  uncommitted aeb26e77 (1221-113011-eval-uncommitted)            tasks 8/8  runs>=3  score -0.003 [-0.113, +0.088]    cost $0.270/task (0.86x)
+  62f2cd967a Evaluate extra opening brief allowance after ana    tasks 2/8  runs>=3  score -0.033 [-0.203, +0.107]    cost $0.088/task (0.98x)
+  uncommitted 1ec61943 (1221-113618-earlycompact)                tasks 2/8  runs>=1  score -0.059 [-0.200, +0.083]    cost $0.282/task (1.02x)

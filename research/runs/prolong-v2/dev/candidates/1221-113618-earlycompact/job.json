@@ -1,0 +1,21 @@
+{
+ "id": "1221-113618-earlycompact",
+ "created": "2026-12-21T11:36:18+00:00",
+ "strategy_source": "/workspace/strategy.py",
+ "version": {
+  "commit": "uncommitted",
+  "head": "d9e1df4cff25a751573ac8a9b31870a6728f76a9"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "done",
+ "cells": [
+  {
+   "name": "maint-sqlglot-b-long-r1",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 1
+  }
+ ],
+ "finished": "2026-12-21T13:05:01+00:00"
+}

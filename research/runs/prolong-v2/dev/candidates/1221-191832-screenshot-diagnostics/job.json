@@ -1,0 +1,25 @@
+{
+ "id": "1221-191832-screenshot-diagnostics",
+ "created": "2026-12-21T19:18:32+00:00",
+ "strategy_source": "/workspace/strategy.py",
+ "version": {
+  "commit": "84f09bdb6ccf7225e0d1a50d5341c76cb09d2d27",
+  "subject": "Keep prefix-aware strategy selected during opening-brief trial"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "running",
+ "cells": [
+  {
+   "name": "gui-s1-r1",
+   "task": "/opt/ar/tasks/gui-s1",
+   "rep": 1
+  },
+  {
+   "name": "gui-s2-r1",
+   "task": "/opt/ar/tasks/gui-s2",
+   "rep": 1
+  }
+ ]
+}

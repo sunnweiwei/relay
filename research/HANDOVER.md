@@ -64,6 +64,10 @@ python3 history_versions.py ../runs/research/NAME   # every version, for a curve
 
 - Cost: the research agent itself uses ~1% of a login's weekly quota per hour; lab cells are the spend (~$5-10/h).
 - A 2 h window is too short for folding/CLM (one panel evaluation takes 1.2-3 h); runs are resumable.
+- **ProLong** ran for 8 h in two resumed rounds. On the 8-task development panel with three repeats
+  per task, the selected `ecdab39` scored 0.7182 vs 0.6964 for ProLong as shipped
+  (paired difference +0.022, 95% bootstrap interval [−0.071, +0.104]) at 0.73× the list-price
+  cost per cell. The `test-v1` evaluation is pending. [ProLong run record](runs/prolong-v2/README.md)
 
 ## Results (test set, main axis, Codex + gpt-6-luna)
 

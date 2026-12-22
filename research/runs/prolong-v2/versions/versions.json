@@ -1,0 +1,709 @@
+[
+ {
+  "n": 0,
+  "sha": "d9e1df4cff25a751573ac8a9b31870a6728f76a9",
+  "time": "2026-12-21T11:27:53+00:00",
+  "subject": "start: prolong as shipped in Relay",
+  "file": "000-d9e1df4cff.py"
+ },
+ {
+  "n": 1,
+  "sha": "00c16230b43b57862b2e353095d6b9b1b52cbb9d",
+  "time": "2026-12-21T12:30:41+00:00",
+  "subject": "Improve durable log retrieval guidance",
+  "file": "001-00c16230b4.py"
+ },
+ {
+  "n": 2,
+  "sha": "4bd45a1e2385a19026cdb266c84c369d82f216b2",
+  "time": "2026-12-21T12:39:32+00:00",
+  "subject": "Record retrieval trajectory evidence",
+  "file": "002-4bd45a1e23.py"
+ },
+ {
+  "n": 3,
+  "sha": "fc3eea42bacabdad27fa28bc4696c93ff8bb3c12",
+  "time": "2026-12-21T12:47:07+00:00",
+  "subject": "Record maintainer trajectory findings",
+  "file": "003-fc3eea42ba.py"
+ },
+ {
+  "n": 4,
+  "sha": "6d5eaa537f9c24f4141b2a75d39a62dcc8e7f90a",
+  "time": "2026-12-21T12:50:35+00:00",
+  "subject": "Update paired maintainer evidence",
+  "file": "004-6d5eaa537f.py"
+ },
+ {
+  "n": 5,
+  "sha": "0d7396abaf29f2ab2000d4f648668ebb078203ef",
+  "time": "2026-12-21T12:52:11+00:00",
+  "subject": "Record complete sqlglot panel result",
+  "file": "005-0d7396abaf.py"
+ },
+ {
+  "n": 6,
+  "sha": "e4a0e4c6c294e694c0166e178e4ee4618196bf7e",
+  "time": "2026-12-21T13:04:14+00:00",
+  "subject": "Bound PRO-LONG search excerpts after trajectory replay",
+  "file": "006-e4a0e4c6c2.py"
+ },
+ {
+  "n": 7,
+  "sha": "9d49e73127231c26451b87ef833afb080185501b",
+  "time": "2026-12-21T13:07:58+00:00",
+  "subject": "Consolidate panel intervals and retrieval findings",
+  "file": "007-9d49e73127.py"
+ },
+ {
+  "n": 8,
+  "sha": "938a4f0be87a013f0c1e656c826642a643e304f0",
+  "time": "2026-12-21T13:14:17+00:00",
+  "subject": "Retain the opening user brief within the compaction budget",
+  "file": "008-938a4f0be8.py"
+ },
+ {
+  "n": 9,
+  "sha": "83ff6ed9d1bf74312a67d520c9730178db602eef",
+  "time": "2026-12-21T13:15:34+00:00",
+  "subject": "Keep the retrieval guidance strategy pending repeated results",
+  "file": "009-83ff6ed9d1.py"
+ },
+ {
+  "n": 10,
+  "sha": "9ff96cd6b85a1558acc6383d7374c8cfe3192c83",
+  "time": "2026-12-21T13:22:21+00:00",
+  "subject": "Record bounded search adoption and interim intervals",
+  "file": "010-9ff96cd6b8.py"
+ },
+ {
+  "n": 11,
+  "sha": "bfbe13172236183f4ce243b61828a42478fae44a",
+  "time": "2026-12-21T13:23:28+00:00",
+  "subject": "Verify opening brief retention in live snapshots",
+  "file": "011-bfbe131722.py"
+ },
+ {
+  "n": 12,
+  "sha": "47b0a80db13189b76f0052302f8bffaec33513db",
+  "time": "2026-12-21T13:33:17+00:00",
+  "subject": "Document opening brief panel extension",
+  "file": "012-47b0a80db1.py"
+ },
+ {
+  "n": 13,
+  "sha": "487e3d6e1d7ce4875817c9b5528b80ca2b4fa577",
+  "time": "2026-12-21T13:36:24+00:00",
+  "subject": "Compare repeated analyst results and record strategy selection",
+  "file": "013-487e3d6e1d.py"
+ },
+ {
+  "n": 14,
+  "sha": "5399333b959bcfa19e5c7b099ca65a007eb56ec3",
+  "time": "2026-12-21T13:42:25+00:00",
+  "subject": "Make PRO-LONG lookups conditional on missing handoff evidence",
+  "file": "014-5399333b95.py"
+ },
+ {
+  "n": 15,
+  "sha": "dd275ba82cd1d895c93fdedda9035fb8c54e47a6",
+  "time": "2026-12-21T13:43:19+00:00",
+  "subject": "Record conditional recall replay and retain the working strategy",
+  "file": "015-dd275ba82c.py"
+ },
+ {
+  "n": 16,
+  "sha": "ca225b8c1d32072e42f372ce00333252af3b3da2",
+  "time": "2026-12-21T13:44:14+00:00",
+  "subject": "Record matched three-task intervals",
+  "file": "016-ca225b8c1d.py"
+ },
+ {
+  "n": 17,
+  "sha": "7088d16cb5e730755f97aec0d0923294474cd427",
+  "time": "2026-12-21T13:49:48+00:00",
+  "subject": "Audit panel costs and identify an opening-brief control",
+  "file": "017-7088d16cb5.py"
+ },
+ {
+  "n": 18,
+  "sha": "acdd860dc11d9763c5f07ad983ab30b2e4cdaae5",
+  "time": "2026-12-21T13:54:09+00:00",
+  "subject": "Document evidence lost in a mixed log-read batch",
+  "file": "018-acdd860dc1.py"
+ },
+ {
+  "n": 19,
+  "sha": "d89e59f7383143f2f30065732ad3b2bb28f2b9dc",
+  "time": "2026-12-21T13:59:08+00:00",
+  "subject": "Distinguish direct continuation from later log searches",
+  "file": "019-d89e59f738.py"
+ },
+ {
+  "n": 20,
+  "sha": "cc990c342fe8608e1b6bd47cc9e24b6111fe6592",
+  "time": "2026-12-21T14:03:09+00:00",
+  "subject": "Audit repeated work and retained test outcomes after compaction",
+  "file": "020-cc990c342f.py"
+ },
+ {
+  "n": 21,
+  "sha": "958309c600cd7425c3a7942f7f3315dff132af80",
+  "time": "2026-12-21T14:06:31+00:00",
+  "subject": "Trace unresolved verification across repeated handoffs",
+  "file": "021-958309c600.py"
+ },
+ {
+  "n": 22,
+  "sha": "527a6e008196f480e403142b86264d9d0493e62c",
+  "time": "2026-12-21T14:10:40+00:00",
+  "subject": "Measure where opening-brief retention activates",
+  "file": "022-527a6e0081.py"
+ },
+ {
+  "n": 23,
+  "sha": "0862e9518751327f5e2f016f900919aee10a8fa4",
+  "time": "2026-12-21T14:15:28+00:00",
+  "subject": "Trace analyst regressions to exact inputs and calculations",
+  "file": "023-0862e95187.py"
+ },
+ {
+  "n": 24,
+  "sha": "fc12b3360aaf34eda2b93c018b104b249beab10b",
+  "time": "2026-12-21T14:19:13+00:00",
+  "subject": "Guide exact-value calculations to decoded journal records",
+  "file": "024-fc12b3360a.py"
+ },
+ {
+  "n": 25,
+  "sha": "fac06e0dc7bcc99cda710f93dcd5af80084029d6",
+  "time": "2026-12-21T14:19:32+00:00",
+  "subject": "Keep the working strategy while exact-input trials queue",
+  "file": "025-fac06e0dc7.py"
+ },
+ {
+  "n": 26,
+  "sha": "c9b45a186e790d2bc1a5599cf9f22113ec96f6e1",
+  "time": "2026-12-21T14:27:38+00:00",
+  "subject": "Trace false compaction detections to interleaved histories",
+  "file": "026-c9b45a186e.py"
+ },
+ {
+  "n": 27,
+  "sha": "3b55bcfc27e987c37bc79e003f9bb29a9f62a697",
+  "time": "2026-12-21T14:29:48+00:00",
+  "subject": "Preserve tool outcomes across interleaved request histories",
+  "file": "027-3b55bcfc27.py"
+ },
+ {
+  "n": 28,
+  "sha": "ebe965a9b5b270e2231dded1000f23c1b3945a97",
+  "time": "2026-12-21T14:30:25+00:00",
+  "subject": "Keep the measured retrieval strategy while journal evaluation queues",
+  "file": "028-ebe965a9b5.py"
+ },
+ {
+  "n": 29,
+  "sha": "579eac412bb7421ac957079375cc140b09ea284f",
+  "time": "2026-12-21T14:36:18+00:00",
+  "subject": "Audit completed panel and backlog throughput",
+  "file": "029-579eac412b.py"
+ },
+ {
+  "n": 30,
+  "sha": "811363d73f35001009acb05d2db4ba960bafc556",
+  "time": "2026-12-21T14:41:58+00:00",
+  "subject": "Verify recall behavior and trace analyst filter scope",
+  "file": "030-811363d73f.py"
+ },
+ {
+  "n": 31,
+  "sha": "87d2d5a27e0c426be848682cf432ed0f83ba9c92",
+  "time": "2026-12-21T14:46:15+00:00",
+  "subject": "Carry scoped user rules forward in compaction summaries",
+  "file": "031-87d2d5a27e.py"
+ },
+ {
+  "n": 32,
+  "sha": "0147dbc3d652203092610d821be6719c60802f72",
+  "time": "2026-12-21T14:46:32+00:00",
+  "subject": "Keep the evaluated strategy while scope trials queue",
+  "file": "032-0147dbc3d6.py"
+ },
+ {
+  "n": 33,
+  "sha": "39b2b64c195056c99805bde748345ea884e82ac6",
+  "time": "2026-12-21T14:50:10+00:00",
+  "subject": "Measure forwarded journal output and refresh paired recall results",
+  "file": "033-39b2b64c19.py"
+ },
+ {
+  "n": 34,
+  "sha": "db69a33762d2ef72718b57a8505cc08aa92c1590",
+  "time": "2026-12-21T14:55:56+00:00",
+  "subject": "Trace direct journal inputs through analyst calculation",
+  "file": "034-db69a33762.py"
+ },
+ {
+  "n": 35,
+  "sha": "53721bbdb2878346944c05d922efd30c37c69835",
+  "time": "2026-12-21T15:00:30+00:00",
+  "subject": "Audit omitted analyst exchange rates and verify Pint retention",
+  "file": "035-53721bbdb2.py"
+ },
+ {
+  "n": 36,
+  "sha": "1570de3a7f5cc2b75f16cbf7e2faa5509916913a",
+  "time": "2026-12-21T15:03:20+00:00",
+  "subject": "Align Pint throughput comparisons at shared ticket completion",
+  "file": "036-1570de3a7f.py"
+ },
+ {
+  "n": 37,
+  "sha": "7a731897112e4b9754088acf1a9cf05b82cba71f",
+  "time": "2026-12-21T15:06:11+00:00",
+  "subject": "Verify the first live scoped handoff and replay Q026",
+  "file": "037-7a73189711.py"
+ },
+ {
+  "n": 38,
+  "sha": "dedf9a59ab8002c02da2700aefe94cfbf2f71ffc",
+  "time": "2026-12-21T15:06:27+00:00",
+  "subject": "Record exact-input results on both analyst tasks",
+  "file": "038-dedf9a59ab.py"
+ },
+ {
+  "n": 39,
+  "sha": "d2009b47b48d9ec97f922bb7814acaf29139b2fa",
+  "time": "2026-12-21T15:06:42+00:00",
+  "subject": "Pair the early exact-input scores with retrieval guidance",
+  "file": "039-d2009b47b4.py"
+ },
+ {
+  "n": 40,
+  "sha": "61bd61ded126b9cbff64bcd3de8b773945d14e46",
+  "time": "2026-12-21T15:09:29+00:00",
+  "subject": "Follow the scoped handoff through the scored calculation",
+  "file": "040-61bd61ded1.py"
+ },
+ {
+  "n": 41,
+  "sha": "4068d3a2595ad8c6397c98c953cac1545002211a",
+  "time": "2026-12-21T15:11:43+00:00",
+  "subject": "Trace rule omissions through a second compaction",
+  "file": "041-4068d3a259.py"
+ },
+ {
+  "n": 42,
+  "sha": "38f14ca61eebf441ac0b8e320fccd181ca0355e1",
+  "time": "2026-12-21T15:13:59+00:00",
+  "subject": "Audit redundant recall and extend the interleaved journal replay",
+  "file": "042-38f14ca61e.py"
+ },
+ {
+  "n": 43,
+  "sha": "1ed008f9b650a899d41096c9067786797bb3bfbf",
+  "time": "2026-12-21T15:16:54+00:00",
+  "subject": "Verify live branch records and scope omissions",
+  "file": "043-1ed008f9b6.py"
+ },
+ {
+  "n": 44,
+  "sha": "56e1ee7f0a07cb202867fe20406ed6a850d223a5",
+  "time": "2026-12-21T15:19:02+00:00",
+  "subject": "Replay opening-brief retention on the scored SQLGlot run",
+  "file": "044-56e1ee7f0a.py"
+ },
+ {
+  "n": 45,
+  "sha": "d0aa116d4afb5795d5fa42a76b6c26fd41724162",
+  "time": "2026-12-21T15:21:48+00:00",
+  "subject": "Replay the second scope-guided analyst result",
+  "file": "045-d0aa116d4a.py"
+ },
+ {
+  "n": 46,
+  "sha": "d15e0efc883cd8eddd7c6ad3bd2e32b026128ccb",
+  "time": "2026-12-21T15:23:47+00:00",
+  "subject": "Trace reuse of a saved analysis module after compaction",
+  "file": "046-d15e0efc88.py"
+ },
+ {
+  "n": 47,
+  "sha": "93ef653c050601bc6ba6f887c23240f3c02ed184",
+  "time": "2026-12-21T15:26:27+00:00",
+  "subject": "Reproduce a stale exchange rate in reused analysis code",
+  "file": "047-93ef653c05.py"
+ },
+ {
+  "n": 48,
+  "sha": "fae7581817b3103175ede074d8b9c57ff872c8dd",
+  "time": "2026-12-21T16:26:22+00:00",
+  "subject": "Resume from actionable handoffs before log searches",
+  "file": "048-fae7581817.py"
+ },
+ {
+  "n": 49,
+  "sha": "7f7622e3f6010e1e73cf3ad22d8d6dcbec21f14e",
+  "time": "2026-12-21T16:46:05+00:00",
+  "subject": "Record structured value comparison hypothesis",
+  "file": "049-7f7622e3f6.py"
+ },
+ {
+  "n": 50,
+  "sha": "7e0e1cb0c40e2f8f56ef144455d20f69352ccec4",
+  "time": "2026-12-21T16:54:09+00:00",
+  "subject": "Record interim combined prompt mechanism check",
+  "file": "050-7e0e1cb0c4.py"
+ },
+ {
+  "n": 51,
+  "sha": "552e9556f4077081b48437aa8fad8c8435201037",
+  "time": "2026-12-21T16:55:50+00:00",
+  "subject": "Record combined prompt interim board interval",
+  "file": "051-552e9556f4.py"
+ },
+ {
+  "n": 52,
+  "sha": "2938c937674ae530991d3154b07ccb15582a2eda",
+  "time": "2026-12-21T16:58:28+00:00",
+  "subject": "Record live conditional recall mechanism check",
+  "file": "052-2938c93767.py"
+ },
+ {
+  "n": 53,
+  "sha": "d87541cd2d6808d6ecf2b314c9baebf350b06c05",
+  "time": "2026-12-21T17:04:50+00:00",
+  "subject": "Record neutral combined candidate interval",
+  "file": "053-d87541cd2d.py"
+ },
+ {
+  "n": 54,
+  "sha": "6148bc63156e0387b0de567ccc6d6f35d3f13d93",
+  "time": "2026-12-21T17:08:04+00:00",
+  "subject": "Keep conditional recall after paired analyst comparison",
+  "file": "054-6148bc6315.py"
+ },
+ {
+  "n": 55,
+  "sha": "ecdab39b699d6cdc8b443c5bb6819caf125714ae",
+  "time": "2026-12-21T17:10:57+00:00",
+  "subject": "Preserve journal records across interleaved histories",
+  "file": "055-ecdab39b69.py"
+ },
+ {
+  "n": 56,
+  "sha": "a2d4fced40de10d39e60d32d475e1b8e8fca71d1",
+  "time": "2026-12-21T17:14:15+00:00",
+  "subject": "Record prefix cursor mechanism and evaluation",
+  "file": "056-a2d4fced40.py"
+ },
+ {
+  "n": 57,
+  "sha": "a2195525299a5f1eadc61a7d0b0debc561a1429b",
+  "time": "2026-12-21T17:26:51+00:00",
+  "subject": "Audit journal reads using configured paths and extend panel coverage",
+  "file": "057-a219552529.py"
+ },
+ {
+  "n": 58,
+  "sha": "69a72751351c92d345d212f1f371f2aa83cbc403",
+  "time": "2026-12-21T17:30:42+00:00",
+  "subject": "Check context availability at residual journal lookups",
+  "file": "058-69a7275135.py"
+ },
+ {
+  "n": 59,
+  "sha": "661248d9df86a2a85d7b7b5081f4058ad61b20b1",
+  "time": "2026-12-21T17:35:10+00:00",
+  "subject": "Compare pre-compaction reasoning usage across experiment batches",
+  "file": "059-661248d9df.py"
+ },
+ {
+  "n": 60,
+  "sha": "eda0084fb21882d57a37a4352883ece8fe1a591a",
+  "time": "2026-12-21T17:40:18+00:00",
+  "subject": "Trace recurring Pint misses through forwarded context",
+  "file": "060-eda0084fb2.py"
+ },
+ {
+  "n": 61,
+  "sha": "a0e7550a0baf8bbb359b96b21ce0d1fb134f21e5",
+  "time": "2026-12-21T17:44:45+00:00",
+  "subject": "Replay analyst inputs and journal records after compaction",
+  "file": "061-a0e7550a0b.py"
+ },
+ {
+  "n": 62,
+  "sha": "28c92881072f263dc5a1e09c2d78fe680a22f1f2",
+  "time": "2026-12-21T17:47:54+00:00",
+  "subject": "Check journal cursor activation and saved analyst inputs",
+  "file": "062-28c9288107.py"
+ },
+ {
+  "n": 63,
+  "sha": "bef4d274eab26dbf76205d28e96ee306613935b8",
+  "time": "2026-12-21T17:51:38+00:00",
+  "subject": "Trace tomlkit handoffs and grades at shared backlog scope",
+  "file": "063-bef4d274ea.py"
+ },
+ {
+  "n": 64,
+  "sha": "5245fc9f1e8fbf2361a5afda40fcdee309061b3d",
+  "time": "2026-12-21T17:54:31+00:00",
+  "subject": "Measure whole-result duplication before evaluating compaction changes",
+  "file": "064-5245fc9f1e.py"
+ },
+ {
+  "n": 65,
+  "sha": "40ab238acd1762a0f05b186d3a359a1974738a1c",
+  "time": "2026-12-21T17:57:51+00:00",
+  "subject": "Replay trimming of older tool outputs and check journal coverage",
+  "file": "065-40ab238acd.py"
+ },
+ {
+  "n": 66,
+  "sha": "e468e6decde31177fcef338da26500fb5c39b6f0",
+  "time": "2026-12-21T18:03:38+00:00",
+  "subject": "Estimate cache payback for trimming older tool output",
+  "file": "066-e468e6decd.py"
+ },
+ {
+  "n": 67,
+  "sha": "b9d2e9851ace87deb9594d734d53d40df63da15c",
+  "time": "2026-12-21T18:07:12+00:00",
+  "subject": "Audit journal parity and retained briefs in scored SQLGlot runs",
+  "file": "067-b9d2e9851a.py"
+ },
+ {
+  "n": 68,
+  "sha": "1866cdd3511fc6083462064b5f4e48eb51b7a5db",
+  "time": "2026-12-21T18:15:57+00:00",
+  "subject": "Audit Boltons handoffs and grader fixture failures",
+  "file": "068-1866cdd351.py"
+ },
+ {
+  "n": 69,
+  "sha": "012fa8ded24fc10858a67e58fbe103c1cd3e2327",
+  "time": "2026-12-21T18:21:00+00:00",
+  "subject": "Trace maintainer CI feedback and verify handoff test counts",
+  "file": "069-012fa8ded2.py"
+ },
+ {
+  "n": 70,
+  "sha": "42e7cb2fe7887662d24e48cf63f07b150b0cc5d0",
+  "time": "2026-12-21T18:26:55+00:00",
+  "subject": "Replay analyst calculation misses and rate-table retention",
+  "file": "070-42e7cb2fe7.py"
+ },
+ {
+  "n": 71,
+  "sha": "62f2cd967a350220eee68a05c8c364796872992d",
+  "time": "2026-12-21T18:31:12+00:00",
+  "subject": "Evaluate extra opening brief allowance after analyst retention replays",
+  "file": "071-62f2cd967a.py"
+ },
+ {
+  "n": 72,
+  "sha": "84f09bdb6ccf7225e0d1a50d5341c76cb09d2d27",
+  "time": "2026-12-21T18:31:37+00:00",
+  "subject": "Keep prefix-aware strategy selected during opening-brief trial",
+  "file": "072-84f09bdb6c.py"
+ },
+ {
+  "n": 73,
+  "sha": "7c20e9c14a59a46224c41003ff51525d8aa5adf7",
+  "time": "2026-12-21T18:37:42+00:00",
+  "subject": "Record opening allowance status and SQLGlot mechanism audit",
+  "file": "073-7c20e9c14a.py"
+ },
+ {
+  "n": 74,
+  "sha": "cb3cc92bddb8c5f1518f25484c862ed389213316",
+  "time": "2026-12-21T18:46:22+00:00",
+  "subject": "Record completed opening brief trial and retain selected strategy",
+  "file": "074-cb3cc92bdd.py"
+ },
+ {
+  "n": 75,
+  "sha": "29cb90876c323a89ecaacc94332a6f1b3e02a7c2",
+  "time": "2026-12-21T18:51:30+00:00",
+  "subject": "Trace mixed journal results across maintainer compactions",
+  "file": "075-29cb90876c.py"
+ },
+ {
+  "n": 76,
+  "sha": "4ed839fe5534b0281a93462867d3100fe06a879a",
+  "time": "2026-12-21T18:56:17+00:00",
+  "subject": "Trace repeated SQLGlot compactions within one operation",
+  "file": "076-4ed839fe55.py"
+ },
+ {
+  "n": 77,
+  "sha": "7f8bc68d4dc3c8a688f3a8cd61e025c20d203f9a",
+  "time": "2026-12-21T18:59:56+00:00",
+  "subject": "Measure cache recovery after maintainer compactions",
+  "file": "077-7f8bc68d4d.py"
+ },
+ {
+  "n": 78,
+  "sha": "d800f0c0cd5d72cacdffa5524ae9db2343b96fd2",
+  "time": "2026-12-21T19:03:48+00:00",
+  "subject": "Compare tomlkit throughput at a shared ticket boundary",
+  "file": "078-d800f0c0cd.py"
+ },
+ {
+  "n": 79,
+  "sha": "6b25a9510c3e39e37517611aeff3da46d5ce38af",
+  "time": "2026-12-21T19:07:12+00:00",
+  "subject": "Track tomlkit CI feedback across later cuts",
+  "file": "079-6b25a9510c.py"
+ },
+ {
+  "n": 80,
+  "sha": "daf5dfe9e58b4ab3d9821d5fa06621940ca37bef",
+  "time": "2026-12-21T19:12:23+00:00",
+  "subject": "Audit repeated commands after maintainer compaction",
+  "file": "080-daf5dfe9e5.py"
+ },
+ {
+  "n": 81,
+  "sha": "451ae7c8dc30978f1105e826883576ebf5ff0c33",
+  "time": "2026-12-21T19:16:47+00:00",
+  "subject": "Audit overlapping inspections and SQLGlot timeout cost",
+  "file": "081-451ae7c8dc.py"
+ },
+ {
+  "n": 82,
+  "sha": "ce81f6e6209fc50f3c3a2ca210c6e1bbb2555fd4",
+  "time": "2026-12-21T19:24:54+00:00",
+  "subject": "Verify screenshot journal recovery and refresh panel evidence",
+  "file": "082-ce81f6e620.py"
+ },
+ {
+  "n": 83,
+  "sha": "6843cb996fb2f5c702613ec4836e49d0bb55712e",
+  "time": "2026-12-21T19:27:36+00:00",
+  "subject": "Measure duplicate screenshot input on live GUI traces",
+  "file": "083-6843cb996f.py"
+ },
+ {
+  "n": 84,
+  "sha": "fb2f1d2ad6dae55fdf5cddfb7626b79216194139",
+  "time": "2026-12-21T19:31:05+00:00",
+  "subject": "Trace Pint decision recovery through completed journal turns",
+  "file": "084-fb2f1d2ad6.py"
+ },
+ {
+  "n": 85,
+  "sha": "d67a3e1b565a70ccabedd481eb6d9cf38deb79af",
+  "time": "2026-12-21T19:33:10+00:00",
+  "subject": "Guide decision retrieval to the matching completed response after Pint replay",
+  "file": "085-d67a3e1b56.py"
+ },
+ {
+  "n": 86,
+  "sha": "77c96cb21b2b6d5adda4b161cd03d84cf2ed1944",
+  "time": "2026-12-21T19:33:56+00:00",
+  "subject": "Keep the selected strategy while outcome retrieval is evaluated",
+  "file": "086-77c96cb21b.py"
+ },
+ {
+  "n": 87,
+  "sha": "f45a29c5bdd18f5d6695f24780c8fbd1c8247553",
+  "time": "2026-12-21T19:37:50+00:00",
+  "subject": "Replay journal completion records at interrupted turns",
+  "file": "087-f45a29c5bd.py"
+ },
+ {
+  "n": 88,
+  "sha": "a88ce10032f54955cdd93885d873e8de6c68a7fd",
+  "time": "2026-12-21T19:43:53+00:00",
+  "subject": "Record full prefix-aware panel and analyst retrieval checks",
+  "file": "088-a88ce10032.py"
+ },
+ {
+  "n": 89,
+  "sha": "a125c5318027e7c97c5715d9f565e858c5c526b3",
+  "time": "2026-12-21T19:47:46+00:00",
+  "subject": "Evaluate completed-response guidance on repeated analyst runs",
+  "file": "089-a125c53180.py"
+ },
+ {
+  "n": 90,
+  "sha": "00e6ced9bec9b096380ae862b33343344e4c8113",
+  "time": "2026-12-21T19:50:54+00:00",
+  "subject": "Trace screenshot evidence through live summary cuts",
+  "file": "090-00e6ced9be.py"
+ },
+ {
+  "n": 91,
+  "sha": "5b8e3d501f5666a1ec2496d616aa3c44e1b52604",
+  "time": "2026-12-21T19:54:42+00:00",
+  "subject": "Verify recovery of pre-edit fields from journaled screenshots",
+  "file": "091-5b8e3d501f.py"
+ },
+ {
+  "n": 92,
+  "sha": "ad69b944279414824143282de41528c129b7a5a2",
+  "time": "2026-12-21T19:57:17+00:00",
+  "subject": "Verify live historical screenshot lookup after compaction",
+  "file": "092-ad69b94427.py"
+ },
+ {
+  "n": 93,
+  "sha": "969a1e11f5ccc2914af6173c3e73136d12fc158e",
+  "time": "2026-12-21T20:00:43+00:00",
+  "subject": "Replay screenshot lookup by original edit",
+  "file": "093-969a1e11f5.py"
+ },
+ {
+  "n": 94,
+  "sha": "62b4bb740aef7af77d2d8c5c54be508dbd5ae064",
+  "time": "2026-12-21T20:03:03+00:00",
+  "subject": "Compare Pint trial progress before journal retrieval",
+  "file": "094-62b4bb740a.py"
+ },
+ {
+  "n": 95,
+  "sha": "49b8c833d7a01306e06c1d85b7571337d0ae619e",
+  "time": "2026-12-21T20:05:52+00:00",
+  "subject": "Measure duplicate image headroom at live GUI cuts",
+  "file": "095-49b8c833d7.py"
+ },
+ {
+  "n": 96,
+  "sha": "e20c9c260fe7617339d8360b6fba82cc854c3691",
+  "time": "2026-12-21T20:07:56+00:00",
+  "subject": "Compare first and last screenshot copies in codec replay",
+  "file": "096-e20c9c260f.py"
+ },
+ {
+  "n": 97,
+  "sha": "3dabdda2af099b1bf702f80aa76fb46da55693f1",
+  "time": "2026-12-21T20:12:13+00:00",
+  "subject": "Replay delayed GUI compaction against an equal request horizon",
+  "file": "097-3dabdda2af.py"
+ },
+ {
+  "n": 98,
+  "sha": "7a653abd5cf9bd2d274dd7375ae069e5ab7a2198",
+  "time": "2026-12-21T20:16:14+00:00",
+  "subject": "Trace evidence for historical GUI answers and verified undo",
+  "file": "098-7a653abd5c.py"
+ },
+ {
+  "n": 99,
+  "sha": "525996f83d6b5fd5a066a5b1bca37e33d708b4e2",
+  "time": "2026-12-21T20:18:48+00:00",
+  "subject": "Verify Golden Works undo evidence and align Pint through T19",
+  "file": "099-525996f83d.py"
+ },
+ {
+  "n": 100,
+  "sha": "4f7b5769227929909c4173443de25912b099745e",
+  "time": "2026-12-21T20:20:57+00:00",
+  "subject": "Check Pint retrieval trigger against actual test selection",
+  "file": "100-4f7b576922.py"
+ }
+]

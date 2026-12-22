@@ -1,0 +1,45 @@
+{
+ "id": "1221-193311-completed-response",
+ "created": "2026-12-21T19:33:11+00:00",
+ "strategy_source": "/workspace/strategy.py",
+ "version": {
+  "commit": "d67a3e1b565a70ccabedd481eb6d9cf38deb79af",
+  "subject": "Guide decision retrieval to the matching completed response after Pint replay"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "running",
+ "cells": [
+  {
+   "name": "maint-pint-backlog-r1",
+   "task": "/opt/ar/tasks/maint-pint-backlog",
+   "rep": 1
+  },
+  {
+   "name": "maint-pint-backlog-r2",
+   "task": "/opt/ar/tasks/maint-pint-backlog",
+   "rep": 2
+  },
+  {
+   "name": "maint-pint-backlog-r3",
+   "task": "/opt/ar/tasks/maint-pint-backlog",
+   "rep": 3
+  },
+  {
+   "name": "analyst-s2-r1",
+   "task": "/opt/ar/tasks/analyst-s2",
+   "rep": 1
+  },
+  {
+   "name": "analyst-s2-r2",
+   "task": "/opt/ar/tasks/analyst-s2",
+   "rep": 2
+  },
+  {
+   "name": "analyst-s2-r3",
+   "task": "/opt/ar/tasks/analyst-s2",
+   "rep": 3
+  }
+ ]
+}

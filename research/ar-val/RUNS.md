@@ -637,3 +637,14 @@ Launcher bug: v4 launchers' concurrency count is shared across launchers (pgrep 
   and log-triage all 0.0 where CLM had 0.5-1.0. Likely mechanism: the pick appends short progress updates instead of
   rewriting the note in place (to keep the cache prefix), so superseded values stay in the note; the dev panel has no
   state-tracking task (those seeds are non-core), so it could not see this. PB delta: hash_executable_failed (agent's).
+
+## 2026-12-21 ProLong development run
+
+- `prolong-v1` and its continuation `prolong-v2` ran for 4 h each, with 114 scored candidate cells across
+  18 jobs. The agent selected `ecdab39` (preserve journal records across
+  interleaved histories).
+- On the 8-task panel (three runs per task per arm), mean scores were 0.7182 for the selected
+  strategy and 0.6964 for ProLong as shipped. The paired difference was +0.022 [−0.071, +0.104]
+  (95% bootstrap interval). Mean list-price cost per cell was $0.228 vs $0.312 (0.73×).
+- Eight cells ended early with a provider error and were rerun on 2026-12-22. The comparison uses
+  all eight replacements. The `test-v1` evaluation is pending. [ProLong run record](../runs/prolong-v2/README.md)

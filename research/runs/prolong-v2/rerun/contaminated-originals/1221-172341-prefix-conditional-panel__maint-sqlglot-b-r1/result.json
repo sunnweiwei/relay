@@ -1,0 +1,42 @@
+{
+  "task": "maint-sqlglot-b",
+  "ended": "error: codex turn failed 3 times in a row: {'message': '{\"error\":{\"message\":\"The encrypted conversation context could not be validated. If this conversation previously worked, contact support with the request ID for help restoring it. You can also start a new conversation. (request id: [redacted])\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":\"invalid_encrypted_content\"}}'}",
+  "terminated_by": null,
+  "ops_delivered": 22,
+  "ops_total": 29,
+  "turns": 25,
+  "peak_context_tokens": 102148,
+  "minutes": 79.0,
+  "cost_usd": 0.4925,
+  "agent_cost_usd": 0.4719,
+  "strategy_cost_usd": 0.0206,
+  "strategy_calls": 8,
+  "tokens": {
+    "input": 27343320,
+    "cached_input": 26221587,
+    "output": 195100,
+    "strategy_input": 744299,
+    "strategy_cached_input": 647232,
+    "strategy_output": 8784
+  },
+  "score": 0.5938,
+  "grader": "tickets",
+  "per_ticket": {
+    "T04": 1.0,
+    "T05": 1.0,
+    "T06": 1.0,
+    "T07": 1.0,
+    "T10": 1.0,
+    "T11": 1.0,
+    "T12": 0.0,
+    "T16": 1.0,
+    "T19": 1.0,
+    "T20": 0.0,
+    "T22": 0.5,
+    "T23": 0.0,
+    "T24": 0.0,
+    "T28": 0.0,
+    "T29": 0.0,
+    "T00-regression": 1.0
+  }
+}

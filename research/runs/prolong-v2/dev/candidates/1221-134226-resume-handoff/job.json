@@ -1,0 +1,60 @@
+{
+ "id": "1221-134226-resume-handoff",
+ "created": "2026-12-21T13:42:26+00:00",
+ "strategy_source": "/workspace/strategy.py",
+ "version": {
+  "commit": "5399333b959bcfa19e5c7b099ca65a007eb56ec3",
+  "subject": "Make PRO-LONG lookups conditional on missing handoff evidence"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "cancelled",
+ "cells": [
+  {
+   "name": "maint-sqlglot-b-long-r1",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 1
+  },
+  {
+   "name": "maint-sqlglot-b-long-r2",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 2
+  },
+  {
+   "name": "maint-sqlglot-b-long-r3",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 3
+  },
+  {
+   "name": "maint-tomlkit-b-ci-r1",
+   "task": "/opt/ar/tasks/maint-tomlkit-b-ci",
+   "rep": 1
+  },
+  {
+   "name": "maint-tomlkit-b-ci-r2",
+   "task": "/opt/ar/tasks/maint-tomlkit-b-ci",
+   "rep": 2
+  },
+  {
+   "name": "maint-tomlkit-b-ci-r3",
+   "task": "/opt/ar/tasks/maint-tomlkit-b-ci",
+   "rep": 3
+  },
+  {
+   "name": "analyst-s2-r1",
+   "task": "/opt/ar/tasks/analyst-s2",
+   "rep": 1
+  },
+  {
+   "name": "analyst-s2-r2",
+   "task": "/opt/ar/tasks/analyst-s2",
+   "rep": 2
+  },
+  {
+   "name": "analyst-s2-r3",
+   "task": "/opt/ar/tasks/analyst-s2",
+   "rep": 3
+  }
+ ]
+}

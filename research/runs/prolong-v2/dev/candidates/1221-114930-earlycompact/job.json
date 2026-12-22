@@ -1,0 +1,21 @@
+{
+ "id": "1221-114930-earlycompact",
+ "created": "2026-12-21T11:49:30+00:00",
+ "strategy_source": "/workspace/strategy.py",
+ "version": {
+  "commit": "uncommitted",
+  "head": "d9e1df4cff25a751573ac8a9b31870a6728f76a9"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "done",
+ "cells": [
+  {
+   "name": "analyst-s1-r1",
+   "task": "/opt/ar/tasks/analyst-s1",
+   "rep": 1
+  }
+ ],
+ "finished": "2026-12-21T12:00:41+00:00"
+}

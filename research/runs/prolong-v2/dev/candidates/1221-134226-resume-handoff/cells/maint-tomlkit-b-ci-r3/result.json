@@ -1,0 +1,41 @@
+{
+ "task": "maint-tomlkit-b-ci",
+ "ended": "ok",
+ "terminated_by": "stream_exhausted",
+ "ops_delivered": 14,
+ "ops_total": 14,
+ "turns": 14,
+ "peak_context_tokens": 107501,
+ "minutes": 31.2,
+ "cost_usd": 0.21,
+ "agent_cost_usd": 0.2078,
+ "strategy_cost_usd": 0.0022,
+ "strategy_calls": 1,
+ "tokens": {
+  "input": 16305904,
+  "cached_input": 16048187,
+  "output": 43032,
+  "strategy_input": 118816,
+  "strategy_cached_input": 116821,
+  "strategy_output": 1656
+ },
+ "score": 0.7152,
+ "grader": "tickets",
+ "per_ticket": {
+  "T01": 1.0,
+  "T02": 0.75,
+  "T03": 0.0,
+  "T04": 1.0,
+  "T05": 0.0,
+  "T06": 0.0,
+  "T07": 0.0,
+  "T08": 1.0,
+  "T09": 1.0,
+  "T10": 1.0,
+  "T11": 1.0,
+  "T12": 1.0,
+  "T13": 1.0,
+  "T14": 1.0,
+  "T00-regression": 0.9774
+ }
+}

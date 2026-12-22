@@ -1,0 +1,61 @@
+{
+ "id": "1221-162604-conditional-recall-followup",
+ "created": "2026-12-21T16:26:04+00:00",
+ "strategy_source": "/workspace/strategy.py",
+ "version": {
+  "commit": "5399333b959bcfa19e5c7b099ca65a007eb56ec3",
+  "subject": "Make PRO-LONG lookups conditional on missing handoff evidence"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "done",
+ "cells": [
+  {
+   "name": "maint-sqlglot-b-long-r1",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 1
+  },
+  {
+   "name": "maint-sqlglot-b-long-r2",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 2
+  },
+  {
+   "name": "maint-sqlglot-b-long-r3",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 3
+  },
+  {
+   "name": "maint-pint-backlog-r1",
+   "task": "/opt/ar/tasks/maint-pint-backlog",
+   "rep": 1
+  },
+  {
+   "name": "maint-pint-backlog-r2",
+   "task": "/opt/ar/tasks/maint-pint-backlog",
+   "rep": 2
+  },
+  {
+   "name": "maint-pint-backlog-r3",
+   "task": "/opt/ar/tasks/maint-pint-backlog",
+   "rep": 3
+  },
+  {
+   "name": "maint-tomlkit-backlog-r1",
+   "task": "/opt/ar/tasks/maint-tomlkit-backlog",
+   "rep": 1
+  },
+  {
+   "name": "maint-tomlkit-backlog-r2",
+   "task": "/opt/ar/tasks/maint-tomlkit-backlog",
+   "rep": 2
+  },
+  {
+   "name": "maint-tomlkit-backlog-r3",
+   "task": "/opt/ar/tasks/maint-tomlkit-backlog",
+   "rep": 3
+  }
+ ],
+ "finished": "2026-12-21T18:27:58+00:00"
+}

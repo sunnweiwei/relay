@@ -1,0 +1,90 @@
+{
+ "id": "1221-133301-openingbrief-panel",
+ "created": "2026-12-21T13:33:01+00:00",
+ "strategy_source": "/tmp/prolong_opening_brief.py",
+ "version": {
+  "commit": "938a4f0be87a013f0c1e656c826642a643e304f0",
+  "subject": "Retain the opening user brief within the compaction budget"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "cancelled",
+ "cells": [
+  {
+   "name": "maint-pint-backlog-r1",
+   "task": "/opt/ar/tasks/maint-pint-backlog",
+   "rep": 1
+  },
+  {
+   "name": "maint-pint-backlog-r2",
+   "task": "/opt/ar/tasks/maint-pint-backlog",
+   "rep": 2
+  },
+  {
+   "name": "maint-pint-backlog-r3",
+   "task": "/opt/ar/tasks/maint-pint-backlog",
+   "rep": 3
+  },
+  {
+   "name": "maint-tomlkit-backlog-r1",
+   "task": "/opt/ar/tasks/maint-tomlkit-backlog",
+   "rep": 1
+  },
+  {
+   "name": "maint-tomlkit-backlog-r2",
+   "task": "/opt/ar/tasks/maint-tomlkit-backlog",
+   "rep": 2
+  },
+  {
+   "name": "maint-tomlkit-backlog-r3",
+   "task": "/opt/ar/tasks/maint-tomlkit-backlog",
+   "rep": 3
+  },
+  {
+   "name": "maint-sqlglot-b-long-r1",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 1
+  },
+  {
+   "name": "maint-sqlglot-b-long-r2",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 2
+  },
+  {
+   "name": "maint-sqlglot-b-long-r3",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 3
+  },
+  {
+   "name": "maint-sqlglot-b-r1",
+   "task": "/opt/ar/tasks/maint-sqlglot-b",
+   "rep": 1
+  },
+  {
+   "name": "maint-sqlglot-b-r2",
+   "task": "/opt/ar/tasks/maint-sqlglot-b",
+   "rep": 2
+  },
+  {
+   "name": "maint-sqlglot-b-r3",
+   "task": "/opt/ar/tasks/maint-sqlglot-b",
+   "rep": 3
+  },
+  {
+   "name": "repo-session-boltons-r1",
+   "task": "/opt/ar/tasks/repo-session-boltons",
+   "rep": 1
+  },
+  {
+   "name": "repo-session-boltons-r2",
+   "task": "/opt/ar/tasks/repo-session-boltons",
+   "rep": 2
+  },
+  {
+   "name": "repo-session-boltons-r3",
+   "task": "/opt/ar/tasks/repo-session-boltons",
+   "rep": 3
+  }
+ ]
+}
