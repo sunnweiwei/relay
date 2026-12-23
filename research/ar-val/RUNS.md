@@ -647,4 +647,14 @@ Launcher bug: v4 launchers' concurrency count is shared across launchers (pgrep 
   strategy and 0.6964 for ProLong as shipped. The paired difference was +0.022 [−0.071, +0.104]
   (95% bootstrap interval). Mean list-price cost per cell was $0.228 vs $0.312 (0.73×).
 - Eight cells ended early with a provider error and were rerun on 2026-12-22. The comparison uses
-  all eight replacements. The `test-v1` evaluation is pending. [ProLong run record](../runs/prolong-v2/README.md)
+  all eight replacements. [ProLong run record](../runs/prolong-v2/README.md)
+
+## 2026-12-22 to 2026-12-23 ProLong test-v1 run
+
+- The pick `ecdab39` ran as `prolongv2` on Codex 0.167.0 + `gpt-6-luna` (medium effort).
+  It scored 0.427 on the main axis with 61/61 scores. The historical v4 ProLong arm scores
+  0.379 (+0.049 before rounding), with 54/61 scores. Its seven missing ContextBench
+  rewards count as zero. EdgeBench was reconstructed from v4 raw best scores with the
+  frozen anchors. [ProLong test results](../test-v1/results-prolong.md)
+- Recorded list-price cost was $21.33 over 60 measured cells, or $0.371 per cell averaged over
+  the seven slices. [ProLong cost](../test-v1/cost-summary-prolong.md)

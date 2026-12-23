@@ -4,7 +4,8 @@ The research phase of the `prolong` arm, run on the migrated lab on 2026-12-21. 
 (`prolong-v1`, then `prolong-v2` resuming it), 101 commits and 18 experiment jobs. The export
 contains 114 scored candidate cells and 24 scored starting-strategy cells.
 
-The test set (`test-v1`) has not been run yet; this package covers the development set only.
+This record covers the development run. The selected strategy was later evaluated on
+`test-v1`. [ProLong test results](../../test-v1/results-prolong.md)
 
 ## What was selected
 

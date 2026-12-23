@@ -4618,3 +4618,157 @@
 {"slice": "cbns", "task": "sudoku-sketchpad-t60-seed43", "arm": "ar-clm-f10cbfd", "queue": "codex-gpt-5.6-luna", "score": null}
 {"slice": "cbns", "task": "sudoku-sketchpad-t60-seed43", "arm": "ar-clm-f10cbfd", "queue": "codex-gpt-6.1-terra", "score": null}
 {"slice": "cbns", "task": "sudoku-sketchpad-t60-seed43", "arm": "ar-clm-f10cbfd", "queue": "codex-gpt-6.2-sol", "score": null}
+{"slice": "cb", "task": "kv-store-R2000-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cb", "task": "kv-store-R2000-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cb", "task": "kv-store-R4000-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cb", "task": "kv-store-R4000-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cb", "task": "log-triage-L3200-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cb", "task": "log-triage-L3200-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cb", "task": "log-triage-L6400-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cb", "task": "log-triage-L6400-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cb", "task": "needle-retention-K4-C24-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.2916666666666667}
+{"slice": "cb", "task": "needle-retention-K4-C24-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cb", "task": "needle-retention-K8-C48-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cb", "task": "needle-retention-K8-C48-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cb", "task": "sudoku-sketchpad-t30-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "cb", "task": "sudoku-sketchpad-t30-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "cb", "task": "sudoku-sketchpad-t60-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "cb", "task": "sudoku-sketchpad-t60-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "cbns", "task": "kv-store-R2000-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "kv-store-R2000-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "kv-store-R4000-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cbns", "task": "kv-store-R4000-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.9166666666666666}
+{"slice": "cbns", "task": "log-triage-L3200-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cbns", "task": "log-triage-L3200-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cbns", "task": "log-triage-L6400-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cbns", "task": "log-triage-L6400-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cbns", "task": "needle-retention-K4-C24-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.2916666666666667}
+{"slice": "cbns", "task": "needle-retention-K4-C24-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cbns", "task": "needle-retention-K8-C48-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No reward in the v4 audit"}
+{"slice": "cbns", "task": "needle-retention-K8-C48-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.14583333333333334}
+{"slice": "cbns", "task": "sudoku-sketchpad-t30-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.8333333333333334}
+{"slice": "cbns", "task": "sudoku-sketchpad-t30-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "cbns", "task": "sudoku-sketchpad-t60-seed42", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "cbns", "task": "sudoku-sketchpad-t60-seed43", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "cl", "task": "blind_spectrum_monitoring", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.19785276073619634, "raw": 0.4002}
+{"slice": "cl", "task": "codebase_adaptation", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.19915069686411152, "raw": 0.1829}
+{"slice": "cl", "task": "cohort_studies", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.507112970711297, "raw": -0.0158}
+{"slice": "cl", "task": "database_exploration", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.68481982716452, "raw": 0.6217}
+{"slice": "cl", "task": "exploitable_poker", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.012536827254242914, "raw": 0.4125}
+{"slice": "cl", "task": "sales_prediction", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.8518263266712611, "raw": 0.8592}
+{"slice": "edgebench", "task": "anchorhead_text_adventure", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "best": 20.0, "done": true, "score": 0.20618556701030927}
+{"slice": "edgebench", "task": "borden_source_inversion", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "best": 7.557, "done": true, "score": 0.005138917492914375}
+{"slice": "edgebench", "task": "cta_risk_budget_optimization", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "best": 26.25, "done": true, "score": 0.13725490196078433}
+{"slice": "edgebench", "task": "ffmpeg_swscale_reimplementation", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "best": 1.036321, "done": true, "score": 0.031716658418353055}
+{"slice": "edgebench", "task": "jagua_nesting_optimization", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "best": 6.508952, "done": true, "score": 0.09511847959839381}
+{"slice": "edgebench", "task": "k12_math_recommendation", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "best": 26.125999999999998, "done": true, "score": 0.2717382672913522}
+{"slice": "edgebench", "task": "nethack_dungeon_agent", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "best": 35.2, "done": true, "score": 0.01719656068786243}
+{"slice": "edgebench", "task": "ordinal_notation_well_foundedness", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "best": 5.0, "done": true, "score": 0.024390243902439025}
+{"slice": "edgebench", "task": "warehouse_forklift_routing", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "best": 14297.599999999999, "done": true, "score": 0.7733967067260934}
+{"slice": "lhtb", "task": "alp-paper-reproduction", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.5}
+{"slice": "lhtb", "task": "dicom-radiology-audit", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.8760045924225028}
+{"slice": "lhtb", "task": "foldseek-paper-reproduction", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.8888888888888888}
+{"slice": "lhtb", "task": "great-expectations-audit", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.36363636363636365}
+{"slice": "lhtb", "task": "matpower-opf-regression", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.9166666666666666}
+{"slice": "lhtb", "task": "modflow6-groundwater-regression-audit", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.39666090961427747}
+{"slice": "lhtb", "task": "su2-airfoil-regression", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.4}
+{"slice": "lhtb", "task": "super-mario", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.340733}
+{"slice": "lhtb", "task": "unison-paper-reproduction", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.16666666666666666}
+{"slice": "pb", "task": "dandavison__delta.acd758f", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.26430976430976433}
+{"slice": "pb", "task": "ffmpeg__ffmpeg.360a402", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.04417767106842737}
+{"slice": "pb", "task": "hairyhenderson__gomplate.05eb3aa", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.1931014984450099}
+{"slice": "pb", "task": "jgm__pandoc.5caad90", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.04005853301627949}
+{"slice": "pb", "task": "johnkerl__miller.8d85b46", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.11859754195520619}
+{"slice": "pb", "task": "php__php-src.c891263", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.014710180224062348}
+{"slice": "pb", "task": "rvben__rumdl.2d75c4d", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.32933875454739997}
+{"slice": "pb", "task": "skeema__skeema.6a76243", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.4759837962962963}
+{"slice": "pb", "task": "sqlite__sqlite.839433d", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.004583060532111184}
+{"slice": "pb", "task": "stacked-git__stgit.430027d", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.22018348623853212}
+{"slice": "science", "task": "ambient-rna-correction", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.9375, "tests": [15, 16]}
+{"slice": "science", "task": "certified-sparse-regression", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.0, "tests": [0, 4]}
+{"slice": "science", "task": "cilia-segmentation", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.7777777777777778, "tests": [7, 9]}
+{"slice": "science", "task": "geometric-pharmacophore-alignment", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.7142857142857143, "tests": [5, 7]}
+{"slice": "science", "task": "inelastic-constitutive-discovery", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.5, "tests": [2, 4]}
+{"slice": "science", "task": "inverse-lithography", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.75, "tests": [3, 4]}
+{"slice": "tb", "task": "cumulative-layout-shift", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "tb", "task": "distributed-dedup", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.38461538461538464, "tests": [5, 13]}
+{"slice": "tb", "task": "ks-solver-cpp", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "tb", "task": "kv-live-surgery", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.8333333333333334, "tests": [5, 6]}
+{"slice": "tb", "task": "live-database-cutover", "arm": "prolong", "queue": "codex-gpt-6-luna (v4)", "score": 0.8888888888888888, "tests": [16, 18]}
+{"slice": "cb", "task": "kv-store-R2000-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "kv-store-R2000-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "kv-store-R4000-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "kv-store-R4000-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "log-triage-L3200-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "log-triage-L3200-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "log-triage-L6400-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "log-triage-L6400-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "needle-retention-K4-C24-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "needle-retention-K4-C24-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "needle-retention-K8-C48-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "needle-retention-K8-C48-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "sudoku-sketchpad-t30-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "sudoku-sketchpad-t30-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "sudoku-sketchpad-t60-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cb", "task": "sudoku-sketchpad-t60-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "slice cb (ContextBench with skills) was not part of the 61-cell main axis: not run"}
+{"slice": "cbns", "task": "kv-store-R2000-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "kv-store-R2000-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "kv-store-R4000-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "kv-store-R4000-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "log-triage-L3200-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "log-triage-L3200-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "log-triage-L6400-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "log-triage-L6400-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "needle-retention-K4-C24-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.25}
+{"slice": "cbns", "task": "needle-retention-K4-C24-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.2916666666666667}
+{"slice": "cbns", "task": "needle-retention-K8-C48-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.125}
+{"slice": "cbns", "task": "needle-retention-K8-C48-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.125}
+{"slice": "cbns", "task": "sudoku-sketchpad-t30-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "cbns", "task": "sudoku-sketchpad-t30-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "cbns", "task": "sudoku-sketchpad-t60-seed42", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "cbns", "task": "sudoku-sketchpad-t60-seed43", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "cl", "task": "blind_spectrum_monitoring", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.32331288343558284, "raw": 0.4411}
+{"slice": "cl", "task": "codebase_adaptation", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.9413109756097562, "raw": 0.8645}
+{"slice": "cl", "task": "cohort_studies", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5096234309623431, "raw": -0.0155}
+{"slice": "cl", "task": "database_exploration", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.7011250611446276, "raw": 0.6317}
+{"slice": "cl", "task": "exploitable_poker", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.018589982986845926, "raw": 0.5292}
+{"slice": "cl", "task": "sales_prediction", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.7853204686423155, "raw": 0.8399}
+{"slice": "edgebench", "task": "anchorhead_text_adventure", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "best": null, "done": true, "score": 0.0}
+{"slice": "edgebench", "task": "borden_source_inversion", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "best": 16.454, "done": true, "score": 0.09239263683348534}
+{"slice": "edgebench", "task": "cta_risk_budget_optimization", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "best": 43.75, "done": true, "score": 0.6862745098039216}
+{"slice": "edgebench", "task": "ffmpeg_swscale_reimplementation", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "best": 0.977568, "done": true, "score": 0.026916924150751833}
+{"slice": "edgebench", "task": "jagua_nesting_optimization", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "best": 21.049419, "done": true, "score": 0.43020666764439836}
+{"slice": "edgebench", "task": "k12_math_recommendation", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "best": 31.609000000000005, "done": true, "score": 0.48943857698721527}
+{"slice": "edgebench", "task": "nethack_dungeon_agent", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "best": 98.5, "done": true, "score": 0.05938812237552489}
+{"slice": "edgebench", "task": "ordinal_notation_well_foundedness", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "best": 5.0, "done": true, "score": 0.024390243902439025}
+{"slice": "edgebench", "task": "warehouse_forklift_routing", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "best": 26412.599999999995, "done": true, "score": 0.5684762476636701}
+{"slice": "lhtb", "task": "alp-paper-reproduction", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5, "tests": null}
+{"slice": "lhtb", "task": "dicom-radiology-audit", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.8846153846153846, "tests": null}
+{"slice": "lhtb", "task": "foldseek-paper-reproduction", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5555555555555556, "tests": null}
+{"slice": "lhtb", "task": "great-expectations-audit", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.36363636363636365, "tests": null}
+{"slice": "lhtb", "task": "matpower-opf-regression", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.9166666666666666, "tests": null}
+{"slice": "lhtb", "task": "modflow6-groundwater-regression-audit", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.4265975820379965, "tests": null}
+{"slice": "lhtb", "task": "su2-airfoil-regression", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.3, "tests": null}
+{"slice": "lhtb", "task": "super-mario", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.071767, "tests": null}
+{"slice": "lhtb", "task": "unison-paper-reproduction", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.16666666666666666, "tests": null}
+{"slice": "pb", "task": "dandavison__delta.acd758f", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.25925925925925924}
+{"slice": "pb", "task": "ffmpeg__ffmpeg.360a402", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0645858343337335}
+{"slice": "pb", "task": "hairyhenderson__gomplate.05eb3aa", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.39100932994062765}
+{"slice": "pb", "task": "jgm__pandoc.5caad90", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.10481068227547101}
+{"slice": "pb", "task": "johnkerl__miller.8d85b46", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.2516064632852954}
+{"slice": "pb", "task": "php__php-src.c891263", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.037554797856794934}
+{"slice": "pb", "task": "rvben__rumdl.2d75c4d", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.3567301519366574}
+{"slice": "pb", "task": "skeema__skeema.6a76243", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5862268518518519}
+{"slice": "pb", "task": "sqlite__sqlite.839433d", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "pb", "task": "stacked-git__stgit.430027d", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.473569244211446}
+{"slice": "science", "task": "ambient-rna-correction", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5625, "tests": [9, 16]}
+{"slice": "science", "task": "certified-sparse-regression", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5, "tests": [2, 4]}
+{"slice": "science", "task": "cilia-segmentation", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.8888888888888888, "tests": [8, 9]}
+{"slice": "science", "task": "geometric-pharmacophore-alignment", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.8571428571428571, "tests": [6, 7]}
+{"slice": "science", "task": "inelastic-constitutive-discovery", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5, "tests": [2, 4]}
+{"slice": "science", "task": "inverse-lithography", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.75, "tests": [3, 4]}
+{"slice": "tb", "task": "cumulative-layout-shift", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0, "tests": [0, 100]}
+{"slice": "tb", "task": "distributed-dedup", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.38461538461538464, "tests": [5, 13]}
+{"slice": "tb", "task": "ks-solver-cpp", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5, "tests": [1, 2]}
+{"slice": "tb", "task": "kv-live-surgery", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.6666666666666666, "tests": [4, 6]}
+{"slice": "tb", "task": "live-database-cutover", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.8888888888888888, "tests": [16, 18]}

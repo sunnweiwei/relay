@@ -67,7 +67,7 @@ python3 history_versions.py ../runs/research/NAME   # every version, for a curve
 - **ProLong** ran for 8 h in two resumed rounds. On the 8-task development panel with three repeats
   per task, the selected `ecdab39` scored 0.7182 vs 0.6964 for ProLong as shipped
   (paired difference +0.022, 95% bootstrap interval [−0.071, +0.104]) at 0.73× the list-price
-  cost per cell. The `test-v1` evaluation is pending. [ProLong run record](runs/prolong-v2/README.md)
+  cost per cell. [ProLong run record](runs/prolong-v2/README.md)
 
 ## Results (test set, main axis, Codex + gpt-6-luna)
 
@@ -80,6 +80,11 @@ python3 history_versions.py ../runs/research/NAME   # every version, for a curve
 | compaction pick 4addeed (`arcomp`) | 0.426 | 0.423 | 0.442 | 0.157 |
 | folding pick a13777a (`ar-fold-3842226`) | 0.409 | 0.376 | 0.603 | 0.158 |
 | CLM pick f10cbfd (`ar-clm-f10cbfd`) | 0.373 | 0.392 | 0.257 | 0.186 |
+| ProLong (v4) | 0.379 | 0.388 | 0.324 (9/16) | - |
+| ProLong pick ecdab39 (`prolongv2`) | 0.427 | 0.449 | 0.299 | 0.371 |
+
+The ProLong pick scored on all 61 tasks. Its historical baseline has seven missing ContextBench
+rewards, counted as zero in the main score. [ProLong test results](test-v1/results-prolong.md)
 
 - **Compaction research curve** (versions at 0.2 / 2.4 / 4.8 / 6.0 h): 0.403 / 0.440 / 0.405 / 0.426; the dev board's
   order among versions did not predict the test order (all within noise).
