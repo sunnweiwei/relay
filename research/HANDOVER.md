@@ -68,6 +68,10 @@ python3 history_versions.py ../runs/research/NAME   # every version, for a curve
   per task, the selected `ecdab39` scored 0.7182 vs 0.6964 for ProLong as shipped
   (paired difference +0.022, 95% bootstrap interval [−0.071, +0.104]) at 0.73× the list-price
   cost per cell. [ProLong run record](runs/prolong-v2/README.md)
+- **ACM** ran for 8 h in two resumed rounds. On the eight-task development panel, the
+  selected `aa73015` scored 0.6858 vs 0.4253 for the ACM reference (paired difference
+  +0.260, 95% bootstrap interval [+0.115, +0.403]). The pick has 23 scored runs and cost
+  0.95× the reference per evaluation at list price. [ACM run record](runs/acm-v2/README.md)
 
 ## Results (test set, main axis, Codex + gpt-6-luna)
 

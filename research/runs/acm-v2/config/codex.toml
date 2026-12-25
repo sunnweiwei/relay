@@ -1,0 +1,28 @@
+model_provider = "relay"
+web_search = "disabled"
+
+[model_providers]
+
+[model_providers.relay]
+name = "Relay"
+base_url = "https://provider.example/v1"
+env_key = "OPENAI_API_KEY"
+wire_api = "responses"
+supports_websockets = false
+
+[features]
+plugins = false
+remote_plugin = false
+plugin_discovery_prefetch = false
+apps = false
+goals = false
+memories = false
+browser_use = false
+computer_use = false
+image_generation = false
+
+[skills]
+include_instructions = false
+
+[skills.bundled]
+enabled = false

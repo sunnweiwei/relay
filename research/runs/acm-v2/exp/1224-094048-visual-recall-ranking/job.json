@@ -1,0 +1,21 @@
+{
+ "id": "1224-094048-visual-recall-ranking",
+ "created": "2026-12-24T09:40:48+00:00",
+ "strategy_source": "/workspace/exp/prototypes/visual-recall.py",
+ "version": {
+  "commit": "uncommitted",
+  "head": "2af2e43dcc7dc057e8b106c431e55c127cd34135"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "done",
+ "cells": [
+  {
+   "name": "gui-s1-r1",
+   "task": "/opt/ar/tasks/gui-s1",
+   "rep": 1
+  }
+ ],
+ "finished": "2026-12-24T11:53:18+00:00"
+}

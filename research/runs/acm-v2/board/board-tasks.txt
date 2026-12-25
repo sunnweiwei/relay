@@ -1,0 +1,21 @@
+panel: 8 tasks; reference: the start strategy (acm), 3-3 runs per task
+run-to-run noise of the reference (sd of one run's score, per task): median 0.094, max 0.212
+versions on the panel (score: mean difference from the reference, paired by task; * the interval is above 0):
+  uncommitted da78eadf (1224-165717-eval-uncommitted)            tasks 8/8  runs>=2  score +0.334 [+0.216, +0.458] *  cost $1.168/task (3.04x)
+  uncommitted 2fffa34f (1224-095119-summary-history)             tasks 5/8  runs>=1  score +0.283 [+0.203, +0.367] *  cost $0.158/task (0.73x)
+  aa73015270 Reject old task answers returned as ACM summarie    tasks 8/8  runs>=2  score +0.260 [+0.115, +0.403] *  cost $0.365/task (0.95x)
+  uncommitted 4ea510f6 (1224-192726-eval-uncommitted)            tasks 7/8  runs>=1  score +0.229 [+0.028, +0.409] *  cost $0.543/task (1.61x)
+  d4d8d463c7 Preserve working state with bounded ACM archives    tasks 8/8  runs>=3  score +0.225 [+0.070, +0.361] *  cost $0.331/task (0.86x)
+  uncommitted 2dcee2ef (1224-085752-verbatim-evidence)           tasks 2/8  runs>=3  score +0.112 [-0.039, +0.208]    cost $0.143/task (1.26x)
+  352a32b7b5 Preserve whole turns and label retained request     tasks 3/8  runs>=1  score +0.101 [+0.032, +0.167] *  cost $0.149/task (0.54x)
+  df674b1aef start: acm as shipped in Relay                      tasks 2/8  runs>=1  score -0.157 [-0.233, -0.049] -  cost $0.181/task (1.16x)
+
+per task (mean over runs; reference first):
+  analyst-s1                   ref 0.60 (n=3) | df674b1aef 0.37 (n=1) | d4d8d463c7 0.70 (n=4) | 352a32b7b5 0.77 (n=1) | aa73015270 0.53 (n=3) | uncommitte 0.62 (n=3) | uncommitte 0.78 (n=3) | uncommitte 0.71 (n=3) | uncommitte 0.48 (n=2)
+  analyst-s2                   ref 0.58 (n=3) | d4d8d463c7 0.65 (n=3) | 352a32b7b5 0.68 (n=1) | aa73015270 0.78 (n=4) | uncommitte 0.79 (n=3) | uncommitte 0.80 (n=2) | uncommitte 0.80 (n=3) | uncommitte 0.79 (n=2)
+  maint-sqlglot-b              ref 0.21 (n=3) | d4d8d463c7 0.40 (n=3) | aa73015270 0.52 (n=2) | uncommitte 0.56 (n=1) | uncommitte 0.66 (n=3) | uncommitte 0.58 (n=2)
+  maint-tomlkit-b-ci           ref 0.45 (n=3) | d4d8d463c7 0.93 (n=3) | aa73015270 0.80 (n=2) | uncommitte 0.71 (n=2) | uncommitte 0.87 (n=3) | uncommitte 0.71 (n=2)
+  maint-sqlglot-b-long         ref 0.55 (n=3) | d4d8d463c7 0.42 (n=3) | 352a32b7b5 0.59 (n=1) | aa73015270 0.51 (n=3) | uncommitte 0.61 (n=3) | uncommitte 0.47 (n=2)
+  maint-pint-backlog           ref 0.28 (n=3) | d4d8d463c7 0.60 (n=3) | aa73015270 0.70 (n=3) | uncommitte 0.74 (n=2)
+  maint-tomlkit-backlog        ref 0.32 (n=3) | d4d8d463c7 0.75 (n=3) | aa73015270 0.80 (n=3) | uncommitte 0.90 (n=3) | uncommitte 0.91 (n=1)
+  repo-session-boltons         ref 0.41 (n=3) | df674b1aef 0.33 (n=1) | d4d8d463c7 0.76 (n=4) | aa73015270 0.85 (n=3) | uncommitte 0.81 (n=2) | uncommitte 0.80 (n=3) | uncommitte 0.78 (n=2)

@@ -658,3 +658,12 @@ Launcher bug: v4 launchers' concurrency count is shared across launchers (pgrep 
   frozen anchors. [ProLong test results](../test-v1/results-prolong.md)
 - Recorded list-price cost was $21.33 over 60 measured cells, or $0.371 per cell averaged over
   the seven slices. [ProLong cost](../test-v1/cost-summary-prolong.md)
+
+## 2026-12-24 ACM development run
+
+- `acm-v1` and its continuation `acm-v2` ran for 4 h each. The export records 108 scored
+  cells across 14 jobs and $54.90 in lab cell usage at list price.
+- The agent selected `aa73015` (reject old task answers returned as ACM summaries). The
+  pick scored 0.6858 on the eight-task panel with 23 scored runs. Original ACM scored
+  0.4253 over 24 reference runs. The paired difference was +0.260 [ +0.115, +0.403 ]
+  (95% bootstrap interval), at $0.365 vs $0.384 per evaluation. [ACM run record](../runs/acm-v2/README.md)

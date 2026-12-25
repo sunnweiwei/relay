@@ -1,0 +1,345 @@
+[
+ {
+  "n": 0,
+  "sha": "df674b1aef56a8127dd51f40afb35785a5d46430",
+  "time": "2026-12-24T08:02:06+00:00",
+  "subject": "start: acm as shipped in Relay",
+  "file": "000-df674b1aef.py"
+ },
+ {
+  "n": 1,
+  "sha": "d4d8d463c737dce6128c064a13a1337c44303596",
+  "time": "2026-12-24T08:08:28+00:00",
+  "subject": "Preserve working state with bounded ACM archives and earlier headroom",
+  "file": "001-d4d8d463c7.py"
+ },
+ {
+  "n": 2,
+  "sha": "352a32b7b5922078022806b9146aca06434209a3",
+  "time": "2026-12-24T08:14:45+00:00",
+  "subject": "Preserve whole turns and label retained request excerpts in ACM",
+  "file": "002-352a32b7b5.py"
+ },
+ {
+  "n": 3,
+  "sha": "9b2fa51db74455bc5bbdbd86f8e9bd01b102efc1",
+  "time": "2026-12-24T08:15:29+00:00",
+  "subject": "Record ACM screenshot and whole-turn verification plan",
+  "file": "003-9b2fa51db7.py"
+ },
+ {
+  "n": 4,
+  "sha": "c34f2c32c83296c3d45162c33e34700d62463826",
+  "time": "2026-12-24T08:23:55+00:00",
+  "subject": "Record analyst mechanism results and repeated panel jobs",
+  "file": "004-c34f2c32c8.py"
+ },
+ {
+  "n": 5,
+  "sha": "aa73015270462eff9e0c99a3d25e5b21d053ff96",
+  "time": "2026-12-24T08:29:23+00:00",
+  "subject": "Reject old task answers returned as ACM summaries",
+  "file": "005-aa73015270.py"
+ },
+ {
+  "n": 6,
+  "sha": "53bada5b90469281fd3cabd97ee61f0d7861aa6c",
+  "time": "2026-12-24T08:39:44+00:00",
+  "subject": "Record repository comparison and summary validation jobs",
+  "file": "006-53bada5b90.py"
+ },
+ {
+  "n": 7,
+  "sha": "8cbd622326b4550580b740fa7bc457bf3874885a",
+  "time": "2026-12-24T08:43:42+00:00",
+  "subject": "Record screenshot evidence preserved through compression",
+  "file": "007-8cbd622326.py"
+ },
+ {
+  "n": 8,
+  "sha": "a35559c62e614bba144278d51501fe2053e6781f",
+  "time": "2026-12-24T08:47:21+00:00",
+  "subject": "Prioritize the validated-summary panel over the superseded revision",
+  "file": "008-a35559c62e.py"
+ },
+ {
+  "n": 9,
+  "sha": "4a719a12f2dfee4257e0e1c8f05884f3c96c5c63",
+  "time": "2026-12-24T08:50:50+00:00",
+  "subject": "Record first live cut with summary validation",
+  "file": "009-4a719a12f2.py"
+ },
+ {
+  "n": 10,
+  "sha": "716b6f54fa33f895344acba3e3cdbb334f7d9c52",
+  "time": "2026-12-24T08:59:53+00:00",
+  "subject": "Record verbatim passage replay and queue repeated live probes",
+  "file": "010-716b6f54fa.py"
+ },
+ {
+  "n": 11,
+  "sha": "925d26551a5b41f44153cbf6604869f5e95c707d",
+  "time": "2026-12-24T09:04:45+00:00",
+  "subject": "Add replay of exact source passage preservation",
+  "file": "011-925d26551a.py"
+ },
+ {
+  "n": 12,
+  "sha": "e46dd36b468082818b78868fd13e641e51d656e9",
+  "time": "2026-12-24T09:08:45+00:00",
+  "subject": "Distinguish missing evidence from a wrong reference value",
+  "file": "012-e46dd36b46.py"
+ },
+ {
+  "n": 13,
+  "sha": "8f095474770b2ed1b31bafebcf8acd0dc3055d51",
+  "time": "2026-12-24T09:12:15+00:00",
+  "subject": "Record partial board interval and experiment coverage",
+  "file": "013-8f09547477.py"
+ },
+ {
+  "n": 14,
+  "sha": "977f7160bdfa02ab718dbebeec96f7adbfbfbf42",
+  "time": "2026-12-24T09:22:42+00:00",
+  "subject": "Measure tool excerpt savings and lost coding evidence",
+  "file": "014-977f7160bd.py"
+ },
+ {
+  "n": 15,
+  "sha": "2af2e43dcc7dc057e8b106c431e55c127cd34135",
+  "time": "2026-12-24T09:34:11+00:00",
+  "subject": "Replay analyst exclusions and trace coding and GUI handoffs",
+  "file": "015-2af2e43dcc.py"
+ },
+ {
+  "n": 16,
+  "sha": "4b15f72096385ded71d6c5208cb2993e1ddca58a",
+  "time": "2026-12-24T09:41:19+00:00",
+  "subject": "Replay visual recall with turn-aware attachment ranking",
+  "file": "016-4b15f72096.py"
+ },
+ {
+  "n": 17,
+  "sha": "5441ad3402b975ff319c9f246be02fb9cf4e7ae3",
+  "time": "2026-12-24T09:52:12+00:00",
+  "subject": "Replay analyst date failures and probe earlier summary evidence",
+  "file": "017-5441ad3402.py"
+ },
+ {
+  "n": 18,
+  "sha": "282eb1d048c8f94d2cdc1cf1afdfd0f70fa2a771",
+  "time": "2026-12-24T10:06:14+00:00",
+  "subject": "Audit coding cache costs and diagnose rejected passage selections",
+  "file": "018-282eb1d048.py"
+ },
+ {
+  "n": 19,
+  "sha": "9d2dc7d4fd3e5d971150cc659b5405c5b3e45314",
+  "time": "2026-12-24T10:19:09+00:00",
+  "subject": "Restore bounded ACM on eight-task board evidence",
+  "file": "019-9d2dc7d4fd.py"
+ },
+ {
+  "n": 20,
+  "sha": "1cc00d4e9ff8827ce2af3720f63526fb4591ca7f",
+  "time": "2026-12-24T10:25:06+00:00",
+  "subject": "Trace pre-cut cache costs and extend summary-history evaluation",
+  "file": "020-1cc00d4e9f.py"
+ },
+ {
+  "n": 21,
+  "sha": "6ae875a77eabaca9fba31f0307e085f6dd057ee1",
+  "time": "2026-12-24T10:31:19+00:00",
+  "subject": "Audit SQLGlot throttling and verify live verbatim retention",
+  "file": "021-6ae875a77e.py"
+ },
+ {
+  "n": 22,
+  "sha": "701ec7be122382247d2b2f1725525426b3932e55",
+  "time": "2026-12-24T10:34:19+00:00",
+  "subject": "Complete analyst mechanism checks and replay all passage selections",
+  "file": "022-701ec7be12.py"
+ },
+ {
+  "n": 23,
+  "sha": "f7e152b09c741f28692d54f47291a623afb20b0f",
+  "time": "2026-12-24T10:41:13+00:00",
+  "subject": "Trace prior summary use in coding and inspect live merges",
+  "file": "023-f7e152b09c.py"
+ },
+ {
+  "n": 24,
+  "sha": "8c44f1b897daa775faac17dd2b0f80cd670db7c2",
+  "time": "2026-12-24T10:45:00+00:00",
+  "subject": "Trace Pint merge through verification and parent recall",
+  "file": "024-8c44f1b897.py"
+ },
+ {
+  "n": 25,
+  "sha": "ae0bdc11ed4101665a90db1f8b0a7506df43100c",
+  "time": "2026-12-24T10:45:40+00:00",
+  "subject": "Record first analyst-s2 result from summary-history panel",
+  "file": "025-ae0bdc11ed.py"
+ },
+ {
+  "n": 26,
+  "sha": "bfd5108ab752f5e5c0858a0d256208d388231cec",
+  "time": "2026-12-24T10:52:14+00:00",
+  "subject": "Trace analyst exclusions through retained tool calls",
+  "file": "026-bfd5108ab7.py"
+ },
+ {
+  "n": 27,
+  "sha": "a1a69333661f05608287046090da326c9b84fee1",
+  "time": "2026-12-24T10:55:50+00:00",
+  "subject": "Trace coding evidence and CI status through later summaries",
+  "file": "027-a1a6933366.py"
+ },
+ {
+  "n": 28,
+  "sha": "a53a8b7e8ab1842f516b2052fcb7def93259de69",
+  "time": "2026-12-24T10:59:34+00:00",
+  "subject": "Replay CI evidence and correct TOMLKit cut timeline",
+  "file": "028-a53a8b7e8a.py"
+ },
+ {
+  "n": 29,
+  "sha": "abdea3f809c93a97fdc26ae9d2f45b6515bf9bd1",
+  "time": "2026-12-24T11:03:32+00:00",
+  "subject": "Check live visual recall against matched screenshot selection",
+  "file": "029-abdea3f809.py"
+ },
+ {
+  "n": 30,
+  "sha": "2675c580ad88dc7336e5c7a7547011b2fc70e266",
+  "time": "2026-12-24T11:06:44+00:00",
+  "subject": "Trace a lost user reference through visual archives",
+  "file": "030-2675c580ad.py"
+ },
+ {
+  "n": 31,
+  "sha": "2ca65b63e4ef017f14e51060f68c82484b739002",
+  "time": "2026-12-24T11:09:04+00:00",
+  "subject": "Attribute Boltons cost spread to cache behavior before and after cuts",
+  "file": "031-2ca65b63e4.py"
+ },
+ {
+  "n": 32,
+  "sha": "d8aa13800595101f60b3d793c756981a7a0ab1a1",
+  "time": "2026-12-24T11:14:18+00:00",
+  "subject": "Record full bounded panel and first summary-history coding result",
+  "file": "032-d8aa138005.py"
+ },
+ {
+  "n": 33,
+  "sha": "471ef066eb91498d67a8d41994ba635382a8bfcb",
+  "time": "2026-12-24T11:18:18+00:00",
+  "subject": "Isolate late TOMLKit regressions and compare eight-task panels",
+  "file": "033-471ef066eb.py"
+ },
+ {
+  "n": 34,
+  "sha": "7eecceb4c6081efa1e406e6deabe7b54d0453cf5",
+  "time": "2026-12-24T11:21:46+00:00",
+  "subject": "Trace exact Boltons test command through archived summaries",
+  "file": "034-7eecceb4c6.py"
+ },
+ {
+  "n": 35,
+  "sha": "44db38d0c478440790475d75ddb129db9eaacaf0",
+  "time": "2026-12-24T11:24:51+00:00",
+  "subject": "Verify live visual ranking on Blue and Labs recall",
+  "file": "035-44db38d0c4.py"
+ },
+ {
+  "n": 36,
+  "sha": "135d5239f25fdd6a7a755a40a568cf835d93189b",
+  "time": "2026-12-24T11:29:25+00:00",
+  "subject": "Make the live visual recall replays reproducible",
+  "file": "036-135d5239f2.py"
+ },
+ {
+  "n": 37,
+  "sha": "d953792e3c0db3685c4e8af56338deca25249631",
+  "time": "2026-12-24T11:32:02+00:00",
+  "subject": "Compare SQLGlot cache and coverage across completed and timed-out runs",
+  "file": "037-d953792e3c.py"
+ },
+ {
+  "n": 38,
+  "sha": "3b54cb8f1fc5b9a97edba13ef5c4d9022585ec7f",
+  "time": "2026-12-24T11:35:05+00:00",
+  "subject": "Replay the remaining analyst local-week boundary error",
+  "file": "038-3b54cb8f1f.py"
+ },
+ {
+  "n": 39,
+  "sha": "eaacb0482e39cef09fd08bd9ca75407675482a17",
+  "time": "2026-12-24T11:38:15+00:00",
+  "subject": "Replay unbracketed attachment references on live recall input",
+  "file": "039-eaacb0482e.py"
+ },
+ {
+  "n": 40,
+  "sha": "f3141db1fcd09cae79ca30793edb0ba8feaca946",
+  "time": "2026-12-24T11:41:19+00:00",
+  "subject": "Check visual evidence for the Golden Works undo across archives",
+  "file": "040-f3141db1fc.py"
+ },
+ {
+  "n": 41,
+  "sha": "058b63b4f407da3b10ff426bddd82abbca4caafa",
+  "time": "2026-12-24T11:43:32+00:00",
+  "subject": "Separate Pint delivery coverage from final ticket credit",
+  "file": "041-058b63b4f4.py"
+ },
+ {
+  "n": 42,
+  "sha": "dd7b10dc3301e2ebcdac4e52c715dffbcbf261c7",
+  "time": "2026-12-24T11:48:45+00:00",
+  "subject": "Select validated summaries after auditing timeout costs",
+  "file": "042-dd7b10dc33.py"
+ },
+ {
+  "n": 43,
+  "sha": "950e36bd2742233bdb4b6926df78a3cadd5d3b4b",
+  "time": "2026-12-24T11:51:17+00:00",
+  "subject": "Make the timeout cost audit reproducible",
+  "file": "043-950e36bd27.py"
+ },
+ {
+  "n": 44,
+  "sha": "a1c738fd290946b137bb56865a5f5a3a3d29c4cd",
+  "time": "2026-12-24T11:53:49+00:00",
+  "subject": "Replay all recorded one-line summary failures",
+  "file": "044-a1c738fd29.py"
+ },
+ {
+  "n": 45,
+  "sha": "85f0c126fce2ce1cd32685bce9821b9f4a197ea4",
+  "time": "2026-12-24T11:56:26+00:00",
+  "subject": "Verify completed Golden Works undo from the Relay trace",
+  "file": "045-85f0c126fc.py"
+ },
+ {
+  "n": 46,
+  "sha": "5a1ddfe3f837afe6420a48ca8099793667e2c23f",
+  "time": "2026-12-24T11:58:44+00:00",
+  "subject": "Check panel sensitivity and replay live history cap",
+  "file": "046-5a1ddfe3f8.py"
+ },
+ {
+  "n": 47,
+  "sha": "2bed81f0a3ad9e8f36d8c295c0222d0fad51317e",
+  "time": "2026-12-24T12:01:41+00:00",
+  "subject": "Trace final TOMLKit backlog credit to regression survival",
+  "file": "047-2bed81f0a3.py"
+ },
+ {
+  "n": 48,
+  "sha": "bf28ae1b5833f32215025160ffd47a128b7df8d0",
+  "time": "2026-12-24T19:23:28+00:00",
+  "subject": "Record attachment candidate panel decision",
+  "file": "048-bf28ae1b58.py"
+ }
+]

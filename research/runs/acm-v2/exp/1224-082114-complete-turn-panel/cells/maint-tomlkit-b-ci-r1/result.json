@@ -1,0 +1,22 @@
+{
+ "task": "maint-tomlkit-b-ci",
+ "ended": "cancelled",
+ "terminated_by": null,
+ "ops_delivered": 14,
+ "ops_total": 14,
+ "turns": 13,
+ "peak_context_tokens": 64057,
+ "minutes": 24.0,
+ "cost_usd": 0.1106,
+ "agent_cost_usd": 0.1008,
+ "strategy_cost_usd": 0.0098,
+ "strategy_calls": 2,
+ "tokens": {
+  "input": 6026192,
+  "cached_input": 5768938,
+  "output": 34790,
+  "strategy_input": 87680,
+  "strategy_cached_input": 0,
+  "strategy_output": 2034
+ }
+}

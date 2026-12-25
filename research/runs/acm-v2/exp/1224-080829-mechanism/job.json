@@ -1,0 +1,26 @@
+{
+ "id": "1224-080829-mechanism",
+ "created": "2026-12-24T08:08:29+00:00",
+ "strategy_source": "/workspace/strategy.py",
+ "version": {
+  "commit": "d4d8d463c737dce6128c064a13a1337c44303596",
+  "subject": "Preserve working state with bounded ACM archives and earlier headroom"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "done",
+ "cells": [
+  {
+   "name": "analyst-s1-r1",
+   "task": "/opt/ar/tasks/analyst-s1",
+   "rep": 1
+  },
+  {
+   "name": "repo-session-boltons-r1",
+   "task": "/opt/ar/tasks/repo-session-boltons",
+   "rep": 1
+  }
+ ],
+ "finished": "2026-12-24T08:38:51+00:00"
+}

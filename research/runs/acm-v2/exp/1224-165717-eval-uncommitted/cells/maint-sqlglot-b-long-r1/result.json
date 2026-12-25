@@ -1,0 +1,42 @@
+{
+ "task": "maint-sqlglot-b-long",
+ "ended": "timeout",
+ "terminated_by": "timeout",
+ "ops_delivered": 7,
+ "ops_total": 9,
+ "turns": 6,
+ "peak_context_tokens": 70086,
+ "minutes": 120.1,
+ "cost_usd": 4.042,
+ "agent_cost_usd": 3.9053,
+ "strategy_cost_usd": 0.1367,
+ "strategy_calls": 52,
+ "tokens": {
+  "input": 44069113,
+  "cached_input": 7265762,
+  "output": 304539,
+  "strategy_input": 1062632,
+  "strategy_cached_input": 0,
+  "strategy_output": 60895
+ },
+ "score": 0.5938,
+ "grader": "tickets",
+ "per_ticket": {
+  "T04": 1.0,
+  "T05": 1.0,
+  "T06": 0.0,
+  "T07": 1.0,
+  "T10": 1.0,
+  "T11": 0.0,
+  "T12": 0.0,
+  "T16": 1.0,
+  "T19": 1.0,
+  "T20": 0.0,
+  "T22": 0.5,
+  "T23": 0.0,
+  "T24": 0.0,
+  "T28": 1.0,
+  "T29": 1.0,
+  "T00-regression": 1.0
+ }
+}

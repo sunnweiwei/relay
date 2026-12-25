@@ -1,0 +1,43 @@
+{
+  "window": 131072,
+  "reserve": 2048,
+  "overhead": 7100,
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "codex_package": "/opt/codex-eval",
+  "codex_version": "0.167.0",
+  "price_per_m": [
+    0.1,
+    0.01,
+    0.5
+  ],
+  "spend_cap_usd": 80.0,
+  "quota_stop_percent": 85,
+  "remote_only": [
+    "thesephist__oak.cba620a",
+    "mity__md4c.472c417"
+  ],
+  "slots_per_login": 10,
+  "logins": [
+    {
+      "name": "lab1",
+      "stop": 85
+    },
+    {
+      "name": "lab2",
+      "stop": 85
+    }
+  ],
+  "panel": [
+    "analyst-s1",
+    "analyst-s2",
+    "maint-sqlglot-b",
+    "maint-tomlkit-b-ci",
+    "maint-sqlglot-b-long",
+    "maint-pint-backlog",
+    "maint-tomlkit-backlog",
+    "repo-session-boltons"
+  ],
+  "panel_repeats": 3,
+  "reference_arm": "acm"
+}

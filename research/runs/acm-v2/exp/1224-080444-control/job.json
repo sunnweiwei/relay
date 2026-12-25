@@ -1,0 +1,26 @@
+{
+ "id": "1224-080444-control",
+ "created": "2026-12-24T08:04:44+00:00",
+ "strategy_source": "/workspace/start_strategy.py",
+ "version": {
+  "commit": "df674b1aef56a8127dd51f40afb35785a5d46430",
+  "subject": "start: acm as shipped in Relay"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "done",
+ "cells": [
+  {
+   "name": "analyst-s1-r1",
+   "task": "/opt/ar/tasks/analyst-s1",
+   "rep": 1
+  },
+  {
+   "name": "repo-session-boltons-r1",
+   "task": "/opt/ar/tasks/repo-session-boltons",
+   "rep": 1
+  }
+ ],
+ "finished": "2026-12-24T08:26:01+00:00"
+}

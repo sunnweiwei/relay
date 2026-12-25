@@ -1,0 +1,46 @@
+{
+ "id": "1224-085752-verbatim-evidence",
+ "created": "2026-12-24T08:57:52+00:00",
+ "strategy_source": "/workspace/exp/prototypes/verbatim.py",
+ "version": {
+  "commit": "uncommitted",
+  "head": "4a719a12f2dfee4257e0e1c8f05884f3c96c5c63"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "done",
+ "cells": [
+  {
+   "name": "analyst-s1-r1",
+   "task": "/opt/ar/tasks/analyst-s1",
+   "rep": 1
+  },
+  {
+   "name": "analyst-s1-r2",
+   "task": "/opt/ar/tasks/analyst-s1",
+   "rep": 2
+  },
+  {
+   "name": "analyst-s1-r3",
+   "task": "/opt/ar/tasks/analyst-s1",
+   "rep": 3
+  },
+  {
+   "name": "analyst-s2-r1",
+   "task": "/opt/ar/tasks/analyst-s2",
+   "rep": 1
+  },
+  {
+   "name": "analyst-s2-r2",
+   "task": "/opt/ar/tasks/analyst-s2",
+   "rep": 2
+  },
+  {
+   "name": "analyst-s2-r3",
+   "task": "/opt/ar/tasks/analyst-s2",
+   "rep": 3
+  }
+ ],
+ "finished": "2026-12-24T10:31:41+00:00"
+}

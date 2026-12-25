@@ -1,0 +1,26 @@
+{
+ "id": "1224-081447-complete-turns",
+ "created": "2026-12-24T08:14:47+00:00",
+ "strategy_source": "/workspace/strategy.py",
+ "version": {
+  "commit": "352a32b7b5922078022806b9146aca06434209a3",
+  "subject": "Preserve whole turns and label retained request excerpts in ACM"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "done",
+ "cells": [
+  {
+   "name": "maint-sqlglot-b-long-r1",
+   "task": "/opt/ar/tasks/maint-sqlglot-b-long",
+   "rep": 1
+  },
+  {
+   "name": "analyst-s1-r1",
+   "task": "/opt/ar/tasks/analyst-s1",
+   "rep": 1
+  }
+ ],
+ "finished": "2026-12-24T09:19:27+00:00"
+}

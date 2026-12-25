@@ -1,0 +1,11 @@
+panel: 8 tasks; reference: the start strategy (acm), 3-3 runs per task
+run-to-run noise of the reference (sd of one run's score, per task): median 0.094, max 0.212
+versions on the panel (score: mean difference from the reference, paired by task; * the interval is above 0):
+  uncommitted da78eadf (1224-165717-eval-uncommitted)            tasks 8/8  runs>=2  score +0.334 [+0.216, +0.458] *  cost $1.168/task (3.04x)
+  uncommitted 2fffa34f (1224-095119-summary-history)             tasks 5/8  runs>=1  score +0.283 [+0.203, +0.367] *  cost $0.158/task (0.73x)
+  aa73015270 Reject old task answers returned as ACM summarie    tasks 8/8  runs>=2  score +0.260 [+0.115, +0.403] *  cost $0.365/task (0.95x)
+  uncommitted 4ea510f6 (1224-192726-eval-uncommitted)            tasks 7/8  runs>=1  score +0.229 [+0.028, +0.409] *  cost $0.543/task (1.61x)
+  d4d8d463c7 Preserve working state with bounded ACM archives    tasks 8/8  runs>=3  score +0.225 [+0.070, +0.361] *  cost $0.331/task (0.86x)
+  uncommitted 2dcee2ef (1224-085752-verbatim-evidence)           tasks 2/8  runs>=3  score +0.112 [-0.039, +0.208]    cost $0.143/task (1.26x)
+  352a32b7b5 Preserve whole turns and label retained request     tasks 3/8  runs>=1  score +0.101 [+0.032, +0.167] *  cost $0.149/task (0.54x)
+  df674b1aef start: acm as shipped in Relay                      tasks 2/8  runs>=1  score -0.157 [-0.233, -0.049] -  cost $0.181/task (1.16x)

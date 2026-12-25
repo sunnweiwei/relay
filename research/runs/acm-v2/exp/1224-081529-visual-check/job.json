@@ -1,0 +1,21 @@
+{
+ "id": "1224-081529-visual-check",
+ "created": "2026-12-24T08:15:29+00:00",
+ "strategy_source": "/workspace/strategy.py",
+ "version": {
+  "commit": "352a32b7b5922078022806b9146aca06434209a3",
+  "subject": "Preserve whole turns and label retained request excerpts in ACM"
+ },
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "seconds": 0,
+ "state": "done",
+ "cells": [
+  {
+   "name": "gui-s1-r1",
+   "task": "/opt/ar/tasks/gui-s1",
+   "rep": 1
+  }
+ ],
+ "finished": "2026-12-24T09:32:20+00:00"
+}

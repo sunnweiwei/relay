@@ -1,0 +1,22 @@
+{
+ "task": "maint-sqlglot-b-long",
+ "ended": "cancelled",
+ "terminated_by": null,
+ "ops_delivered": 2,
+ "ops_total": 9,
+ "turns": 1,
+ "peak_context_tokens": 50050,
+ "minutes": 20.5,
+ "cost_usd": 0.0634,
+ "agent_cost_usd": 0.0568,
+ "strategy_cost_usd": 0.0066,
+ "strategy_calls": 3,
+ "tokens": {
+  "input": 3441886,
+  "cached_input": 3260245,
+  "output": 12155,
+  "strategy_input": 56706,
+  "strategy_cached_input": 0,
+  "strategy_output": 1787
+ }
+}

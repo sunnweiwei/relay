@@ -1,0 +1,22 @@
+{
+ "task": "maint-pint-backlog",
+ "ended": "cancelled",
+ "terminated_by": null,
+ "ops_delivered": 48,
+ "ops_total": 50,
+ "turns": 47,
+ "peak_context_tokens": 55314,
+ "minutes": 145.2,
+ "cost_usd": 3.3095,
+ "agent_cost_usd": 3.194,
+ "strategy_cost_usd": 0.1155,
+ "strategy_calls": 34,
+ "tokens": {
+  "input": 37568069,
+  "cached_input": 8448398,
+  "output": 395115,
+  "strategy_input": 937735,
+  "strategy_cached_input": 0,
+  "strategy_output": 43470
+ }
+}
