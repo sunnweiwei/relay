@@ -8,7 +8,8 @@ MIDSMOKE FAIL (exit code 0 / 1).
   2 trained     every harness call is trained exactly once (0 only when MILES cut it off: max-seq-len, truncated);
                 a request of Relay's own only where the plug-in trains it (autocompact: right after a lone [compact])
   3 keeper      every notice the keeper put back came from a harness call, never from a request of Relay's own
-  4 rewards     a reward differs from the generic shared one only on clm's edit pieces
+  4 rewards     a reward differs from the generic shared one only on clm's edit pieces, or (folding) on the pieces a
+                FoldGRPO process reward applies to (tag fold:...) of a solved run
 Also printed: where the harness calls and Relay's own requests sit in the trees (the shape of the trajectories).
 """
 
@@ -104,7 +105,12 @@ def main(run: Path, strategy: str) -> int:
         notes.append(f"Relay changed the context (its event log) {sum(1 for _ in open(events))} times")
     # 4 rewards
     differ = [x for x in rewards if not x["removed"] and abs(x["out"] - x["generic"]) > 1e-9]
-    if any(x["tag"] != "edit" for x in differ) or (differ and strategy != "clm"):
+    if strategy == "folding":
+        if bad := [x for x in differ if not str(x["tag"] or "").startswith("fold:") or not x["raw"] > 0]:
+            fails.append(f"4 rewards: {len(bad)} shaped reward(s) outside the process-reward pieces of solved runs")
+        print(f"  folding: {sum(x['tag'] == 'fold:-1' for x in rewards)} penalised pieces, {len(differ)} shaped "
+              f"(solved runs); {sum(x['raw'] > 0 for x in rewards)} of {len(rewards)} rows solved")
+    elif any(x["tag"] != "edit" for x in differ) or (differ and strategy != "clm"):
         fails.append(f"4 rewards: {len(differ)} shaped reward(s) outside clm's edit pieces")
     print(f"strategy {strategy}: {len(sessions)} sessions, {sum(len(s['nodes']) for s in sessions)} calls "
           f"({len(harness_rids)} harness, {sum(n['who'] == 'relay' for s in sessions for n in s['nodes'])} Relay's own), "

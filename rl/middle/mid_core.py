@@ -144,7 +144,11 @@ def postprocess(leaf_samples: list[Any], session_metadata: dict, tokenizer: Any 
     def trained(v: CallView) -> bool:
         return v.harness is not None or bool(plugin.train_own and plugin.train_own(v))
 
+    tags = plugin.tags(views, session_metadata) if plugin.tags else None   # (a plug-in that tags from the whole tree)
+
     def tag(v: CallView) -> str | None:
+        if tags is not None:
+            return tags.get(v.node["id"])
         return plugin.alone(v) if plugin.alone else None
 
     out: list[Any] = []
@@ -171,7 +175,12 @@ def postprocess(leaf_samples: list[Any], session_metadata: dict, tokenizer: Any 
             continue
         pieces: list[list[tuple]] = []
         for c in calls:
-            if c[4] is not None or not pieces or pieces[-1][-1][4] is not None:
+            if plugin.group_tags:        # consecutive calls with the same tag share a piece
+                if not pieces or pieces[-1][-1][4] != c[4]:
+                    pieces.append([c])
+                else:
+                    pieces[-1].append(c)
+            elif c[4] is not None or not pieces or pieces[-1][-1][4] is not None:
                 pieces.append([c])
             else:
                 pieces[-1].append(c)
@@ -186,7 +195,7 @@ def postprocess(leaf_samples: list[Any], session_metadata: dict, tokenizer: Any 
                 for _, ms, me, _, _ in piece:
                     mask[ms:me] = [1] * (me - ms)
                 p.loss_mask = mask
-            one = piece[0][4] if len(piece) == 1 else None
+            one = piece[0][4] if len(piece) == 1 or plugin.group_tags else None
             if one is not None:
                 st["tagged"][one] = st["tagged"].get(one, 0) + 1
             p.metadata = {**p.metadata, "mid_calls": [c[0] for c in piece], "mid_masked": masked, "mid_tag": one}

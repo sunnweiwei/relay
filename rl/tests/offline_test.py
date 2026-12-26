@@ -45,8 +45,14 @@ import mid_core as core  # noqa: E402
 
 os.environ.setdefault("CLM_FLOPS_MODEL", "4B")
 KEEPER_ALL = False     # --keeper-all: the keeper on for every strategy (checks 1, 2, 4 must still hold)
-# name -> (strategy, script); besides one per strategy
-SCENARIOS = {"autocompact_fallback": ("autocompact", work(10))}
+# name -> (strategy, script[, Relay settings on top of settings_for, the run must end at the limit]); besides one per
+# strategy. folding_end and mem1_last are the papers' RL environments (Relay's opt-in settings for RL).
+SCENARIOS = {
+    "autocompact_fallback": ("autocompact", work(10)),
+    "folding_end": ("folding", work(2) + [('echo "[branch] 2 :: look up Djedefre"', "branch")] + work(14, 2),
+                    {"folding_overflow": "end"}, True),
+    "mem1_last": ("mem1", work(10), {"mem1_keep": "last"}),
+}
 
 
 
@@ -77,13 +83,14 @@ class Traj:
     server: Any = None
     harness_calls: list[dict] = field(default_factory=list)
     error: str = ""
+    ended: str = ""                # the run ended at the limit (Relay refused a request as too long)
 
 
-def run(name: str, script: list, plugin: Plugin, tag: str) -> Traj:
+def run(name: str, script: list, plugin: Plugin, tag: str, extra: dict | None = None) -> Traj:
     tmp = Path(tempfile.mkdtemp(prefix=f"mid_{name}_"))
     os.environ["RELAY_HOME"] = str(tmp / "home")
     (tmp / "home").mkdir()
-    (tmp / "home" / "settings.json").write_text(json.dumps(settings_for(name, tmp)))
+    (tmp / "home" / "settings.json").write_text(json.dumps(settings_for(name, tmp) | (extra or {})))
     from relay import settings as relay_settings
     relay_settings._cache = (None, {})
     from relay.core.engine import Engine
@@ -133,7 +140,10 @@ def run(name: str, script: list, plugin: Plugin, tag: str) -> Traj:
         try:
             ex = engine.prepare(OpenAIChat(), Harness(), body, tenant=f"rollout-{tag}", post=post)
         except Exception as e:  # noqa: BLE001
-            t.error = f"turn {turn} prepare: {type(e).__name__}: {e}"
+            if "maximum context length" in str(e):  # refused as too long: the harness stops, the run ends
+                t.ended = f"turn {turn}"
+            else:
+                t.error = f"turn {turn} prepare: {type(e).__name__}: {e}"
             break
         raw = ex.body["messages"]
         mirror.learn(ex.body)
@@ -299,7 +309,8 @@ def main(argv: list[str]) -> int:
     names = [a for a in argv if not a.startswith("--")]
     summary, total_fails = [], 0
     for name in names or [*SCRIPTS, *SCENARIOS, *EXTERNAL]:
-        strategy, script0 = SCENARIOS.get(name, (name, SCRIPTS.get(name)))
+        strategy, script0, *rest = SCENARIOS.get(name, (name, SCRIPTS.get(name)))
+        extra, ends = (rest[0] if rest else {}), (rest[1] if len(rest) > 1 else False)
         if name in EXTERNAL:
             print(f"\n=== {name}: SKIPPED ({EXTERNAL[name]})")
             summary.append({"strategy": name, "skipped": EXTERNAL[name]})
@@ -307,9 +318,15 @@ def main(argv: list[str]) -> int:
         plugin = plugin_for(strategy)
         results = []
         for i, script in enumerate((script0, script0 + work(1, 90))):
-            t = run(strategy, script, plugin, f"{name}{i}")
+            t = run(strategy, script, plugin, f"{name}{i}", extra)
             res = check(t, plugin)
             res["fails"] += strict_parity(t) if i == 0 else []
+            res["ended"] = t.ended
+            if t.error:
+                res["fails"].append(f"run: {t.error}")
+            if bool(t.ended) != ends:
+                res["fails"].append(f"run: expected the run {'to end at the limit' if ends else 'not to end'}; "
+                                    f"it {'ended at ' + t.ended if t.ended else 'did not'}")
             results.append(res)
         fails = [f for r in results for f in r["fails"]] + check_bonus(results, plugin)
         r = results[0]
@@ -317,6 +334,7 @@ def main(argv: list[str]) -> int:
               f"{r['joined']}/{max(r['calls'] - 1, 0)}; Relay's own requests {r['own']} ({r['own_places']}), trained "
               f"{r['own_trained']}; notices put back {r['put_back']}, Relay dropped its notice {r['dropped_notices']} times; "
               f"pieces {r['pieces']}, tagged {r['tagged']}, edits {r['edits']}; bonus samples {r.get('bonus_samples', 0)}"
+              + (f"; ended at the limit, {r['ended']}" if r["ended"] else "")
               + (f"\n  ERROR: {r['error']}" if r["error"] else ""))
         print("  keeper:", r["keeper_kinds"])
         for k, joined, where, cause in r["rows"]:

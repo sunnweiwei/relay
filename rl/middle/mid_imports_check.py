@@ -9,6 +9,7 @@ import mid_core
 import mid_plugins
 import miles_hooks  # noqa: F401  (the generic reward post-process)
 import miles_hooks_clm  # noqa: F401  (clm's efficiency channel, reward_func, filters)
+import miles_hooks_fold  # noqa: F401  (folding: the outcome reward + FoldAgent's scope judge)
 
 mid_core._default_postprocess()
 assert mid_core.strict({"role": "user", "content": "a"}, {"role": "user", "content": "a"})
@@ -17,4 +18,6 @@ own = NS(harness=None, parent=harness)
 assert mid_plugins.PLUGINS["autocompact"].train_own(own) is True
 assert mid_plugins.PLUGINS["autocompact"].train_own(NS(harness=None, parent=NS(harness={"commands": ["ls"]}, parent=None))) is False
 assert mid_plugins.PLUGINS["clm"].alone(NS(harness={"edit": True})) == "edit"
+assert mid_plugins._fold_signal(['echo "[branch] 2 :: look up X"']) == "branch"   # folding reads Relay's grammar
+assert miles_hooks_fold.verdict("<good> ok") == 1
 print("MID IMPORTS OK", sys.version.split()[0])

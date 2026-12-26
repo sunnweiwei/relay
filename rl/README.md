@@ -2,8 +2,8 @@
 
 This directory connects Relay to the MILES RL framework, so that a model can be trained while one of Relay's
 context-management strategies manages its context. One generic layer serves every strategy; a strategy gets a
-plug-in only where its training needs something inference does not provide. MILES is not changed. Relay gets two
-additions, both opt-in or observational (see [Relay changes](#relay-changes-in-this-branch)).
+plug-in only where its training needs something inference does not provide. MILES is not changed. Relay's
+additions are all opt-in or observational (see [Relay changes](#relay-changes-in-this-branch)).
 
 ## Architecture
 
@@ -67,6 +67,7 @@ The harness runs in a namespace sandbox (`adapter/sandbox_ns.sh`) that may write
 | clm | on (the paper keeps readouts in the history) | an edit call is a piece of its own | + the efficiency term on edit pieces (`CLM_W_EFF`) |
 | acm | on (`MID_ACM_KEEPER=0` turns it off) | — | — |
 | autocompact | — | the summary Relay asks for right after the model's lone `echo "[compact]"` is trained; a threshold compaction's summary is not | — |
+| folding | — | the calls of each branch, its last call and every penalised call are pieces of their own | FoldGRPO's process rewards (below) |
 | all others | — | — | — |
 
 **CLM edits.** Relay places the model's notes (`[context role=notes] …`) right after the task, so an edit changes
@@ -74,6 +75,18 @@ the third message and the next call starts a new root (no earlier readout is car
 LIMIT HIT", `clm_overflow=demand`) drops the newest turns and branches off the last call it kept; the readouts
 before it stay in place. An edit call is detected by the harness with the paper's free-turn rule (the context file
 changed, the commands printed nothing and exited 0).
+
+**Folding's process rewards** (FoldGRPO, as FoldAgent's code trains it: `process_reward='[flat,scope]'`;
+`middle/mid_plugins.py`, `adapter/miles_hooks_fold.py`). Only on runs that solved the task: the main thread grew past
+half the limit (`MID_FOLD_LIMIT`, Relay's) → p = −1 on its turns except the branch and submit turns; no branch at all →
+p = −1 on every turn and the run's reward 0 (flat); a turn in a branch with no command or a branch inside the branch
+→ p = −1; FoldAgent's scope judge (its prompt, verbatim, Apache-2.0; our training judge) on each returned branch:
+good / fine / otherwise → p = +0.2 / 0 / −0.2 on its turns but the last, and its reward 1 ± 0.2 (flat). A piece's
+value is (1 − |p|)·A + max(p, 0)·gmax + max(−p, 0)·gmin, A its normalized advantage, gmax / gmin the group's largest /
+smallest (at least +1 / at most −1). Which thread a call is on comes from the tree: the first child path of a call
+that opens a branch is the branch, a later one the main thread after the fold. Known gap: a branch rolled back on its
+very first step counts as main from there. The outcome reward is the judge's 1 / 0 only
+(`miles_hooks_fold.reward_func`), as in FoldAgent.
 
 ## Relay changes in this branch
 
@@ -85,8 +98,21 @@ changed, the commands printed nothing and exited 0).
    summary requests) at `GET /relay/v1/report/<sha256 of the key, first 16 hex digits>`, and an optional
    `request_log`. Observational: what Relay sends to the model does not change. `agent.py` uses it to drop
    rollouts where a request went unmanaged, for any strategy.
+3. The papers' RL environments past the context limit, opt-in, defaults unchanged. Relay's fallbacks keep an
+   inference run going; in the papers' RL a run that overflows (or, in MEM1, that does not carry its memory
+   forward) scores 0, and that is what pushes the model to use the mechanism.
+   - `folding_overflow=end` (`relay/strategies/folding.py`): FoldAgent's rollout. A branch past the limit loses its
+     newest step and gets FoldAgent's message to finish and return; its next response closes it, as a return or,
+     failing one, with that response's text ("The last message was: ..."). The main thread past the limit ends the
+     run.
+   - `mem1_keep=last` (`relay/strategies/mem1.py`): MEM1's rollout. Every turn keeps only the task, the latest
+     response and its results, whether or not the response wrote `<IS>`.
 
-Tests: `tests/test_clm_demand.py`.
+   The limit is the one the fallback used (`compact_threshold`, or 90% of `context_window`). A run that ends is
+   refused in OpenAI's words for a context overflow, so the harness stops at once (as `clm_overflow=demand` does at
+   its end).
+
+Tests: `tests/test_clm_demand.py`, `tests/test_strategy_overflow.py`.
 
 ## MILES
 
@@ -113,42 +139,49 @@ Environment: `RELAY_STRATEGY` (the plug-ins), `MID_TOKENIZER` (the trained model
 - Offline, every strategy, against MILES' own tree, matcher and postprocessor code (`tests/offline_test.py`):
   no Relay prompt reaches the main line, breaks happen only where Relay rewrites the history, notices are put back
   only with the keeper plug-in, every harness call is trained once, only clm's edit pieces get the efficiency term.
-  The same checks hold with the keeper forced on for every strategy.
+  The same checks hold with the keeper forced on for every strategy, and with the settings of Relay change 3
+  (`folding_end`, `mem1_last`): a rolled-back branch step leaves a side branch, a branch closed
+  without a return and every MEM1 turn start a new path, and the run ends at the limit.
 - On a Slurm cluster (2026-12-25), one small training step per strategy (2 prompts × 8 rollouts, from a CLM-trained
   4B checkpoint): clm, selfcompact, autocompact, acm, compaction, ace, prolong and folding completed the step with
   every check passing (response ids matched on every call; Relay's own requests separated and not trained; every
   put-back notice came from a harness call; breaks matched Relay's own count of context rewrites). mem1 passed the
   layer's checks, then MILES stopped before the update: with few samples, all at the maximum sequence length, it
   could not split them evenly over two data-parallel groups.
+- On the same cluster (2026-12-26), the papers' RL environments, one small training step each from the base 4B model
+  (no checkpoint), outcome reward only (the judge's 1 / 0):
+  - folding with `folding_overflow=end` and FoldGRPO (process rewards, scope judge, flat): Relay made no request of
+    its own and never compacted; runs ended at the limit (16K: 4.5 turns on average; 32K: 6.3 turns, reward 0.59);
+    every shaped reward was on a process-reward piece of a solved run. No run opened a branch, so every solved run
+    was penalised as branchless.
+  - folding with Relay's fallback still on (a run that used the default setting by mistake): the base model did
+    open branches (up to three in a run), and the plug-in tagged and rewarded them per branch.
+  - mem1 with `mem1_keep=last`: every call started a new path (1759 roots in 1791 calls), Relay kept the task, the
+    latest response and its results (median 3 messages), the context stayed under 19K tokens; the step completed.
 
-Not yet exercised in a real run: paths that need the model to use a strategy's own mechanism (autocompact's
-`[compact]`, folding's `[branch]`/`[return]`, acm's signals, mem1's `<IS>`, ace's reflector and curator) and clm's
-efficiency term (no group had two solved trajectories); the checkpoint used never emitted them. jev and headroom
-need external services; rlm needs the RLM package.
+Not yet exercised in a real run: a branch that overflows under `folding_overflow=end` (rollback, notice, forced
+close; the base model never branched in that mode), paths that need the model to use a strategy's own mechanism
+(autocompact's `[compact]`, acm's signals, mem1's `<IS>`, ace's reflector and curator) and clm's efficiency term (no
+group had two solved trajectories). jev and headroom need external services; rlm needs the RLM package.
 
-## Next steps: each paper's RL environment
+## Next steps
 
-Relay's fallbacks keep an inference run going past the context limit. In the papers' RL, a run that overflows
-(or, in MEM1, that does not carry its memory forward) scores 0, and that is what pushes the model to use the
-mechanism. The next steps add opt-in strategy settings like `clm_overflow`, with defaults unchanged. The connection
-layer stays as it is:
-
-- autocompact, folding: turn off the fixed-threshold fallback, so the run ends at the limit.
-- folding: FoldAgent's branch overflow. Roll back the branch's last turn, tell it to finish, and force a return.
-- mem1: keep only the task, the previous response and its result on every turn, whether or not it wrote `<IS>`.
-- folding: FoldGRPO's process rewards, as a plug-in next to clm's efficiency term.
-
-AutoCompact's paper starts RL from an SFT checkpoint. Without it, the model may never call `compact()`.
+- mem1: the paper uses PPO; every call here is a sample of its own (the paper: one sequence with a 2D attention
+  mask), so the cost of a full step grows with the number of calls.
+- AutoCompact's paper starts RL from an SFT checkpoint (without it, the model may never call `compact()`), so its
+  RL environment is left for later.
 
 ## Layout
 
 ```
 rl/adapter/   agent.py (MILES agent function), launchers.py, harness/run_mini.py (mini-swe-agent, response record,
-              free-turn rule), sandbox_ns.sh, miles_hooks*.py and judge_llm.py (reward, LLM judge, filters),
+              free-turn rule), sandbox_ns.sh, miles_hooks*.py and judge_llm.py (reward, LLM judge, filters;
+              miles_hooks_fold.py: folding's outcome reward + scope judge),
               miles_args_check.py, models/
 rl/middle/    keeper_tree.py, keeper_server.py, mid_core.py, mid_plugins.py,
               mid_smoke_report.py (checks one run's MID_DUMP), mid_imports_check.py
-rl/tests/     offline_test.py, miles_emu.py, scenarios.py, interceptor.py, test_keeper_server.py, test_slot_a.py
+rl/tests/     offline_test.py, miles_emu.py, scenarios.py, interceptor.py, test_keeper_server.py, test_slot_a.py,
+              test_fold_process.py, test_fold_scope.py
 ```
 
 ## Running the tests
@@ -160,5 +193,8 @@ MILES_ROOT=/path/to/miles python rl/tests/offline_test.py               # every 
 MILES_ROOT=/path/to/miles python rl/tests/offline_test.py --keeper-all  # the keeper on for every strategy
 python rl/tests/test_keeper_server.py                                    # the keeper as an HTTP proxy
 python rl/tests/test_slot_a.py                                           # the harness's response record
+MILES_ROOT=/path/to/miles python rl/tests/test_fold_process.py           # folding's process rewards, on real trees
+python rl/tests/test_fold_scope.py                                       # folding's scope judge (a fake judge)
 python -m pytest tests/test_clm_demand.py                                # Relay's clm_overflow=demand
+python -m pytest tests/test_strategy_overflow.py                         # Relay change 3
 ```
