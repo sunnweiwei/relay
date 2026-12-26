@@ -79,6 +79,7 @@ class Engine:
         *,
         window: int | None = None,
         event_log: str | None = None,
+        request_log: str | None = None,
         retry_after: float = 60.0,
         input_budget: InputBudget | None = None,
         harness_profile: str | None = None,
@@ -87,6 +88,8 @@ class Engine:
         self.store = PrefixStore() if store is None else store  # a store is falsy while it is empty
         self.window = window
         self.event_log = event_log
+        self.request_log = request_log  # one line per request (`_report`); the event log keeps its own format
+        self._tally: OrderedDict[str, dict[str, Any]] = OrderedDict()  # per tenant (hashed): `tally`
         self.retry_after = retry_after
         self.input_budget = input_budget
         self.harness_profile = harness_profile
@@ -261,6 +264,7 @@ class Engine:
         leading = next((n for n, item in enumerate(items) if item.kind not in CONTEXT_KINDS), len(items))
 
         changed, notes, instructions = False, (), list(state.get("instructions", []))
+        strategy_report, summary_requests, managed = None, 0, False  # for the per-request event (`_report`)
         if not compacting and (force or time.monotonic() >= self._retry_at.get(thread, 0.0)):
             started = time.monotonic()
             try:
@@ -272,7 +276,9 @@ class Engine:
                 summarizer = _Summarizer(codec, body, lambda cut: wire[: position(cut)], leading, post,
                                          window and window / scale, per_token, "\n\n".join(instructions),
                                          input_budget=self.input_budget, on_fallback=on_fallback)
-                if (context := self.strategy.plan(request, summarizer)) is not None:
+                context = self.strategy.plan(request, summarizer)
+                strategy_report, summary_requests, managed = getattr(context, "report", None), summarizer.requests, True
+                if context is not None:
                     answer = sendable(tuple(item for item in context.items if not _instruction(item)))
                     answered = [item.text for item in context.items if _instruction(item)]
                     stored = dict(state)
@@ -313,6 +319,7 @@ class Engine:
                 # Local rejection must reach the same recovery path as an
                 # upstream context error. Never forward the old context here.
                 if not (force and self.input_budget and self.input_budget.overflow_fallback == "truncate"):
+                    self._report(tenant, name, tokens, tokens, False, force, compacting, {"overflow": "stop"}, 0, True)
                     raise
                 if on_fallback:
                     on_fallback({"scope": error.scope, "action": "method_recovery_exhausted",
@@ -321,6 +328,7 @@ class Engine:
                 if self.input_budget:
                     raise  # A bounded evaluation cannot silently bypass a failed manager.
                 log.warning("%s failed; forwarding the last context", self.strategy.name, exc_info=True)
+                managed = False
                 self._retry_at[thread] = time.monotonic() + self.retry_after
 
         # What the harness's tools answered from its own history, where the context no longer has
@@ -374,6 +382,8 @@ class Engine:
                 state, forwarded, estimate, changed = stored, trimmed, report["after_tokens"], True
                 if on_fallback:
                     on_fallback({"scope": "main", **report})
+        self._report(tenant, name, tokens, estimate, changed, force, compacting, strategy_report, summary_requests,
+                     managed or compacting)
         return Exchange(forwarded, partition, [] if compacting else keys, state, changed, estimate, depth, diverged,
                         name, title, whole, compacting, lasting=lasting)
 
@@ -433,6 +443,47 @@ class Engine:
                      len(digests))
         log.warning("a stored context no longer applies: the request diverges from it at item %d", index)
         return index
+
+    def _report(self, tenant: str, conversation: str | None, tokens_before: int, tokens: int, changed: bool,
+                forced: bool, compacting: bool, report: dict[str, Any] | None, summary_requests: Any,
+                managed: bool) -> None:
+        """One record per request prepared (changed or not), counted per tenant (`tally`) and, with a request log,
+        written there (the event log keeps its format: one line per change of context): what a caller (an RL
+        pipeline, say) reads instead of guessing from the context what the strategy did. `managed`: the strategy
+        was asked and answered (False: it failed, or waits out a failure, and the last context went as it was; a
+        harness compacting itself counts as managed). The tenant (the harness's key) is written as a hash only."""
+
+        tenant_hash = hashlib.sha256(tenant.encode()).hexdigest()[:16]
+        report = report or {}
+        tally = self._tally.setdefault(tenant_hash, {"requests": 0, "managed": 0, "strategy": self.strategy.name,
+                                                     "edit": {}, "overflow": {}, "summary_requests": 0})
+        self._tally.move_to_end(tenant_hash)
+        while len(self._tally) > 100_000:
+            self._tally.popitem(last=False)
+        tally["requests"] += 1
+        tally["managed"] += bool(managed)
+        tally["summary_requests"] += summary_requests if isinstance(summary_requests, int) else len(summary_requests or ())
+        for key in ("edit", "overflow"):
+            if report.get(key):
+                tally[key][report[key]] = tally[key].get(report[key], 0) + 1
+        if not self.request_log:
+            return
+        record = {"time": time.time(), "event": "request", "tenant": tenant_hash, "conversation": conversation,
+                  "strategy": self.strategy.name, "managed": managed, "tokens_before": tokens_before, "tokens": tokens,
+                  "changed": changed, "forced": forced, "harness_compacting": compacting,
+                  "summary_requests": summary_requests if isinstance(summary_requests, int) else len(summary_requests or ()),
+                  **({"report": report} if report else {})}
+        try:
+            private.append(self.request_log, json.dumps(record, ensure_ascii=False, default=str) + "\n")
+        except OSError:
+            log.warning("could not write the request log %s", self.request_log, exc_info=True)
+
+    def tally(self, tenant_hash: str) -> dict[str, Any] | None:
+        """What `_report` counted for one tenant (by the hash written in the event log): the requests, how many
+        the strategy managed, the strategy's edits and overflow actions by outcome, Relay's own summary requests."""
+
+        found = self._tally.get(tenant_hash)
+        return json.loads(json.dumps(found)) if found is not None else None
 
     def emit(self, event: dict[str, Any], state: dict[str, Any]) -> None:
         log.info("changed the context: %s", event)

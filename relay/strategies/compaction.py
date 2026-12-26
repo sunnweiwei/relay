@@ -17,6 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from ..core.budget import BudgetExceeded
 from ..core.ir import AGENT_KINDS, Context, Item, Kind, Request
 from ..core.tokens import approx_tokens, item_tokens, truncate_middle
 from ..prompts import SUMMARIZATION_PROMPT, SUMMARY_PREFIX
@@ -129,3 +130,20 @@ def summary_cut(request: Request) -> int | None:
     pending_turn = any(item.kind is Kind.USER for item in items[last_agent + 1 :])
     cut = last_agent + 1 if pending_turn else len(items)
     return cut if cut in request.boundaries else None
+
+
+def mode(name: str, default: str, modes: tuple[str, ...]) -> str:
+    """A strategy's setting that names one of `modes`."""
+
+    value = settings.value(name, default).lower()
+    if value not in modes:
+        raise ValueError(f"{name} must be one of {', '.join(modes)} (got {value!r})")
+    return value
+
+
+def too_long(tokens: int, limit: int, why: str) -> BudgetExceeded:
+    """Past the limit with no fallback (a strategy's setting for RL): the request is refused in OpenAI's words for a
+    context overflow ("This model's maximum context length is ..."), so the harness's client takes it for one and
+    stops, as `clm_overflow=demand` does at its end; the run ends there."""
+
+    return BudgetExceeded(tokens, limit, "main", f"This model's maximum context length is {limit} tokens ({why}).")

@@ -7,6 +7,10 @@ task, that response and its result. Here the task is the user's messages (they a
 internal state is the `<IS>` block MEM1's prompt asks for (MEM1's code tags it `<think>`, which
 harnesses and gateways take for hidden reasoning), and the context is cut back to the latest
 response holding one, so the model always continues from its newest memory.
+
+`mem1_keep=last` (for RL) is MEM1's own rollout instead (train/rollout/llm_agent/generation_think.py): every turn
+the context is cut back to the latest response, whether or not it holds an internal state, so what the model does
+not carry forward in it is gone.
 """
 
 from __future__ import annotations
@@ -16,6 +20,7 @@ from typing import Any
 
 from ..core.ir import AGENT_KINDS, Context, Item, Kind, Request
 from .base import Summarizer
+from .compaction import mode
 from .conversation import responses
 
 # MEM1's prompt (gen_data/data_process/websearch.py), worded for an agent's own tools.
@@ -26,14 +31,15 @@ At each step you see the user's messages, your previous response with its intern
 
 @dataclass(frozen=True)
 class MEM1:
+    keep: str = "state"  # cut back to the newest response holding an internal state ("state") or to the latest ("last")
     name: str = "mem1"
 
     @classmethod
     def from_settings(cls) -> MEM1:
-        return cls()
+        return cls(mode("mem1_keep", "state", ("state", "last")))
 
     def fingerprint(self) -> dict[str, Any]:
-        return {"name": self.name, "guidance": GUIDANCE}
+        return {"name": self.name, "guidance": GUIDANCE, **({"keep": self.keep} if self.keep != "state" else {})}
 
     def plan(self, request: Request, summarizer: Summarizer) -> Context | None:
         if not request.tools:
@@ -41,8 +47,9 @@ class MEM1:
         items = request.current
         # The model's text is its own item, or, where a message carries text and calls together (Chat
         # Completions, Anthropic, Gemini), part of the call's.
-        states = [n for n, item in enumerate(items) if item.kind in (Kind.ASSISTANT, Kind.TOOL_CALL) and "<IS>" in item.text]
-        if states:  # from the response holding the newest internal state on; before it, the user's messages
+        states = [n for n, item in enumerate(items) if item.kind in (Kind.ASSISTANT, Kind.TOOL_CALL)
+                  and ("<IS>" in item.text or self.keep == "last")]
+        if states:  # from the response holding the newest internal state (last: the latest) on; before it, the user's messages
             start = max(s for s in responses(items) if s <= states[-1])
             items = tuple(item for n, item in enumerate(items) if n >= start or item.kind not in AGENT_KINDS)
         return Context((Item(Kind.SYSTEM, GUIDANCE), *items))
