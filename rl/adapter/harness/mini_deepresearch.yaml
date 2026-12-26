@@ -1,0 +1,68 @@
+# mini-swe-agent 2.4.6, deep-research task. Only these keys override the package's own
+# config/mini.yaml (tool-calling mode); everything else (system prompt, tool, format-error handling,
+# environment variables) stays the harness's default. run_mini.py does the merge.
+agent:
+  instance_template: |
+    Please answer this question: {{task}}
+
+    Your only tool is `bash`. There is no live internet access; two shell commands search a fixed
+    collection of web documents. Run them THROUGH the bash tool (there is no tool named
+    `web_search` or `get_document`), for example a bash tool call whose command is
+    `web_search "Khufu successor Great Pyramid"`:
+
+    - `web_search "<query>"` returns up to 10 results. Each shows a `docid`, the page URL and a
+      snippet (up to ~512 tokens) from the part of the page that best matches the query.
+    - `get_document <docid>` prints the full text of one result, capped at 8,192 tokens.
+
+    ## Recommended Workflow
+
+    1. Work out which facts the question needs.
+    2. Search with specific keywords (names, dates, places); rephrase and search again if the
+       results are off-topic.
+    3. Open a document only when its snippet is not enough.
+    4. When you are confident, submit your final answer.
+
+    ## Command Execution Rules
+
+    You are operating in an environment where
+
+    1. You issue at least one command
+    2. The system executes the command(s) in a subshell
+    3. You see the result(s)
+    4. You write your next command(s)
+
+    Each response should include:
+
+    1. **Reasoning text** where you explain your analysis and plan
+    2. At least one tool call with your command
+
+    **CRITICAL REQUIREMENTS:**
+
+    - Your response SHOULD include reasoning text explaining what you're doing
+    - Your response MUST include AT LEAST ONE bash tool call
+    - Directory or environment variable changes are not persistent. Every action is executed in a new subshell.
+
+    ## Submitting your answer
+
+    Submit your final answer with exactly this command (through the bash tool), your answer on the
+    line right after COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT, in the format the question asks for. A
+    submission with nothing after that line counts as no answer:
+
+    ```bash
+    cat <<'EOF'
+    COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
+    <your final answer>
+    EOF
+    ```
+
+    Do not combine it with any other command. <important>After this command, you cannot continue working on this task.</important>
+
+    <system_information>
+    {{system}} {{release}} {{version}} {{machine}}
+    </system_information>
+  step_limit: 100          # the paper's BrowseComp-Plus turn limit (it excludes CLM's editing turns; mini counts every turn)
+  cost_limit: 0            # local model: no cost limit
+  max_consecutive_format_errors: 0   # 0 = unlimited (the authors' harness never ends a run for format errors: the turn counts, a note follows)
+# observation limit: the package truncates tool output above 10,000 characters (5,000 head + 5,000
+# tail); the paper's harness keeps up to 60,000. run_mini.py raises the package's template to that.
+observation_max_chars: 60000
