@@ -4772,3 +4772,157 @@
 {"slice": "tb", "task": "ks-solver-cpp", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5, "tests": [1, 2]}
 {"slice": "tb", "task": "kv-live-surgery", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.6666666666666666, "tests": [4, 6]}
 {"slice": "tb", "task": "live-database-cutover", "arm": "prolongv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.8888888888888888, "tests": [16, 18]}
+{"slice": "tb", "task": "cumulative-layout-shift", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "tb", "task": "distributed-dedup", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.5384615384615384, "tests": [7, 13]}
+{"slice": "tb", "task": "ks-solver-cpp", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "tb", "task": "kv-live-surgery", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.8333333333333334, "tests": [5, 6]}
+{"slice": "tb", "task": "live-database-cutover", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.8888888888888888, "tests": [16, 18]}
+{"slice": "science", "task": "ambient-rna-correction", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.9375, "tests": [15, 16]}
+{"slice": "science", "task": "certified-sparse-regression", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.75, "tests": [3, 4]}
+{"slice": "science", "task": "cilia-segmentation", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.5555555555555556, "tests": [5, 9]}
+{"slice": "science", "task": "geometric-pharmacophore-alignment", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.7142857142857143, "tests": [5, 7]}
+{"slice": "science", "task": "inelastic-constitutive-discovery", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.75, "tests": [3, 4]}
+{"slice": "science", "task": "inverse-lithography", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.75, "tests": [3, 4]}
+{"slice": "pb", "task": "dandavison__delta.acd758f", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.25757575757575757}
+{"slice": "pb", "task": "ffmpeg__ffmpeg.360a402", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.04297719087635054}
+{"slice": "pb", "task": "hairyhenderson__gomplate.05eb3aa", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.20073508623126943}
+{"slice": "pb", "task": "jgm__pandoc.5caad90", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.02743735138101335}
+{"slice": "pb", "task": "johnkerl__miller.8d85b46", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.11429284421985152}
+{"slice": "pb", "task": "php__php-src.c891263", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.009839259620068192}
+{"slice": "pb", "task": "rvben__rumdl.2d75c4d", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.3582281189813824}
+{"slice": "pb", "task": "skeema__skeema.6a76243", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.4072517078297425}
+{"slice": "pb", "task": "sqlite__sqlite.839433d", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.00815427653115886}
+{"slice": "pb", "task": "stacked-git__stgit.430027d", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "lhtb", "task": "alp-paper-reproduction", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.5}
+{"slice": "lhtb", "task": "dicom-radiology-audit", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.8754305396096441}
+{"slice": "lhtb", "task": "foldseek-paper-reproduction", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.6666666666666666}
+{"slice": "lhtb", "task": "great-expectations-audit", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.36363636363636365}
+{"slice": "lhtb", "task": "matpower-opf-regression", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "lhtb", "task": "modflow6-groundwater-regression-audit", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.3960852043753598}
+{"slice": "lhtb", "task": "su2-airfoil-regression", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.2}
+{"slice": "lhtb", "task": "super-mario", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.2151}
+{"slice": "lhtb", "task": "unison-paper-reproduction", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.16666666666666666}
+{"slice": "edgebench", "task": "anchorhead_text_adventure", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.16494845360824742, "best": 16.0, "done": true}
+{"slice": "edgebench", "task": "borden_source_inversion", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.17277158296311548, "best": 24.65, "done": true}
+{"slice": "edgebench", "task": "cta_risk_budget_optimization", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.47058823529411764, "best": 36.875, "done": true}
+{"slice": "edgebench", "task": "ffmpeg_swscale_reimplementation", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.044197290947730415, "best": 1.189095, "done": true}
+{"slice": "edgebench", "task": "jagua_nesting_optimization", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.03171325779234768, "best": 3.757612, "done": true}
+{"slice": "edgebench", "task": "k12_math_recommendation", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.11514333359803058, "best": 22.182, "done": true}
+{"slice": "edgebench", "task": "nethack_dungeon_agent", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.0195627541158435, "best": 38.75, "done": true}
+{"slice": "edgebench", "task": "ordinal_notation_well_foundedness", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.024390243902439025, "best": 5.0, "done": true}
+{"slice": "edgebench", "task": "warehouse_forklift_routing", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.0, "best": null, "done": true}
+{"slice": "cl", "task": "blind_spectrum_monitoring", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.3095092024539877, "raw": 0.4366}
+{"slice": "cl", "task": "codebase_adaptation", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": null, "raw": null, "missing": "No score in the v4 audit"}
+{"slice": "cl", "task": "cohort_studies", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": null, "raw": null, "missing": "No score in the v4 audit"}
+{"slice": "cl", "task": "database_exploration", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.6629708136311756, "raw": 0.6083}
+{"slice": "cl", "task": "exploitable_poker", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": null, "raw": null, "missing": "No score in the v4 audit"}
+{"slice": "cl", "task": "sales_prediction", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.24603721571330123, "raw": 0.6834}
+{"slice": "cbns", "task": "kv-store-R2000-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No score in the v4 audit"}
+{"slice": "cbns", "task": "kv-store-R2000-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No score in the v4 audit"}
+{"slice": "cbns", "task": "kv-store-R4000-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No score in the v4 audit"}
+{"slice": "cbns", "task": "kv-store-R4000-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No score in the v4 audit"}
+{"slice": "cbns", "task": "log-triage-L3200-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No score in the v4 audit"}
+{"slice": "cbns", "task": "log-triage-L3200-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "log-triage-L6400-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "log-triage-L6400-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "needle-retention-K4-C24-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.25}
+{"slice": "cbns", "task": "needle-retention-K4-C24-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.25}
+{"slice": "cbns", "task": "needle-retention-K8-C48-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.14583333333333334}
+{"slice": "cbns", "task": "needle-retention-K8-C48-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.125}
+{"slice": "cbns", "task": "sudoku-sketchpad-t30-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.23333333333333334}
+{"slice": "cbns", "task": "sudoku-sketchpad-t30-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.2}
+{"slice": "cbns", "task": "sudoku-sketchpad-t60-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.11666666666666667}
+{"slice": "cbns", "task": "sudoku-sketchpad-t60-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.1}
+{"slice": "cb", "task": "kv-store-R2000-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.9583333333333334}
+{"slice": "cb", "task": "kv-store-R2000-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cb", "task": "kv-store-R4000-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No score in the v4 audit"}
+{"slice": "cb", "task": "kv-store-R4000-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No score in the v4 audit"}
+{"slice": "cb", "task": "log-triage-L3200-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cb", "task": "log-triage-L3200-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cb", "task": "log-triage-L6400-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cb", "task": "log-triage-L6400-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cb", "task": "needle-retention-K4-C24-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.875}
+{"slice": "cb", "task": "needle-retention-K4-C24-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.375}
+{"slice": "cb", "task": "needle-retention-K8-C48-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.25}
+{"slice": "cb", "task": "needle-retention-K8-C48-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "No score in the v4 audit"}
+{"slice": "cb", "task": "sudoku-sketchpad-t30-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.6}
+{"slice": "cb", "task": "sudoku-sketchpad-t30-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.3}
+{"slice": "cb", "task": "sudoku-sketchpad-t60-seed42", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.4166666666666667}
+{"slice": "cb", "task": "sudoku-sketchpad-t60-seed43", "arm": "acm", "queue": "codex-gpt-6-luna (v4)", "score": 0.1}
+{"slice": "tb", "task": "cumulative-layout-shift", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0, "tests": [0, 100]}
+{"slice": "tb", "task": "distributed-dedup", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5384615384615384, "tests": [7, 13]}
+{"slice": "tb", "task": "ks-solver-cpp", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5, "tests": [1, 2]}
+{"slice": "tb", "task": "kv-live-surgery", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.3333333333333333, "tests": [2, 6]}
+{"slice": "tb", "task": "live-database-cutover", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0, "tests": null}
+{"slice": "science", "task": "ambient-rna-correction", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5, "tests": [8, 16]}
+{"slice": "science", "task": "certified-sparse-regression", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5, "tests": [2, 4]}
+{"slice": "science", "task": "cilia-segmentation", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.7777777777777778, "tests": [7, 9]}
+{"slice": "science", "task": "geometric-pharmacophore-alignment", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5714285714285714, "tests": [4, 7]}
+{"slice": "science", "task": "inelastic-constitutive-discovery", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5, "tests": [2, 4]}
+{"slice": "science", "task": "inverse-lithography", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.75, "tests": [3, 4]}
+{"slice": "pb", "task": "dandavison__delta.acd758f", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.3409090909090909}
+{"slice": "pb", "task": "ffmpeg__ffmpeg.360a402", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.044897959183673466}
+{"slice": "pb", "task": "hairyhenderson__gomplate.05eb3aa", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.16482895108849308}
+{"slice": "pb", "task": "jgm__pandoc.5caad90", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.1022498628132431}
+{"slice": "pb", "task": "johnkerl__miller.8d85b46", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.20893380747395346}
+{"slice": "pb", "task": "php__php-src.c891263", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.013979542133463224}
+{"slice": "pb", "task": "rvben__rumdl.2d75c4d", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.3428938356164384}
+{"slice": "pb", "task": "skeema__skeema.6a76243", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.3894675925925926}
+{"slice": "pb", "task": "sqlite__sqlite.839433d", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.006011546931730254}
+{"slice": "pb", "task": "stacked-git__stgit.430027d", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.29882044560943644}
+{"slice": "lhtb", "task": "alp-paper-reproduction", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5, "tests": null}
+{"slice": "lhtb", "task": "dicom-radiology-audit", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.8754305396096441, "tests": null}
+{"slice": "lhtb", "task": "foldseek-paper-reproduction", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.6666666666666666, "tests": null}
+{"slice": "lhtb", "task": "great-expectations-audit", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.36363636363636365, "tests": null}
+{"slice": "lhtb", "task": "matpower-opf-regression", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.9166666666666666, "tests": null}
+{"slice": "lhtb", "task": "modflow6-groundwater-regression-audit", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.4265975820379965, "tests": null}
+{"slice": "lhtb", "task": "su2-airfoil-regression", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.2, "tests": null}
+{"slice": "lhtb", "task": "super-mario", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.256467, "tests": null}
+{"slice": "lhtb", "task": "unison-paper-reproduction", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.16666666666666666, "tests": null}
+{"slice": "edgebench", "task": "anchorhead_text_adventure", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "best": null, "done": true, "score": 0.0}
+{"slice": "edgebench", "task": "borden_source_inversion", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "best": 15.0, "done": true, "score": 0.07813312150009316}
+{"slice": "edgebench", "task": "cta_risk_budget_optimization", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "best": 27.5, "done": true, "score": 0.17647058823529413}
+{"slice": "edgebench", "task": "ffmpeg_swscale_reimplementation", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "best": 0.781386, "done": true, "score": 0.01089014308278012}
+{"slice": "edgebench", "task": "jagua_nesting_optimization", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "best": 17.72703, "done": true, "score": 0.3536414988644701}
+{"slice": "edgebench", "task": "k12_math_recommendation", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "best": 34.082, "done": true, "score": 0.5876280473278805}
+{"slice": "edgebench", "task": "nethack_dungeon_agent", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "best": 21.35, "done": true, "score": 0.00796507365193628}
+{"slice": "edgebench", "task": "ordinal_notation_well_foundedness", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "best": 5.0, "done": true, "score": 0.024390243902439025}
+{"slice": "edgebench", "task": "warehouse_forklift_routing", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "best": 36370.7, "done": true, "score": 0.40003890359519967}
+{"slice": "cl", "task": "blind_spectrum_monitoring", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.10705521472392636, "raw": 0.3706}
+{"slice": "cl", "task": "codebase_adaptation", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.7249564459930313, "raw": 0.6658}
+{"slice": "cl", "task": "cohort_studies", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.8200836820083682, "raw": 0.0216}
+{"slice": "cl", "task": "database_exploration", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.6575900864177401, "raw": 0.605}
+{"slice": "cl", "task": "exploitable_poker", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.01988671729117391, "raw": 0.5542}
+{"slice": "cl", "task": "sales_prediction", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.14748449345279138, "raw": 0.6548}
+{"slice": "cb", "task": "kv-store-R2000-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "kv-store-R2000-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "kv-store-R4000-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "kv-store-R4000-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "log-triage-L3200-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "log-triage-L3200-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "log-triage-L6400-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "log-triage-L6400-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "needle-retention-K4-C24-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "needle-retention-K4-C24-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "needle-retention-K8-C48-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "needle-retention-K8-C48-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "sudoku-sketchpad-t30-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "sudoku-sketchpad-t30-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "sudoku-sketchpad-t60-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cb", "task": "sudoku-sketchpad-t60-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "not run this round"}
+{"slice": "cbns", "task": "kv-store-R2000-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.75}
+{"slice": "cbns", "task": "kv-store-R2000-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.75}
+{"slice": "cbns", "task": "kv-store-R4000-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.9583333333333334}
+{"slice": "cbns", "task": "kv-store-R4000-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.7083333333333334}
+{"slice": "cbns", "task": "log-triage-L3200-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "cbns", "task": "log-triage-L3200-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.0}
+{"slice": "cbns", "task": "log-triage-L6400-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 1.0}
+{"slice": "cbns", "task": "log-triage-L6400-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5}
+{"slice": "cbns", "task": "needle-retention-K4-C24-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.20833333333333334}
+{"slice": "cbns", "task": "needle-retention-K4-C24-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": null, "missing": "harbor trial timeout (3600s), no reward; counted 0 in the slice mean"}
+{"slice": "cbns", "task": "needle-retention-K8-C48-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.020833333333333332}
+{"slice": "cbns", "task": "needle-retention-K8-C48-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.08333333333333333}
+{"slice": "cbns", "task": "sudoku-sketchpad-t30-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.2}
+{"slice": "cbns", "task": "sudoku-sketchpad-t30-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.43333333333333335}
+{"slice": "cbns", "task": "sudoku-sketchpad-t60-seed42", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.5166666666666667}
+{"slice": "cbns", "task": "sudoku-sketchpad-t60-seed43", "arm": "acmv2", "queue": "codex-gpt-6-luna (v4)", "score": 0.9833333333333333}

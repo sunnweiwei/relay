@@ -86,9 +86,14 @@ python3 history_versions.py ../runs/research/NAME   # every version, for a curve
 | CLM pick f10cbfd (`ar-clm-f10cbfd`) | 0.373 | 0.392 | 0.257 | 0.186 |
 | ProLong (v4) | 0.379 | 0.388 | 0.324 (9/16) | - |
 | ProLong pick ecdab39 (`prolongv2`) | 0.427 | 0.449 | 0.299 | 0.371 |
+| ACM (v4) | 0.319 | 0.357 | 0.089 (11/16) | - |
+| ACM pick aa73015 (`acmv2`) | 0.379 | 0.358 | 0.507 (15/16) | 0.284 |
 
 The ProLong pick scored on all 61 tasks. Its historical baseline has seven missing ContextBench
 rewards, counted as zero in the main score. [ProLong test results](test-v1/results-prolong.md)
+
+The ACM pick's gain over the v4 ACM arm came from ContextBench without skills. The v4
+arm has eight missing scores and the pick has one. [ACM test results](test-v1/results-acm.md)
 
 - **Compaction research curve** (versions at 0.2 / 2.4 / 4.8 / 6.0 h): 0.403 / 0.440 / 0.405 / 0.426; the dev board's
   order among versions did not predict the test order (all within noise).

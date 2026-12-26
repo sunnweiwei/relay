@@ -667,3 +667,13 @@ Launcher bug: v4 launchers' concurrency count is shared across launchers (pgrep 
   pick scored 0.6858 on the eight-task panel with 23 scored runs. Original ACM scored
   0.4253 over 24 reference runs. The paired difference was +0.260 [ +0.115, +0.403 ]
   (95% bootstrap interval), at $0.365 vs $0.384 per evaluation. [ACM run record](../runs/acm-v2/README.md)
+
+## 2026-12-25 to 2026-12-26 ACM test-v1 run
+
+- The pick `aa73015` ran as `acmv2` on Codex 0.167.0 + `gpt-6-luna` (medium effort).
+  It scored 0.379 on the main axis (60/61 scored) vs 0.319 for original ACM in the
+  v4 archive (53/61 scored). ContextBench without skills rose from 0.089 to 0.507.
+  The mean over the other six suites was 0.358 vs 0.357. [ACM test results](../test-v1/results-acm.md)
+- List-price cost was $18.42 across the 61 retained attempts, including one estimate for
+  a ContextBench timeout. Mean cost over the seven suite averages was $0.284 per evaluation.
+  [ACM cost](../test-v1/cost-summary-acm.md)

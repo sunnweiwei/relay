@@ -6,8 +6,8 @@ The [delivered strategy](strategy.py) matches its archived version and the strat
 final commit `bf28ae1`. Its SHA-256 is
 `4f3ca0eefd6ea4fce0bbc6c80158fbf7387bdb8790e20e4b76ff3c73b8c5db0a`.
 The [starting strategy](start_strategy.py), `df674b1`, is the ACM implementation in Relay
-`528fe15` with absolute imports and a standalone strategy entry point. This record covers
-development evaluation.
+`528fe15` with absolute imports and a standalone strategy entry point. The selected
+strategy was later evaluated on `test-v1`. [ACM test results](../../test-v1/results-acm.md)
 
 ## Results
 
