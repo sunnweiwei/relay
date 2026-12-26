@@ -72,6 +72,7 @@ class ProxyConfig:
 
 def engine_from_settings() -> Engine:
     engine = Engine(strategy_from_settings(), PrefixStore.from_settings(), event_log=settings.value("event_log") or None,
+                    request_log=settings.value("request_log") or None,
                     input_budget=budget_from_settings(), harness_profile=settings.value("harness_profile") or None)
     engine.window = window_from_settings()
     return engine
@@ -166,6 +167,13 @@ def create_app(engine: Engine | None = None, config: ProxyConfig | None = None) 
                              "following": following, "pid": os.getpid(), "code": running, "last": last,
                              "harnesses": {name: {"release": version, "checked": detect({}, name).verified}
                                            for name, version in releases.items()}})
+
+    async def report(request: Request) -> Response:
+        """What the strategy did on one harness key's requests: the key's sha256, first 16 hex digits (as the event
+        log writes it). For a caller (an RL pipeline) that must know every request was managed."""
+
+        found = engine.tally(request.path_params["tenant"])
+        return JSONResponse(found if found is not None else {"error": "no requests from this key"}, 200 if found else 404)
 
     async def handle(request: Request) -> Response:
         if request.headers.get("upgrade"):  # e.g. Codex tries WebSockets first, then HTTP
@@ -391,6 +399,7 @@ def create_app(engine: Engine | None = None, config: ProxyConfig | None = None) 
 
     return Starlette(
         routes=[*hook_routes(engine, follow, noted), Route("/relay/v1/status", status, methods=["GET"]),
+                Route("/relay/v1/report/{tenant}", report, methods=["GET"]),
                 Route("/{path:path}", handle, methods=["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD"])],
         lifespan=lifespan,
     )

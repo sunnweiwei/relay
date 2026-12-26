@@ -44,7 +44,7 @@ GUIDE = Path(__file__).with_name("HELP.md")
 
 UNREACHABLE = 3  # `relay status`: its process runs but does not answer (0: running, 1: not running)
 # Settings read only as Relay starts: `relay set` restarts the service for them.
-AT_START = {"host", "port", "allow_network", "intercept_port", "harness", "trace", "event_log", "log_level", "openai_base_url", "chatgpt_base_url",
+AT_START = {"host", "port", "allow_network", "intercept_port", "harness", "trace", "event_log", "request_log", "log_level", "openai_base_url", "chatgpt_base_url",
             "anthropic_base_url", "gemini_base_url", "openai_api_key", "anthropic_api_key", "cache_path",
             "cache_secret", "cache_ttl_seconds", "cache_max_entries", "cache_max_bytes", "cache_max_nodes"}
 

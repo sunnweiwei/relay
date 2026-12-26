@@ -102,3 +102,4 @@ class Context:
     items: tuple[Item, ...]
     state: Any = None  # given back as `Request.state` on the conversation's next request (JSON)
     notes: tuple[str, ...] = field(default=())  # shown at the end of this request only
+    report: dict[str, Any] | None = field(default=None, compare=False)  # what the strategy did: the engine's event

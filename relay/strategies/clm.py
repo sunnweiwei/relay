@@ -35,6 +35,13 @@ withheld before. What the model's edits kept is never withheld; nothing is re-ru
 which leaves the recovery from a provider's overflow to Pi's own compaction, a request the upstream
 rejected as too long (Relay retries it forced) is compacted as `compaction` compacts it, and the
 model's file starts over from the compacted context.
+
+`clm_overflow=demand` (for RL) is the paper's own harness past the limit instead (clm_agent, utils/budget.py):
+the newest turns are rolled back until `clm_retry_margin` tokens are free and a compaction is demanded, at most
+`clm_overflow_retries` times (the paper's max_num_retry_on_limit; 6 in its BrowseComp-Plus config); then one final
+turn; past the limit again, the request is refused as too long (the run ends, as the paper's harness stops it).
+Nothing is withheld and nothing is summarized: the model must edit, or lose the run. Every answer also carries a
+`report` (the edit's outcome, what the overflow handling did) for the engine's per-request event.
 """
 
 from __future__ import annotations
@@ -48,6 +55,7 @@ from pathlib import Path
 from threading import Lock
 from typing import Any
 
+from ..core.budget import BudgetExceeded
 from ..core.ir import LABELS, Context, Item, Kind, Request, note
 from ..core.media import counted, kept, lines
 from ..core.tokens import item_tokens
@@ -110,6 +118,17 @@ NUDGES = {
 }
 URGENT = 0.9  # of the limit: nudged on every request past it
 WITHHELD = "[context manager: overflow guard]"
+# The paper's harness, past the limit (clm_agent utils/budget.py: rollback_message, final_message), with the file named.
+ROLLBACK = ("[SYSTEM NOTICE — CONTEXT LIMIT HIT (retry {hits}/{retries})] Your context crossed the {limit}-token limit, "
+            "so your {dropped} most recent item(s) were ROLLED BACK and are gone — that work is no longer in your "
+            "context and cannot be recovered. You are now at ~{tokens}/{limit} tokens, which leaves room for exactly "
+            "one thing: CONDENSE YOUR CONTEXT THIS TURN (edit {path}) and do nothing else. Replace stale regions with "
+            "short summaries. Re-running what was rolled back as it was will just lose the context again: make it "
+            "print far less.")
+FINAL = ("[SYSTEM NOTICE — CONTEXT LIMIT] Your context is at ~{tokens}/{limit} tokens, past the limit, and no "
+         "rollbacks remain. FINAL TURN: this is your LAST action before the session ends — give your final answer "
+         "now, as the task asks, or condense your context ({path}) below the limit.")
+OVERFLOWS = ("guard", "demand", "off")
 STEERING = "## Your context-management policy\n\nFollow this policy where it differs from the advice above:"
 META = "[[LIVE_CONTEXT version=1 revision={revision} document={document}]]"
 COMMENT = "# Edit block bodies, delete blocks or add new ones. Keep the first line and the header of every block you keep."
@@ -132,6 +151,9 @@ class ContextLanguageModel:
     steering: str = ""  # a context-management policy in words, added to the guidance (the paper's s)
     nudges: bool = True  # the budget nudges; the size readout stays
     guard: bool = True  # pi-clm's overflow guard: past the limit, the oldest new tool results are withheld
+    overflow: str = "guard"  # past the limit: "guard" (above), "demand" (the paper's harness: see the docstring), "off"
+    retries: int = 6  # demand: rollbacks before the final turn
+    margin: int = 2048  # demand: tokens a rollback frees below the limit for the edit
     recovery: Compaction = field(default_factory=Compaction)  # for a request the upstream rejected as too long
     name: str = "clm"
 
@@ -142,13 +164,18 @@ class ContextLanguageModel:
                    directory=settings.value("clm_dir", "/tmp/.live_ctx"),
                    steering=Path(steering).read_text(encoding="utf-8").strip() if steering else "",
                    nudges=settings.value("clm_nudges", "on").lower() not in ("0", "off", "false"),
-                   guard=settings.value("clm_guard", "on").lower() not in ("0", "off", "false"),
+                   guard=(guard := settings.value("clm_guard", "on").lower() not in ("0", "off", "false")),
+                   overflow=_overflow(settings.value("clm_overflow") or ("guard" if guard else "off")),
+                   retries=int(settings.value("clm_overflow_retries", "6")),
+                   margin=int(settings.value("clm_retry_margin", "2048")),
                    recovery=Compaction.from_settings())
 
     def fingerprint(self) -> dict[str, Any]:
         return {"name": self.name, "budget": self.budget, "reserve": self.reserve, "directory": self.directory,
                 "guidance": GUIDANCE, "nudges": NUDGES if self.nudges else None, "steering": self.steering,
-                "guard": self.guard}
+                "guard": self.guard,
+                **({"overflow": self.overflow, "retries": self.retries, "margin": self.margin}
+                   if self.overflow != "guard" else {})}
 
     def plan(self, request: Request, summarizer: Summarizer) -> Context | None:
         if not request.tools:
@@ -157,7 +184,8 @@ class ContextLanguageModel:
         # name for a conversation settles only after its first items).
         state, recovered = request.state or {}, False
         try:
-            compacted = self.recovery.plan(request, summarizer) if request.force else None
+            # (demand: no summary; the paper's harness has the model compact, or the run ends)
+            compacted = self.recovery.plan(request, summarizer) if request.force and self.overflow != "demand" else None
         except Exception:  # (no summary: the overflow guard alone fits it in)
             log.warning("clm: the compaction of a request too long failed; the overflow guard holds it", exc_info=True)
             compacted = None
@@ -170,18 +198,44 @@ class ContextLanguageModel:
         limit = max(budget - self.reserve, 0)
         # The system prompt is not in the request; the original task is protected as well.
         task = next((n + 1 for n, item in enumerate(request.current) if item.kind is Kind.USER), 0)
-        items, tokens, notes = list(request.current), request.tokens, []
+        items, tokens, notes, report = list(request.current), request.tokens, [], {}
         anchor = state.get("anchor", task)  # where what the model's last accepted edit kept ends
         if _owner(path) not in (None, state.get("ids")):
             path = path.with_name(f"{path.stem.split('~')[0]}~{_digest(''.join(_ids(items[task:])))[:8]}.md")
         elif "digest" in state and path.exists() and _digest(edited := path.read_text(encoding="utf-8")) != state["digest"]:
             applied, tokens, note = _apply(edited, request, task, state, limit)
             items, notes = applied or items, [note]
+            report["edit"] = "applied" if applied else "refused"
             if applied:  # (the items after the file it was written from follow the edited ones)
                 anchor = len(applied) - (len(request.current) - task - len(state["ids"]))
-        if self.guard and limit and tokens > limit:
+        hits, final = state.get("limit_hits", 0), state.get("final", False)
+        if self.overflow == "demand" and limit:
+            if tokens <= limit:
+                final = False  # (re-armed: the model compacted back below the limit)
+            elif hits < self.retries and len(items) > task and limit > self.margin:
+                hits += 1
+                items, tokens, dropped = _rollback(items, tokens, limit - self.margin, task,
+                                                   request.boundaries if items == list(request.current) else None)
+                notes.append(ROLLBACK.format(hits=hits, retries=self.retries, limit=limit, dropped=dropped,
+                                             tokens=tokens, path=path))
+                report["overflow"] = "rollback"
+            elif final:
+                # Worded as OpenAI words a context overflow ("This model's maximum context length is ..."), so a
+                # harness's client takes it for one and stops: litellm maps it to ContextWindowExceededError, which
+                # mini-swe-agent does not retry (any other 400 it retries 10 times, 4-60 s apart: a stopped run then
+                # took 4 minutes to end).
+                raise BudgetExceeded(tokens, limit, "main",
+                                     f"This model's maximum context length is {limit} tokens (clm: past the limit after "
+                                     f"{self.retries} rollbacks and a final turn; the run ends, clm_overflow=demand, as "
+                                     f"the CLM paper's harness stops it).")
+            else:
+                final = True
+                notes.append(FINAL.format(tokens=tokens, limit=limit, path=path))
+                report["overflow"] = "final"
+        elif self.overflow == "guard" and self.guard and limit and tokens > limit:
             items, tokens, notice = _guard(items, tokens, limit, anchor, path)
             notes += [notice] if notice else []
+            report["overflow"] = "guard" if notice else None
         revision = state.get("revision", 0) + (recovered or items != list(request.current))
         named = state.get("named", request.conversation)  # (the conversation's name settles only after the first reply)
         text = _render(items[task:], _document(named, revision), revision, items[task - 1] if task else None)
@@ -199,8 +253,9 @@ class ContextLanguageModel:
         guidance = Item(Kind.SYSTEM, f"{guidance}\n\n{STEERING}\n\n{self.steering}" if self.steering else guidance)
         return Context((guidance, *items),
                        {"revision": revision, "digest": _digest(text), "ids": _ids(items[task:]), "nudged": nudged,
-                        "file": path.name, "named": named, "anchor": anchor},
-                       tuple(notes))
+                        "file": path.name, "named": named, "anchor": anchor,
+                        **({"limit_hits": hits, "final": final} if self.overflow == "demand" else {})},
+                       tuple(notes), report={**report, **({"limit_hits": hits} if self.overflow == "demand" else {})})
 
     def _nudge(self, tokens: int, budget: int, limit: int, nudged: list[float]) -> tuple[list[float], str | None]:
         """The paper's nudges: urgent on every request past 90% of the limit, else the highest tier
@@ -294,6 +349,28 @@ def _apply(edited: str, request: Request, task: int, state: dict[str, Any],
     else:
         receipt = f"[context file: edit applied — context ~{before}->{after} tokens, {len(items) - len(current) + end} turns]"
     return items, after, receipt
+
+
+def _overflow(mode: str) -> str:
+    if mode not in OVERFLOWS:
+        raise ValueError(f"clm_overflow must be one of {', '.join(OVERFLOWS)} (got {mode!r})")
+    return mode
+
+
+def _rollback(items: list[Item], tokens: int, target: int, task: int,
+              cuts: frozenset[int] | None) -> tuple[list[Item], int, int]:
+    """The paper's rollback: the newest items go, until the context is within `target` or only the protected task
+    is left, at a cut that keeps every tool call with its result (`cuts`: the request's own boundaries when the
+    items are the request's; else no trailing call is left without its result)."""
+    keep = len(items)
+    while tokens > target and keep > task:
+        keep -= 1
+        tokens -= item_tokens(items[keep])
+    while keep > task and (keep not in cuts if cuts is not None
+                           else items[keep - 1].kind in (Kind.TOOL_CALL, Kind.REASONING)):
+        keep -= 1
+        tokens -= item_tokens(items[keep])
+    return list(items[:keep]), max(tokens, 0), len(items) - keep
 
 
 def _guard(items: list[Item], tokens: int, limit: int, anchor: int, path: Path) -> tuple[list[Item], int, str | None]:
