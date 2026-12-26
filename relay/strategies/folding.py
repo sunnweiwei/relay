@@ -13,6 +13,12 @@ answered by its message to return first. The conversation itself says which bran
 done, so the strategy keeps no state. Fixed-threshold compaction is the fallback, as in AutoCompact:
 when the context as folded still reaches the compaction threshold (the agent did not branch, or a
 branch grew past it), the conversation is compacted as `compaction` compacts it.
+
+`folding_overflow=end` (for RL) is FoldAgent's own rollout past the limit instead (agents/fold_agent.py, utils.py
+`react`): no compaction. A branch past the limit loses its newest step and is told to finish and return (FoldAgent's
+message); its next response closes it, as a return or, failing one, with that response's text ("The last message
+was: ..."). The main thread past the limit is refused as too long and the run ends, as FoldAgent's does when its
+generation runs out of room.
 """
 
 from __future__ import annotations
@@ -24,8 +30,8 @@ from typing import Any
 from ..core.ir import Context, Item, Kind, Request
 from ..core.tokens import item_tokens
 from .base import Summarizer
-from .compaction import Compaction
-from .conversation import ignored, signalled, step
+from .compaction import Compaction, mode, too_long
+from .conversation import ignored, responses, signalled, step
 
 GUIDANCE = """## Branches (context folding)
 
@@ -56,6 +62,13 @@ Assigned task ({description}):
 
 * You are now in branch mode: {description}. Conduct the sub task based on instruction, and when you complete the assigned sub task, use return to return (`echo "[return] <message>"`), do not perform action beyond the assigned sub task."""
 RETURNED = "Branch has finished its task, the returned message is:\n\n{message}"
+# folding_overflow=end: FoldAgent's message to a branch past the limit, and a branch closed without a return (its first
+# words are RETURNED's, so a branch closed so reads as returned).
+OVERFLOW = ("The context limit has been exceeded for the branch. Please finish the sub task directly and clearly state "
+            "the progress made and the pending jobs of the sub task. Only summarize the sub task progress, using the "
+            "return tool (`echo \"[return] <message>\"`).")
+LAST = "Branch has finished its task. The last message was:\n\n{message}"
+OVERFLOWS = ("compact", "end")
 NESTED = "You are in branch mode and cannot branch task or finish the task. Use return to go back to the main agent."
 SIGNAL = re.compile(r"\[(branch|return)\][ \t]*([^\n]*)")  # an echoed signal, to the end of its line
 
@@ -63,14 +76,16 @@ SIGNAL = re.compile(r"\[(branch|return)\][ \t]*([^\n]*)")  # an echoed signal, t
 @dataclass(frozen=True)
 class ContextFolding:
     fallback: Compaction = field(default_factory=Compaction)  # the fixed-threshold limit, if folding does not hold it
+    overflow: str = "compact"  # past the limit: "compact" (the fallback) or "end" (FoldAgent's: see the docstring)
     name: str = "folding"
 
     @classmethod
     def from_settings(cls) -> ContextFolding:
-        return cls(Compaction.from_settings())
+        return cls(Compaction.from_settings(), mode("folding_overflow", "compact", OVERFLOWS))
 
     def fingerprint(self) -> dict[str, Any]:
-        return {"name": self.name, "fallback": self.fallback.fingerprint(), "guidance": GUIDANCE, "branch": BRANCH}
+        return {"name": self.name, "fallback": self.fallback.fingerprint(), "guidance": GUIDANCE, "branch": BRANCH,
+                **({"overflow": self.overflow, "message": OVERFLOW} if self.overflow != "compact" else {})}
 
     def plan(self, request: Request, summarizer: Summarizer) -> Context | None:
         if not request.tools:
@@ -109,11 +124,38 @@ class ContextFolding:
             changed = True
             n = end
         guidance = Item(Kind.SYSTEM, GUIDANCE)
+        if self.overflow == "end":
+            return self._end(request, items, changed, opened, notes, guidance)
         folded = items if changed else list(request.current)
         tokens = request.tokens - sum(map(item_tokens, request.current)) + sum(map(item_tokens, folded))
         if (context := self.fallback.plan(replace(request, tokens=tokens), summarizer)) is not None:
             return Context((guidance, *context.items), notes=notes)  # (the summary covers the branches' steps too)
         return Context((guidance, *folded), notes=notes)
+
+    def _end(self, request: Request, items: list[Item], changed: bool, opened: tuple[int, int] | None,
+             notes: tuple[str, ...], guidance: Item) -> Context:
+        """folding_overflow=end: FoldAgent past the limit (see the docstring)."""
+
+        if opened is not None and (request.state or {}).get("branch_overflow"):  # told to return, it did not
+            last = max((n for n in responses(items) if n >= opened[1]), default=None)
+            if last is not None:
+                said = [item.text for item in items[last:] if item.kind is Kind.ASSISTANT]
+                said = said or [item.text for item in items[last:] if item.kind is Kind.TOOL_CALL]
+                items[opened[0]] = replace(items[opened[0]], text=LAST.format(message="\n".join(said).strip()))
+                items = [*items[:opened[1]], *(item for item in items[opened[1]:] if item.kind is Kind.USER)]
+                changed, opened = True, None
+        folded = items if changed else list(request.current)
+        tokens = request.tokens - sum(map(item_tokens, request.current)) + sum(map(item_tokens, folded))
+        over, limit = self.fallback.due(replace(request, tokens=tokens))
+        if not (over or request.force):
+            return Context((guidance, *folded), notes=notes)
+        if opened is None:
+            raise too_long(tokens, limit, "folding_overflow=end: the main thread is past the limit, the run ends")
+        # A branch past the limit: its newest step (a response and its results) goes, and it is told to return.
+        newest = max((n for n in responses(folded) if n >= opened[1]), default=None)
+        if newest is not None:
+            folded = [*folded[:newest], *(item for item in folded[newest:] if item.kind is Kind.USER)]
+        return Context((guidance, *folded), {"branch_overflow": True}, (*notes, OVERFLOW))
 
 
 def _signal(response: list[Item], results: list[Item]) -> tuple[str, str, int | None, bool] | None:
